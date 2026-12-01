@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canek · Diseñador de niveles</title>
+  <meta name="description" content="Portafolio de Canek, diseñador de niveles. Blockouts, decisiones de diseño, errores y lecciones.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+</head>
+<body>
+<div class="contenedor">
+
+  <!-- ===== Navegación ===== -->
+  <nav class="nav" aria-label="Principal">
+    <a class="nav__marca" href="index.html">
+      <img src="assets/img/logo.png" width="40" height="40" alt="">
+      <span>Canek</span>
+    </a>
+    <div class="nav__links">
+      <a href="#niveles">Niveles</a>
+      <a href="sobre-mi.html">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===== Portada ===== -->
+    <header class="hero">
+      <div class="etiqueta">// Inicio · blockout v1</div>
+      <h1>Diseño niveles. Empiezo en gris y aprendo de cada uno.</h1>
+      <!-- PENDIENTE: tu frase en tus palabras -->
+      <p class="entrada">Soy Canek, diseñador de niveles creativo, dispuesto a aprender y crecer. [TU FRASE]</p>
+
+      <figure class="comparar">
+        <div class="comparar__marco">
+          <!-- Capa ANTES: blockout. Cuando tengas captura: <img src="assets/img/portada-blockout.jpg" alt="..."> -->
+          <div class="comparar__capa cuadricula">
+            <div class="escena" aria-hidden="true">
+              <div class="bloque" style="left:10%;width:24%;height:44%"></div>
+              <div class="bloque" style="left:42%;width:18%;height:72%;background:#8F97B2"></div>
+              <div class="bloque" style="left:68%;width:22%;height:32%"></div>
+              <svg class="ruta" viewBox="0 0 1040 400" preserveAspectRatio="none"><path d="M60 370 C220 360 300 300 420 240 S620 120 530 70" fill="none" stroke="#0A1330" stroke-width="2" stroke-dasharray="7 7"/></svg>
+              <span class="nota" style="left:3%;top:5%">ruta del jugador →</span>
+              <span class="nota" style="left:50%;top:5%">▲ landmark</span>
+              <span class="nota" style="left:10%;bottom:46%">|← 6 m →|</span>
+            </div>
+          </div>
+          <!-- Capa DESPUÉS: final. Cuando tengas captura: <img src="assets/img/portada-final.jpg" alt="..."> -->
+          <div class="comparar__capa comparar__despues">
+            <div class="pendiente pendiente--final" style="height:100%;border-radius:0">[CAPTURA FINAL · MISMO ÁNGULO]</div>
+          </div>
+          <span class="comparar__linea" aria-hidden="true"></span>
+          <span class="comparar__chip comparar__chip--antes">Blockout</span>
+          <span class="comparar__chip comparar__chip--despues">Final</span>
+        </div>
+        <div class="comparar__control">
+          <label for="corte-portada">Mueve para ver el proceso</label>
+          <input id="corte-portada" type="range" min="0" max="100" value="50">
+        </div>
+      </figure>
+    </header>
+
+    <!-- ===== Niveles ===== -->
+    <section class="seccion" id="niveles">
+      <div class="seccion__cabeza">
+        <h2>Niveles</h2>
+        <span class="etiqueta" style="color:#434E79">pasa el cursor: blockout → final</span>
+      </div>
+
+      <ul class="proyectos">
+        <li>
+          <a class="proyecto" href="proyectos/testing-room.html">
+            <span class="proyecto__num">01</span>
+            <div class="proyecto__texto">
+              <span class="proyecto__tag">PERSONAL · UNREAL ENGINE</span>
+              <h3>¿Por qué caminos diferentes?</h3>
+              <p>Testing room: dos rutas que se eligen por la experiencia, no por la conveniencia.</p>
+              <span class="mano">lección: [tu lección en una línea]</span>
+            </div>
+            <div class="proyecto__img">
+              <div class="pendiente">[BLOCKOUT]</div>
+              <div class="pendiente pendiente--final final">[FINAL]</div>
+            </div>
+          </a>
+        </li>
+        <li>
+          <div class="proyecto proyecto--pronto">
+            <span class="proyecto__num">02</span>
+            <div class="proyecto__texto">
+              <span class="proyecto__tag">NIGHT HUNT X · UNITY</span>
+              <h3>Hollow Graves</h3>
+              <p>Level design de un cementerio con combate: layout, rutas y ritmo.</p>
+              <span class="chip-pronto">Llega con el lanzamiento del juego · enero 2027</span>
+            </div>
+            <div class="proyecto__img"><div class="pendiente">[BLOCKOUT]</div></div>
+          </div>
+        </li>
+        <li>
+          <div class="proyecto proyecto--pronto">
+            <span class="proyecto__num">03</span>
+            <div class="proyecto__texto">
+              <span class="proyecto__tag">NIGHT HUNT X · UNITY</span>
+              <h3>Ancient Citadel</h3>
+              <p>Mi primer mega nivel: layout y exploración, entregado como obra gris.</p>
+              <span class="chip-pronto">Próximamente</span>
+            </div>
+            <div class="proyecto__img"><div class="pendiente">[BLOCKOUT]</div></div>
+          </div>
+        </li>
+        <li>
+          <div class="proyecto proyecto--pronto">
+            <span class="proyecto__num">04</span>
+            <div class="proyecto__texto">
+              <span class="proyecto__tag">NIGHT HUNT X · ENVIRONMENT</span>
+              <h3>[Pieza de environment]</h3>
+              <p>Cómo construí los espacios con un kit propio.</p>
+              <span class="chip-pronto">Próximamente</span>
+            </div>
+            <div class="proyecto__img"><div class="pendiente">[BLOCKOUT]</div></div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== Cómo trabajo ===== -->
+    <section class="seccion" id="como-trabajo">
+      <div class="tarjetas">
+        <div class="tarjeta">
+          <span class="etiqueta">01</span>
+          <h3>Nadie es una isla</h3>
+          <p>[Tus palabras sobre el equipo]</p>
+        </div>
+        <div class="tarjeta">
+          <span class="etiqueta">02</span>
+          <h3>Con cariño</h3>
+          <p>[Lo que amas de diseñar]</p>
+        </div>
+        <div class="tarjeta">
+          <span class="etiqueta">03</span>
+          <h3>Lo que aún no sé</h3>
+          <p>[Lo que estás trabajando ahora]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Algún día ===== -->
+    <section class="algun-dia punteado">
+      <span class="mano">algún día…</span>
+      <p>Un pequeño estudio donde un equipo viva bien haciendo juegos con personalidad. [Tu versión corta]</p>
+    </section>
+  </main>
+
+  <!-- ===== Contacto ===== -->
+  <footer class="pie" id="contacto">
+    <strong>¿Hacemos algo juntos?</strong>
+    <div class="pie__links">
+      <a href="mailto:[tu@correo.com]">[tu@correo.com]</a>
+      <a href="[URL de LinkedIn]">LinkedIn</a>
+      <a href="[URL de ArtStation]">ArtStation</a>
+      <a href="[URL de itch.io]">itch.io</a>
+    </div>
+  </footer>
+</div>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

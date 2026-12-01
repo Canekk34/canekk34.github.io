@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Por qué caminos diferentes? · Canek</title>
+  <meta name="description" content="Testing room en Unreal Engine: dos rutas que se eligen por la experiencia, no por la conveniencia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+</head>
+<body>
+<!--
+  MOLDE DE CASE STUDY
+  Esta página es el molde para todos los proyectos. Sigue el proceso:
+  idea → intención → diseño → blockout → environment → pruebas/iteración → resultado.
+  Lo que está entre [corchetes] o en cursiva es pendiente: lo llenamos con tus palabras.
+-->
+<div class="contenedor">
+
+  <nav class="nav" aria-label="Principal">
+    <a class="nav__marca" href="../index.html">
+      <img src="../assets/img/logo.png" width="40" height="40" alt="">
+      <span>Canek</span>
+    </a>
+    <div class="nav__links">
+      <a href="../index.html#niveles" aria-current="page">Niveles</a>
+      <a href="../sobre-mi.html">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero" style="padding-bottom:0">
+      <p class="migas"><a href="../index.html#niveles">Niveles</a> / 01</p>
+      <div class="etiqueta">// Proyecto personal · testing room</div>
+      <h1>¿Por qué caminos diferentes?</h1>
+      <p class="entrada">Un testing room para probar una idea: que cada camino se elija por la experiencia que quieres vivir, no por cuál es más fácil.</p>
+
+      <dl class="ficha">
+        <div><dt>Motor</dt><dd>Unreal Engine 5</dd></div>
+        <div><dt>Mi rol</dt><dd>[Level designer · todo el proyecto]</dd></div>
+        <div><dt>Equipo</dt><dd>[Solo / con quién]</dd></div>
+        <div><dt>Duración</dt><dd>[semanas o meses]</dd></div>
+      </dl>
+    </header>
+
+    <div class="caso">
+
+      <!-- 1. IDEA -->
+      <section class="paso" id="idea">
+        <div class="paso__lado">
+          <span class="etiqueta">01 · Idea</span>
+          <h2>La pregunta</h2>
+        </div>
+        <div class="paso__cuerpo">
+          <!-- BORRADOR con tus palabras de antes: revísalo -->
+          <p>En muchos juegos, cuando hay dos caminos, uno es el fácil y el otro el difícil, o uno arriesga más para ganar más. Quería otra cosa: que cada camino diera una experiencia distinta y que el jugador eligiera por la que quiere vivir, no por conveniencia.</p>
+          <p class="pregunta">[¿De dónde salió la idea? ¿Algún juego o momento que te la dio?]</p>
+        </div>
+      </section>
+
+      <!-- 2. INTENCIÓN -->
+      <section class="paso" id="intencion">
+        <div class="paso__lado">
+          <span class="etiqueta">02 · Intención</span>
+          <h2>Lo que buscaba</h2>
+        </div>
+        <div class="paso__cuerpo">
+          <p class="pregunta">[¿Qué querías que sintiera el jugador en la ruta de combate? ¿Y en la de parkour?]</p>
+          <p class="pregunta">[¿Cómo sabrías que funcionó?]</p>
+        </div>
+      </section>
+
+      <!-- 3. DISEÑO -->
+      <section class="paso" id="diseno">
+        <div class="paso__lado">
+          <span class="etiqueta">03 · Diseño</span>
+          <h2>Dos rutas sin jerarquía</h2>
+        </div>
+        <div class="paso__cuerpo">
+          <!-- BORRADOR con tus decisiones de antes: revísalo -->
+          <p>Dos rutas: la de combate y la de parkour. Para que ninguna pareciera la "correcta", las dos empiezan con la misma puerta y desde la entrada se alcanza a ver un poco de ambas.</p>
+          <div class="pendiente" style="min-height:320px">[MAPA DEL NIVEL DESDE ARRIBA · aquí irán los pings]</div>
+          <p class="pregunta">[¿Cómo dividiste el nivel en módulos? ¿Qué pasa en cada uno?]</p>
+        </div>
+      </section>
+
+      <!-- 4. BLOCKOUT -->
+      <section class="paso" id="blockout">
+        <div class="paso__lado">
+          <span class="etiqueta">04 · Blockout</span>
+          <h2>En gris</h2>
+        </div>
+        <div class="paso__cuerpo">
+          <figure class="comparar">
+            <div class="comparar__marco">
+              <div class="comparar__capa"><div class="pendiente" style="height:100%;border-radius:0">[CAPTURA BLOCKOUT]</div></div>
+              <div class="comparar__capa comparar__despues"><div class="pendiente pendiente--final" style="height:100%;border-radius:0">[CAPTURA FINAL · MISMO ÁNGULO]</div></div>
+              <span class="comparar__linea" aria-hidden="true"></span>
+              <span class="comparar__chip comparar__chip--antes">Blockout</span>
+              <span class="comparar__chip comparar__chip--despues">Final</span>
+            </div>
+            <div class="comparar__control">
+              <label for="corte-blockout">Mueve para comparar</label>
+              <input id="corte-blockout" type="range" min="0" max="100" value="50">
+            </div>
+          </figure>
+          <p class="pregunta">[¿Qué probaste primero en gris? ¿Qué cambió antes de poner arte?]</p>
+        </div>
+      </section>
+
+      <!-- 5. ENVIRONMENT -->
+      <section class="paso" id="environment">
+        <div class="paso__lado">
+          <span class="etiqueta">05 · Environment</span>
+          <h2>Que cada ruta se sienta suya</h2>
+        </div>
+        <div class="paso__cuerpo">
+          <p class="pregunta">[¿Qué hace que la ruta de combate se vea y se sienta distinta a la de parkour? ¿Color, luz, formas, landmarks?]</p>
+          <div class="pendiente" style="min-height:260px">[CAPTURAS DE CADA RUTA]</div>
+        </div>
+      </section>
+
+      <!-- 6. PRUEBAS E ITERACIÓN -->
+      <section class="paso" id="iteracion">
+        <div class="paso__lado">
+          <span class="etiqueta">06 · Pruebas</span>
+          <h2>Lo que cambió</h2>
+        </div>
+        <div class="paso__cuerpo">
+          <!-- BORRADOR con tu decisión de antes: revísalo -->
+          <p>En el módulo 3 las dos rutas estaban conectadas. Esa conexión le daba ventaja a una de ellas, así que en el rediseño la eliminé.</p>
+          <p class="pregunta">[¿Cómo te diste cuenta? ¿Quién lo probó y qué viste?]</p>
+          <div class="leccion">
+            <span class="mano">lo que aprendí</span>
+            <p class="pregunta">[en una o dos líneas]</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. RESULTADO -->
+      <section class="paso" id="resultado">
+        <div class="paso__lado">
+          <span class="etiqueta">07 · Resultado</span>
+          <h2>Dónde quedó</h2>
+        </div>
+        <div class="paso__cuerpo">
+          <div class="pendiente" style="min-height:320px">[VIDEO DE RECORRIDO · YouTube, 3 a 5 min]</div>
+          <p class="pregunta">[¿Funcionó la idea? ¿Qué no pudiste probar todavía y qué harías después?]</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="pie" id="contacto" style="margin-top:40px">
+    <strong>¿Hacemos algo juntos?</strong>
+    <div class="pie__links">
+      <a href="mailto:[tu@correo.com]">[tu@correo.com]</a>
+      <a href="[URL de LinkedIn]">LinkedIn</a>
+      <a href="[URL de ArtStation]">ArtStation</a>
+      <a href="[URL de itch.io]">itch.io</a>
+    </div>
+  </footer>
+</div>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
