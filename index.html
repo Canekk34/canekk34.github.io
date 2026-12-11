@@ -21,8 +21,10 @@
       <span>Canek</span>
     </a>
     <div class="nav__links">
+      <a href="index.html" aria-current="page">Inicio</a>
       <a href="juegos.html">Juegos</a>
       <a href="niveles.html">Niveles</a>
+      <a href="analisis.html">Análisis</a>
       <a href="sobre-mi.html">Sobre mí</a>
       <a href="#contacto">Contacto</a>
     </div>
@@ -31,10 +33,17 @@
   <main>
     <!-- ===== Portada ===== -->
     <header class="hero">
-      <div class="etiqueta">// Inicio · blockout v1</div>
-      <h1>Diseño niveles. Empiezo en gris y aprendo de cada uno.</h1>
-      <!-- PENDIENTE: tu frase en tus palabras -->
-      <p class="entrada">Soy Canek, diseñador de niveles creativo, dispuesto a aprender y crecer. [TU FRASE]</p>
+      <div class="hero__intro">
+        <div class="hero__texto">
+          <div class="etiqueta">// Inicio · blockout v1</div>
+          <h1>Diseño niveles. Empiezo en gris y aprendo de cada uno.</h1>
+          <!-- PENDIENTE: tu frase en tus palabras -->
+          <p class="entrada">Soy Canek, diseñador de niveles creativo, dispuesto a aprender y crecer. [TU FRASE]</p>
+        </div>
+        <figure class="foto-perfil foto-perfil--hero">
+          <img src="assets/img/canek.jpg" width="640" height="800" alt="Canek Cruz">
+        </figure>
+      </div>
 
       <figure class="comparar">
         <div class="comparar__marco">
@@ -103,38 +112,51 @@
         <h2>Cómo diseño</h2>
         <span class="etiqueta" style="color:#434E79">principios que saqué de jugar, analizar y equivocarme</span>
       </div>
-      <!-- PENDIENTE: confirmar con Canek cuáles 3 principios van aquí y dónde los aprendió -->
-      <div class="tarjetas">
-        <div class="tarjeta principio">
-          <span class="etiqueta">P07</span>
-          <h3>El jugador no debe perderse sin querer</h3>
-          <p>Los landmarks son parte del objetivo, no decoración. Si el jugador no puede explicar su ruta, el nivel falló.</p>
-          <span class="principio__donde">Lo aprendí en: <a href="proyectos/night-hunt-x/ancient-citadel.html">Ancient Citadel</a></span>
+      <!-- PENDIENTE: Canek confirma qué principios van aquí, el texto corto y dónde los aprendió -->
+      <div class="carrusel carrusel--tarjetas" data-carrusel>
+        <div class="carrusel__pista" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Mis principios de diseño">
+          <article class="tarjeta principio carrusel__item">
+            <span class="etiqueta">P07</span>
+            <h3>El jugador no debe perderse sin querer</h3>
+            <p>Los landmarks son parte del objetivo, no decoración. El jugador debe poder explicar su ruta.</p>
+            <span class="principio__donde">Lo aprendí en: <a href="proyectos/night-hunt-x/ancient-citadel.html">Ancient Citadel</a></span>
+          </article>
+          <article class="tarjeta principio carrusel__item">
+            <span class="etiqueta">P12</span>
+            <h3>El entorno guía la mirada</h3>
+            <p>El detalle va donde mira la cámara. El espacio se diseña para lo que el jugador va a ver.</p>
+            <span class="principio__donde">Lo aprendí en: <a href="proyectos/night-hunt-x/index.html">Night Hunt X</a></span>
+          </article>
+          <article class="tarjeta principio carrusel__item">
+            <span class="etiqueta">P02</span>
+            <h3>Cada elemento necesita personalidad y peso</h3>
+            <p>Si dos caminos se sienten iguales, el jugador elige por conveniencia, no por la experiencia.</p>
+            <span class="principio__donde">Lo aprendí en: <a href="proyectos/testing-room.html">¿Por qué caminos diferentes?</a></span>
+          </article>
+          <article class="tarjeta principio carrusel__item">
+            <span class="etiqueta">P15</span>
+            <h3>El diseño está en dónde pones los límites</h3>
+            <p>La libertad no hace elegante a un juego; lo hacen los límites que se sienten parte del mundo.</p>
+            <span class="principio__donde">Lo aprendí en: <a href="analisis.html">mi análisis de Grounded</a></span>
+          </article>
+          <article class="tarjeta principio carrusel__item">
+            <span class="etiqueta">P14</span>
+            <h3>La fricción solo vale si crea una decisión</h3>
+            <p>Si caminar o esperar no me hace decidir nada, solo me está quitando tiempo.</p>
+            <span class="principio__donde">Lo aprendí en: <a href="analisis.html">mi análisis de Flotsam</a></span>
+          </article>
+          <article class="tarjeta principio carrusel__item">
+            <span class="etiqueta">P16</span>
+            <h3>Una promesa visual necesita un pago</h3>
+            <p>Cada vista grande debe responder al menos una pregunta del jugador.</p>
+            <span class="principio__donde">Lo aprendí en: <a href="analisis.html">mi análisis de Reanimal</a></span>
+          </article>
         </div>
-        <div class="tarjeta principio">
-          <span class="etiqueta">P15</span>
-          <h3>El diseño está en dónde pones los límites</h3>
-          <p>La libertad no hace elegante a un juego; lo hacen los límites que se sienten lógicos, parte del mundo.</p>
-          <span class="principio__donde">Lo aprendí en: [proyecto o análisis]</span>
-        </div>
-        <div class="tarjeta principio">
-          <span class="etiqueta">P12</span>
-          <h3>El entorno guía la mirada</h3>
-          <p>El detalle va donde mira la cámara. El espacio se diseña para lo que el jugador va a ver.</p>
-          <span class="principio__donde">Lo aprendí en: <a href="proyectos/night-hunt-x/index.html">Night Hunt X</a></span>
-        </div>
-      </div>
-      <p style="margin-top:20px"><a href="sobre-mi.html#principios" class="enlace-flecha">Ver todos mis principios →</a></p>
-    </section>
-
-    <!-- ===== Sobre mí (breve) ===== -->
-    <section class="seccion" id="sobre-breve">
-      <div class="sobre-breve">
-        <img src="assets/img/canek.jpg" width="120" height="150" alt="Canek Cruz">
-        <div>
-          <span class="etiqueta">// Quién soy</span>
-          <p class="pregunta" style="margin:8px 0 12px">[Dos líneas: quién eres y qué te mueve]</p>
-          <a href="sobre-mi.html" class="enlace-flecha">Más sobre mí →</a>
+        <div class="carrusel__controles carrusel__controles--izq">
+          <button type="button" class="carrusel__btn" data-anterior aria-label="Principio anterior">←</button>
+          <span class="carrusel__contador" aria-live="polite"><span data-actual>01</span> / 06</span>
+          <button type="button" class="carrusel__btn" data-siguiente aria-label="Principio siguiente">→</button>
+          <a href="sobre-mi.html#principios" class="enlace-flecha" style="margin-left:auto">Ver los 17 principios →</a>
         </div>
       </div>
     </section>

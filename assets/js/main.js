@@ -32,7 +32,7 @@ document.querySelectorAll('[data-carrusel]').forEach((carrusel) => {
   };
 
   // Miniaturas: usan la imagen del panel si ya existe, si no, el número
-  const minis = items.map((item, i) => {
+  const minis = !zonaMinis ? [] : items.map((item, i) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'carrusel__mini';
@@ -46,12 +46,14 @@ document.querySelectorAll('[data-carrusel]').forEach((carrusel) => {
   });
 
   const actualizar = () => {
-    const centro = pista.scrollLeft + pista.clientWidth / 2;
-    indice = items.findIndex((it) => it.offsetLeft - pista.offsetLeft + it.clientWidth > centro);
+    // primer elemento cuyo centro ya pasó el borde izquierdo visible
+    indice = items.findIndex((it) => it.offsetLeft - pista.offsetLeft + it.clientWidth / 2 > pista.scrollLeft);
     if (indice < 0) indice = items.length - 1;
     actual.textContent = String(indice + 1).padStart(2, '0');
-    anterior.disabled = indice === 0;
-    siguiente.disabled = indice === items.length - 1;
+    const alInicio = pista.scrollLeft < 2;
+    const alFinal = pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 2;
+    anterior.disabled = indice === 0 || alInicio;
+    siguiente.disabled = indice === items.length - 1 || alFinal;
     minis.forEach((m, i) => m.setAttribute('aria-current', i === indice ? 'true' : 'false'));
   };
 

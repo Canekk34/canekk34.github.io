@@ -393,3 +393,23 @@ a.proyecto:hover .final, a.proyecto:focus-visible .final { opacity: 1; }
 /* ---------- Sobre mí breve (portada) ---------- */
 .sobre-breve { display: flex; align-items: center; gap: 24px; background: var(--blanco); border-radius: var(--radio); padding: 20px; max-width: 680px; }
 .sobre-breve img { width: 96px; height: 120px; object-fit: cover; border-radius: 8px; box-shadow: 6px 6px 0 var(--lavanda); flex: 0 0 auto; }
+
+/* ---------- Portada: intro con foto ---------- */
+.hero__intro { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; margin-bottom: 8px; }
+.hero__intro .hero__texto { flex: 1 1 480px; }
+.foto-perfil--hero { flex: 0 0 180px; }
+.foto-perfil--hero img { box-shadow: 10px 10px 0 var(--lavanda); }
+@media (max-width: 720px) { .foto-perfil--hero { flex-basis: 120px; order: -1; } }
+
+/* ---------- Carrusel de tarjetas (varias a la vez) ---------- */
+.carrusel--tarjetas .carrusel__pista { background: transparent; gap: 20px; border-radius: 0; padding: 4px 2px 8px; }
+.carrusel--tarjetas .carrusel__item { flex: 0 0 calc((100% - 40px) / 3); scroll-snap-align: start; }
+@media (max-width: 900px) { .carrusel--tarjetas .carrusel__item { flex-basis: calc((100% - 20px) / 2); } }
+@media (max-width: 600px) { .carrusel--tarjetas .carrusel__item { flex-basis: 85%; } }
+.carrusel__controles--izq { justify-content: flex-start; flex-wrap: wrap; }
+
+/* ---------- Análisis ---------- */
+.analisis { display: flex; flex-direction: column; gap: 8px; }
+.analisis__img { aspect-ratio: 16 / 9; position: relative; border-radius: 8px; overflow: hidden; margin-bottom: 6px; }
+.analisis__img > * { position: absolute; inset: 0; min-height: 0; border-radius: 0; }
+.analisis .chip-pronto { align-self: flex-start; }
