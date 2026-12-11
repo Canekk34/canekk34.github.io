@@ -47,77 +47,85 @@
       </dl>
     </header>
 
-      <section class="seccion" id="video">
-        <div class="seccion__cabeza"><h2>En video</h2></div>
-        <!-- Con YouTube: <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/ID_DEL_VIDEO" title="[título del video]" allowfullscreen loading="lazy"></iframe></div> -->
-        <div class="video"><div class="pendiente">[VIDEO · YouTube]</div></div>
-      </section>
 
-    <section class="seccion" id="paneles">
-      <div class="seccion__cabeza">
-        <h2>La presentación</h2>
-        <span class="etiqueta" style="color:#434E79">usa las flechas, desliza o elige un panel</span>
+    <section class="escenario" id="presentacion" data-visor>
+      <div class="escenario__cabeza">
+        <div>
+          <span class="etiqueta">// Así lo presento</span>
+          <h2>La presentación</h2>
+        </div>
+        <div class="visor__tabs" role="tablist" aria-label="Formato">
+          <button type="button" role="tab" id="tab-paneles" aria-controls="vista-paneles" aria-selected="true">Paneles</button>
+          <button type="button" role="tab" id="tab-video" aria-controls="vista-video" aria-selected="false" tabindex="-1">Video</button>
+          <!-- Otro video: copia el botón con id="tab-video-2" y aria-controls="vista-video-2", y copia el bloque de la vista -->
+        </div>
       </div>
-      <div class="carrusel" data-carrusel>
-        <div class="carrusel__pista" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Paneles de la presentación">
-        <figure class="panel carrusel__item">
-          <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-01.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-01.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
-          <div class="pendiente panel__img">PANEL 01</div>
-          <figcaption><span class="etiqueta">01</span> [título del panel]</figcaption>
-        </figure>
-        <figure class="panel carrusel__item">
-          <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-02.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-02.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
-          <div class="pendiente panel__img">PANEL 02</div>
-          <figcaption><span class="etiqueta">02</span> [título del panel]</figcaption>
-        </figure>
-        <figure class="panel carrusel__item">
-          <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-03.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-03.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
-          <div class="pendiente panel__img">PANEL 03</div>
-          <figcaption><span class="etiqueta">03</span> [título del panel]</figcaption>
-        </figure>
-        <figure class="panel carrusel__item">
-          <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-04.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-04.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
-          <div class="pendiente panel__img">PANEL 04</div>
-          <figcaption><span class="etiqueta">04</span> [título del panel]</figcaption>
-        </figure>
-        <figure class="panel carrusel__item">
-          <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-05.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-05.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
-          <div class="pendiente panel__img">PANEL 05</div>
-          <figcaption><span class="etiqueta">05</span> [título del panel]</figcaption>
-        </figure>
-        <figure class="panel carrusel__item">
-          <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-06.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-06.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
-          <div class="pendiente panel__img">PANEL 06</div>
-          <figcaption><span class="etiqueta">06</span> [título del panel]</figcaption>
-        </figure>
-        <figure class="panel carrusel__item">
-          <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-07.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-07.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
-          <div class="pendiente panel__img">PANEL 07</div>
-          <figcaption><span class="etiqueta">07</span> [título del panel]</figcaption>
-        </figure>
-        <figure class="panel carrusel__item">
-          <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-08.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-08.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
-          <div class="pendiente panel__img">PANEL 08</div>
-          <figcaption><span class="etiqueta">08</span> [título del panel]</figcaption>
-        </figure>
-        <figure class="panel carrusel__item">
-          <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-09.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-09.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
-          <div class="pendiente panel__img">PANEL 09</div>
-          <figcaption><span class="etiqueta">09</span> [título del panel]</figcaption>
-        </figure>
-        <figure class="panel carrusel__item">
-          <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-10.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-10.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
-          <div class="pendiente panel__img">PANEL 10</div>
-          <figcaption><span class="etiqueta">10</span> [título del panel]</figcaption>
-        </figure>
+      <div class="visor__vista" id="vista-paneles" role="tabpanel" aria-labelledby="tab-paneles">
+        <div class="carrusel" data-carrusel>
+          <div class="carrusel__pista" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Paneles de la presentación">
+          <figure class="panel carrusel__item">
+            <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-01.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-01.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
+            <div class="pendiente panel__img">PANEL 01</div>
+            <figcaption><span class="etiqueta">01</span> [título del panel]</figcaption>
+          </figure>
+          <figure class="panel carrusel__item">
+            <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-02.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-02.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
+            <div class="pendiente panel__img">PANEL 02</div>
+            <figcaption><span class="etiqueta">02</span> [título del panel]</figcaption>
+          </figure>
+          <figure class="panel carrusel__item">
+            <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-03.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-03.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
+            <div class="pendiente panel__img">PANEL 03</div>
+            <figcaption><span class="etiqueta">03</span> [título del panel]</figcaption>
+          </figure>
+          <figure class="panel carrusel__item">
+            <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-04.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-04.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
+            <div class="pendiente panel__img">PANEL 04</div>
+            <figcaption><span class="etiqueta">04</span> [título del panel]</figcaption>
+          </figure>
+          <figure class="panel carrusel__item">
+            <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-05.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-05.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
+            <div class="pendiente panel__img">PANEL 05</div>
+            <figcaption><span class="etiqueta">05</span> [título del panel]</figcaption>
+          </figure>
+          <figure class="panel carrusel__item">
+            <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-06.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-06.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
+            <div class="pendiente panel__img">PANEL 06</div>
+            <figcaption><span class="etiqueta">06</span> [título del panel]</figcaption>
+          </figure>
+          <figure class="panel carrusel__item">
+            <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-07.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-07.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
+            <div class="pendiente panel__img">PANEL 07</div>
+            <figcaption><span class="etiqueta">07</span> [título del panel]</figcaption>
+          </figure>
+          <figure class="panel carrusel__item">
+            <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-08.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-08.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
+            <div class="pendiente panel__img">PANEL 08</div>
+            <figcaption><span class="etiqueta">08</span> [título del panel]</figcaption>
+          </figure>
+          <figure class="panel carrusel__item">
+            <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-09.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-09.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
+            <div class="pendiente panel__img">PANEL 09</div>
+            <figcaption><span class="etiqueta">09</span> [título del panel]</figcaption>
+          </figure>
+          <figure class="panel carrusel__item">
+            <!-- Con imagen: <a href="../../assets/img/night-hunt-x/hollow-graves/panel-10.jpg" target="_blank" rel="noopener"><img src="../../assets/img/night-hunt-x/hollow-graves/panel-10.jpg" alt="[descripción del panel]" loading="lazy"></a> -->
+            <div class="pendiente panel__img">PANEL 10</div>
+            <figcaption><span class="etiqueta">10</span> [título del panel]</figcaption>
+          </figure>
+          </div>
+          <div class="carrusel__controles">
+            <button type="button" class="carrusel__btn" data-anterior aria-label="Panel anterior">←</button>
+            <span class="carrusel__contador" aria-live="polite"><span data-actual>01</span> / 10</span>
+            <button type="button" class="carrusel__btn" data-siguiente aria-label="Panel siguiente">→</button>
+            <button type="button" class="carrusel__btn carrusel__btn--completa" data-completa aria-label="Ver en pantalla completa">⤢</button>
+          </div>
+          <div class="carrusel__miniaturas" data-miniaturas aria-label="Ir a un panel"></div>
         </div>
-        <div class="carrusel__controles">
-          <button type="button" class="carrusel__btn" data-anterior aria-label="Panel anterior">←</button>
-          <span class="carrusel__contador" aria-live="polite"><span data-actual>01</span> / 10</span>
-          <button type="button" class="carrusel__btn" data-siguiente aria-label="Panel siguiente">→</button>
-          <button type="button" class="carrusel__btn carrusel__btn--completa" data-completa aria-label="Ver en pantalla completa">⤢</button>
-        </div>
-        <div class="carrusel__miniaturas" data-miniaturas aria-label="Ir a un panel"></div>
+      </div>
+      <div class="visor__vista" id="vista-video" role="tabpanel" aria-labelledby="tab-video" hidden>
+          <!-- Con YouTube: <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/ID_DEL_VIDEO" title="[título del video]" allowfullscreen loading="lazy"></iframe></div> -->
+          <div class="video"><div class="pendiente">[VIDEO · YouTube]</div></div>
       </div>
     </section>
 

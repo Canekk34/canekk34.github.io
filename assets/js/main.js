@@ -75,3 +75,29 @@ document.querySelectorAll('[data-carrusel]').forEach((carrusel) => {
 
   actualizar();
 });
+
+// Visor con pestañas (Paneles / Video): detiene el video al salir de su pestaña
+document.querySelectorAll('[data-visor]').forEach((visor) => {
+  const tabs = [...visor.querySelectorAll('[role="tab"]')];
+  if (!tabs.length) return;
+  const mostrar = (tab) => {
+    tabs.forEach((t) => {
+      const activa = t === tab;
+      t.setAttribute('aria-selected', activa);
+      t.tabIndex = activa ? 0 : -1;
+      const vista = visor.querySelector('#' + t.getAttribute('aria-controls'));
+      if (!vista) return;
+      if (!activa && !vista.hidden) {
+        vista.querySelectorAll('iframe').forEach((f) => { const src = f.src; f.src = ''; f.src = src; });
+      }
+      vista.hidden = !activa;
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => mostrar(t));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); mostrar(n); }
+    });
+  });
+});

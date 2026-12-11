@@ -27,7 +27,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--fondo);
@@ -272,3 +272,33 @@ a.proyecto:hover .final, a.proyecto:focus-visible .final { opacity: 1; }
 .carrusel__mini img { width: 100%; height: 100%; object-fit: cover; }
 .carrusel__mini[aria-current="true"] { border-color: var(--acento); }
 @media (max-width: 600px) { .carrusel__mini { width: 52px; } }
+
+/* ---------- Escenario oscuro (visor de la presentación) ---------- */
+.escenario {
+  margin: 16px calc(50% - 50vw) 72px;
+  padding-top: 56px; padding-bottom: 56px;
+  padding-left: max(24px, calc(50vw - 520px)); padding-right: max(24px, calc(50vw - 520px));
+  background-color: var(--navy); color: var(--fondo);
+  background-image:
+    linear-gradient(rgba(213,216,255,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(213,216,255,.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.escenario__cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
+.escenario__cabeza .etiqueta { color: var(--lavanda); }
+.escenario__cabeza h2 { color: var(--fondo); margin-top: 6px; }
+.escenario .carrusel__pista { background: #050B1E; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.escenario .carrusel__contador { color: var(--lavanda); }
+.escenario .carrusel__btn { background: transparent; color: var(--fondo); border-color: rgba(213,216,255,.4); }
+.escenario .carrusel__btn:hover { background: var(--fondo); color: var(--navy); }
+.escenario .carrusel__btn:disabled { background: transparent; color: var(--fondo); }
+.escenario .carrusel__mini { background: #434E79; color: var(--lavanda); }
+.escenario .video { box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.escenario .video .pendiente { background: #434E79; color: var(--lavanda); }
+
+.visor__tabs { display: inline-flex; background: rgba(213,216,255,.1); border-radius: 999px; padding: 4px; }
+.visor__tabs button {
+  border: 0; background: transparent; color: var(--lavanda); font: 600 14px var(--f-texto);
+  padding: 10px 18px; border-radius: 999px; cursor: pointer; min-height: 40px;
+}
+.visor__tabs button[aria-selected="true"] { background: var(--fondo); color: var(--navy); }
