@@ -101,3 +101,25 @@ document.querySelectorAll('[data-visor]').forEach((visor) => {
     });
   });
 });
+
+// Comparador: resalta la versión que estás viendo y deja tocar las etiquetas para ver una completa
+document.querySelectorAll('.comparar').forEach((comparador) => {
+  const marco = comparador.querySelector('.comparar__marco');
+  const control = comparador.querySelector('input[type="range"]');
+  const antes = comparador.querySelector('.comparar__chip--antes');
+  const despues = comparador.querySelector('.comparar__chip--despues');
+  if (!marco || !control || !antes || !despues) return;
+  const marcar = () => {
+    const v = Number(control.value);
+    marco.dataset.lado = v > 55 ? 'antes' : v < 45 ? 'despues' : 'mitad';
+  };
+  const ir = (v) => { control.value = v; control.dispatchEvent(new Event('input')); };
+  [[antes, 100], [despues, 0]].forEach(([chip, v]) => {
+    chip.setAttribute('role', 'button');
+    chip.tabIndex = 0;
+    chip.addEventListener('click', () => ir(v));
+    chip.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ir(v); } });
+  });
+  control.addEventListener('input', marcar);
+  marcar();
+});

@@ -369,3 +369,27 @@ a.proyecto:hover .final, a.proyecto:focus-visible .final { opacity: 1; }
 .proyecto__img > img { width: 100%; height: 100%; object-fit: cover; }
 .portada-pieza .comparar__marco { height: auto; aspect-ratio: 16 / 9; }
 .portada-nota { max-width: 720px; font-size: 15px; line-height: 1.6; color: var(--suave); margin-top: 10px; }
+
+/* Comparador: la etiqueta de la versión que no estás viendo se apaga */
+.comparar__chip { cursor: pointer; transition: opacity .25s, transform .25s; }
+.comparar__marco[data-lado="antes"] .comparar__chip--despues,
+.comparar__marco[data-lado="despues"] .comparar__chip--antes { opacity: .3; }
+.comparar__marco[data-lado="antes"] .comparar__chip--antes,
+.comparar__marco[data-lado="despues"] .comparar__chip--despues { transform: scale(1.08); }
+.comparar__despues, .comparar__linea { transition: none; }
+.comparar__capa { transition: filter .3s ease; }
+.comparar__marco[data-lado="antes"] .comparar__despues,
+.comparar__marco[data-lado="despues"] .comparar__capa:not(.comparar__despues) { filter: brightness(.4) saturate(.6); }
+
+/* ---------- Principios ---------- */
+.principio { display: flex; flex-direction: column; gap: 6px; }
+.principio h3 { margin: 4px 0 4px; }
+.principio__donde { margin-top: auto; padding-top: 10px; font-size: 14px; color: var(--suave); border-top: 1px dashed var(--gris-3); }
+.enlace-flecha { font-weight: 600; text-decoration: none; }
+.principios { list-style: none; margin: 0; padding: 0; columns: 2 360px; column-gap: 40px; }
+.principios li { break-inside: avoid; padding: 10px 0; border-top: 1px dashed var(--gris-3); }
+.principios .etiqueta { margin-right: 6px; }
+
+/* ---------- Sobre mí breve (portada) ---------- */
+.sobre-breve { display: flex; align-items: center; gap: 24px; background: var(--blanco); border-radius: var(--radio); padding: 20px; max-width: 680px; }
+.sobre-breve img { width: 96px; height: 120px; object-fit: cover; border-radius: 8px; box-shadow: 6px 6px 0 var(--lavanda); flex: 0 0 auto; }
