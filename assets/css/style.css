@@ -318,3 +318,53 @@ a.proyecto:hover .final, a.proyecto:focus-visible .final { opacity: 1; }
 
 /* ---------- Portada de cada pieza ---------- */
 .portada-pieza { margin: 8px 0 32px; }
+
+/* ---------- Par blockout / final (cuando no son del mismo ángulo) ---------- */
+.dupla { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.dupla__item { margin: 0; position: relative; }
+.dupla__item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radio); }
+.dupla__item a:hover img { outline: 3px solid var(--acento); outline-offset: 3px; }
+.dupla__item figcaption { position: absolute; left: 0; right: 0; bottom: 0; height: 0; }
+
+/* ---------- Ficha abajo ---------- */
+.seccion--ficha { padding-bottom: 24px; }
+.ficha--abajo { margin: 10px 0 0; }
+
+/* ---------- Tarjeta de juego (portada) ---------- */
+.juego {
+  display: flex; flex-wrap: wrap; gap: 0; overflow: hidden;
+  background: var(--navy); color: var(--fondo); border-radius: var(--radio); text-decoration: none;
+}
+.juego__img { flex: 1 1 420px; min-height: 260px; position: relative; }
+.juego__img > *, .juego__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.juego__texto { flex: 1 1 320px; padding: 32px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.juego__texto .proyecto__tag { color: var(--lavanda); }
+.juego__texto h3 { font-size: 30px; color: var(--fondo); }
+.juego__texto .pregunta { color: var(--lavanda); margin: 0; }
+.juego__texto .chip-pronto { color: var(--lavanda); border-color: rgba(213,216,255,.4); }
+.juego__ir { margin-top: auto; font-weight: 600; color: var(--fondo); }
+.juego:hover .juego__ir { color: var(--lavanda); }
+.juego:hover { color: var(--fondo); }
+
+/* ---------- Portada: destacado ---------- */
+.destacados { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.destacado {
+  display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--navy);
+  background: var(--blanco); border-radius: var(--radio); padding: 12px 12px 20px;
+}
+.destacado__img { aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; position: relative; margin-bottom: 8px; }
+.destacado__img > *, .destacado__img img { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 0; }
+.destacado .proyecto__tag, .destacado h3, .destacado__ir { padding: 0 8px; }
+.destacado h3 { font-size: 20px; }
+.destacado__ir { font-weight: 600; color: var(--acento); margin-top: 4px; }
+.destacado:hover h3 { color: var(--acento); }
+.descarga--claro { background: var(--blanco); color: var(--navy); border: 1px solid var(--gris-3); }
+
+/* ---------- Experimentos: tarjeta clara ---------- */
+.juego--experimento { background: var(--blanco); color: var(--navy); border: 1px dashed var(--gris-3); }
+.juego--experimento .juego__texto h3, .juego--experimento .juego__ir { color: var(--navy); }
+.juego--experimento .proyecto__tag, .juego--experimento .pregunta { color: var(--suave); }
+.juego--experimento:hover { color: var(--navy); }
+.juego--experimento:hover .juego__ir { color: var(--acento); }
+.proyecto__img > img { width: 100%; height: 100%; object-fit: cover; }
+.portada-pieza .comparar__marco { height: auto; aspect-ratio: 16 / 9; }
