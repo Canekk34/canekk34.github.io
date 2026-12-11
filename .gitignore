@@ -1,0 +1,18 @@
+# ---------------------------------------------------------
+# CANDADO DE NIGHT HUNT X
+# El repositorio es público (incluida la rama "desarrollo").
+# Mientras estas líneas existan, Git ignora las imágenes,
+# PDF y videos de Night Hunt X: puedes ponerlos en sus
+# carpetas para ver la página en tu computadora sin que
+# se suban a GitHub.
+# El día del lanzamiento (enero 2027) se borran estas
+# líneas y se hace commit.
+# ---------------------------------------------------------
+assets/img/night-hunt-x/**
+!assets/img/night-hunt-x/**/
+!assets/img/night-hunt-x/**/.gitkeep
+assets/docs/*
+!assets/docs/.gitkeep
+
+# Archivos temporales
+*.tmp
