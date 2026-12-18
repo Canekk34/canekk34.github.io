@@ -101,7 +101,7 @@
   .exp-quote { display: flex; gap: 12px; align-items: flex-start; font-size: 18px; }
 
   /* Tabla de predicciones */
-  .exp-tabla { width: 100%; border-collapse: collapse; background: #fff; border-radius: 6px; overflow: hidden; font-size: 16px; box-shadow: 0 6px 22px rgba(28,36,51,.10); }
+  .exp-tabla { color: var(--tinta); width: 100%; border-collapse: collapse; background: #fff; border-radius: 6px; overflow: hidden; font-size: 16px; box-shadow: 0 6px 22px rgba(28,36,51,.10); }
   .exp-tabla th, .exp-tabla td { text-align: left; padding: 18px 20px; border-bottom: 1px solid #e6e4dc; vertical-align: top; }
   .exp-tabla th { font: 600 12px var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--suave); }
   .exp-tabla td:first-child { font: 600 13px var(--f-mono); color: var(--suave); }
@@ -137,7 +137,136 @@
   .tema-exp .pie { background: var(--grafito-2); }
   .tema-exp .comparar__control label { color: #B9C0CC; }
 
+  /* ---------- Variante de .comparar: el deslizador cuenta la historia ---------- */
+  .comparar--historia { display: grid; grid-template-columns: 1.55fr 1fr; gap: 40px; align-items: center; }
+  .comparar--historia .comparar__marco { height: auto; aspect-ratio: 1210 / 765; }
+  .comparar--historia .comparar__control { grid-column: 1; }
+  .comparar__capa svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .historia { grid-row: 1 / span 2; grid-column: 2; }
+  .historia__paso { display: none; }
+  .historia__paso .etiqueta { color: #8C94A3; }
+  .historia__paso h3 { color: #EEF1F4; font-size: 26px; margin: 8px 0 14px; }
+  .historia__paso p { margin: 0 0 12px; }
+  .historia__paso .fichas { margin: 0 0 16px; }
+  .historia__pasos { display: flex; gap: 6px; margin-bottom: 22px; }
+  .historia__pasos span { height: 4px; flex: 1; border-radius: 2px; background: #3A3F4B; transition: background .3s; }
+  .comparar--historia:has([data-lado="antes"]) .historia__paso--antes,
+  .comparar--historia:has([data-lado="mitad"]) .historia__paso--mitad,
+  .comparar--historia:has([data-lado="despues"]) .historia__paso--despues { display: block; animation: aparecer .35s ease; }
+  .comparar--historia:has([data-lado="antes"]) .historia__pasos span:nth-child(1),
+  .comparar--historia:has([data-lado="mitad"]) .historia__pasos span:nth-child(-n+2),
+  .comparar--historia:has([data-lado="despues"]) .historia__pasos span { background: var(--a); }
+  @keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* Portada: las dos perspectivas del jugador en un solo deslizador */
+  .comparar--portada .comparar__marco { height: auto; aspect-ratio: 16 / 9; }
+  .comparar--portada .comparar__chip--antes { background: var(--a); color: var(--grafito); }
+  .comparar--portada .comparar__chip--despues { background: var(--b); color: var(--grafito); }
+  .portada-pie { min-height: 3.2em; margin-top: 12px; font-size: 15px; color: #B9C0CC; }
+  .portada-pie span { display: none; }
+  .comparar--portada:has([data-lado="antes"]) .portada-pie .pp-a,
+  .comparar--portada:has([data-lado="mitad"]) .portada-pie .pp-m,
+  .comparar--portada:has([data-lado="despues"]) .portada-pie .pp-b { display: inline; }
+
+  /* Historia en 2 partes (planeación → blockout): la mitad se lee como la primera parte */
+  .comparar--dos .comparar__marco { aspect-ratio: 16 / 9; }
+  .comparar--dos .comparar__capa { background: #fff; }
+  .comparar--dos .comparar__despues { background: #5f84b6; }
+  .comparar--dos .comparar__capa img { object-fit: contain; }
+  .comparar--dos:has([data-lado="mitad"]) .historia__paso--antes { display: block; }
+  .comparar--dos:has([data-lado="mitad"]) .historia__pasos span:nth-child(1) { background: var(--a); }
+  .comparar--dos:has([data-lado="mitad"]) .historia__pasos span:nth-child(2) { background: #3A3F4B; }
+  .historia__paso .nota { margin-top: 14px; padding: 14px 16px; }
+  .historia__paso .nota p { font-size: 15px; }
+  .banda--ruta-b .comparar--historia { --a: var(--b); }
+  .exp-clip video[data-auto] { cursor: pointer; }
+  .exp-tres { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .exp-clips-pie { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; }
+
+  /* Principios: variante de .tarjeta */
+  .principio-exp { display: flex; flex-direction: column; gap: 12px; }
+  .principio-exp img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+  .principio-exp h3 { font-size: 22px; margin: 4px 0 0; }
+  .principio-exp .frase { font-weight: 600; font-size: 17px; }
+  .principio-exp dl { margin: 6px 0 0; display: grid; gap: 10px; }
+  .principio-exp dt { font: 600 11px var(--f-mono); color: var(--suave); text-transform: uppercase; letter-spacing: .05em; }
+  .principio-exp dd { margin: 2px 0 0; font-size: 15px; }
+  .principio-exp .ir { margin-top: auto; font: 600 14px var(--f-mono); text-decoration: none; }
+
+  /* Banda de ruta: carril de color a la izquierda, como en la presentación */
+  .banda--ruta-a { box-shadow: inset 10px 0 0 var(--a); }
+  .banda--ruta-b { box-shadow: inset 10px 0 0 var(--b); }
+  .banda--ruta-a .banda__num { color: var(--a); } .banda--ruta-b .banda__num { color: var(--b); }
+  .ruta-fila { display: grid; grid-template-columns: 1.5fr 1fr; gap: 44px; align-items: start; }
+  .ruta-fila + .ruta-fila { margin-top: 64px; }
+  .ruta-iso { position: relative; border-radius: 8px; overflow: hidden; }
+  .ruta-iso img { width: 100%; display: block; }
+  .ruta-iso svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ruta-iso .pin { position: absolute; transform: translate(-50%, -50%); font: 700 13px var(--f-titulo); background: var(--b); color: var(--grafito); padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
+  .beats { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; counter-reset: beat; }
+  .beats li { counter-increment: beat; display: flex; gap: 12px; align-items: center; color: #EEF1F4; font: 500 16px var(--f-titulo); }
+  .beats li::before { content: counter(beat); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--a); color: var(--a); font-size: 12px; flex: none; }
+  .banda--ruta-b .beats li::before { border-color: var(--b); color: var(--b); }
+  .ruta-listas { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 8px; }
+  .ruta-listas h3 { font-size: 16px; margin: 0 0 6px; }
+  .ruta-listas ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .ruta-listas li { padding-left: 22px; position: relative; color: #B9C0CC; font-size: 15px; }
+  .ruta-listas li::before { position: absolute; left: 0; font-weight: 700; }
+  .ruta-listas .mas li::before { content: "+"; color: var(--a); } .ruta-listas .menos li::before { content: "−"; color: var(--b); }
+  .predicciones { display: grid; gap: 14px; margin-top: 28px; }
+  .predicciones .nota { position: relative; padding-bottom: 40px; }
+  .predicciones .sello { position: absolute; right: 14px; bottom: 10px; }
+
+  /* Tonos de banda: cada parte de la historia con su fondo */
+  .banda--grafito-2 { background: #1f222b; color: #EEF1F4; }
+  .banda--grafito-2 .entrada { color: #B9C0CC; }
+  .banda--ruta-a { background: #13201f; color: #EEF1F4; }
+  .banda--ruta-b { background: #221815; color: #EEF1F4; }
+
+  /* Variante de .carrusel: una diapositiva por parte de la ruta */
+  .carrusel--ruta .carrusel__pista { background: transparent; border-radius: 0; gap: 40px; }
+  .carrusel--ruta .carrusel__item { padding: 4px 2px; }
+  .carrusel--ruta .ruta-fila { align-items: center; }
+  .carrusel--ruta .carrusel__btn { background: transparent; color: #EEF1F4; border-color: #3A3F4B; }
+  .carrusel--ruta .carrusel__btn:hover { background: #EEF1F4; color: var(--grafito); }
+  .carrusel--ruta .carrusel__btn:disabled { background: transparent; color: #EEF1F4; }
+  .carrusel--ruta .carrusel__contador { color: #8C94A3; }
+  .ruta-pasos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+  .ruta-pasos button { font: 600 13px var(--f-mono); padding: 8px 14px; border-radius: 99px; border: 1px solid #3A3F4B; background: transparent; color: #8C94A3; cursor: pointer; }
+  .ruta-pasos button[aria-current="true"] { color: var(--grafito); background: var(--a); border-color: var(--a); }
+  .banda--ruta-b .ruta-pasos button[aria-current="true"] { background: var(--b); border-color: var(--b); }
+
+  /* Carrusel sobre papel */
+  .carrusel--papel .carrusel__btn { color: var(--tinta); border-color: #c9c6bb; }
+  .carrusel--papel .carrusel__btn:hover { background: var(--tinta); color: var(--papel); }
+  .carrusel--papel .carrusel__btn:disabled { color: var(--tinta); }
+  .carrusel--papel .carrusel__contador { color: var(--suave); }
+  .carrusel--papel .ruta-pasos button { border-color: #c9c6bb; color: var(--suave); }
+  .carrusel--papel .ruta-pasos button[aria-current="true"] { background: var(--mio); border-color: var(--mio); color: #fff; }
+  .paso-principio h3 { font-size: 28px; margin: 6px 0 12px; }
+  .paso-principio .frase { font: 600 19px/1.45 var(--f-titulo); margin: 0 0 22px; }
+  .paso-principio .linea { display: grid; grid-template-columns: 120px 1fr; gap: 6px 16px; padding: 12px 0; border-top: 1px dashed #c9c6bb; font-size: 15px; }
+  .paso-principio .linea dt { font: 600 11px var(--f-mono); color: var(--suave); text-transform: uppercase; letter-spacing: .05em; padding-top: 3px; }
+  .paso-principio .linea dd { margin: 0; }
+  .paso-principio img { width: 100%; border-radius: 8px; }
+  .ronda { font: 700 clamp(26px, 3vw, 34px) var(--f-titulo); color: #EEF1F4; margin: 4px 0 10px; }
+  .metodo { display: grid; gap: 14px; }
+  .metodo .nota p { font-size: 15px; }
+
+  .banda--ruta-a .etiqueta:not(.nota .etiqueta), .banda--ruta-b .etiqueta:not(.nota .etiqueta), .banda--grafito-2 .etiqueta:not(.nota .etiqueta) { color: #8C94A3; }
+  /* Lo que cambiaría: problema → cambio */
+  .cambios { display: grid; gap: 14px; }
+  .cambio-par { display: grid; grid-template-columns: 1fr auto 1.3fr; gap: 18px; align-items: center; }
+  .cambio-par .problema { color: #B9C0CC; font-size: 15px; border-left: 3px solid var(--b); padding-left: 14px; }
+  .cambio-par .flecha { color: #8C94A3; font: 700 20px var(--f-titulo); }
+  .cambio-par .nota p { font-size: 15px; }
+  .pov-par { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
   @media (max-width: 820px) {
+    .cambio-par { grid-template-columns: 1fr; gap: 8px; } .cambio-par .flecha { display: none; }
+    .ruta-fila, .ruta-listas { grid-template-columns: 1fr; }
+    .comparar--historia { grid-template-columns: 1fr; }
+    .historia, .comparar--historia .comparar__control { grid-column: 1; grid-row: auto; }
     .exp-hero, .exp-dos, .exp-tres { grid-template-columns: 1fr; }
     .banda { min-height: 0; }
     .exp-tabla { font-size: 14px; } .exp-tabla th, .exp-tabla td { padding: 12px; }
@@ -168,16 +297,29 @@
       <div class="exp-hero">
         <div>
           <p class="migas"><a href="../juegos.html#experimentos">Experimentos</a> / Experiment 01</p>
-          <span class="banda__num">// EXPERIMENT 01 · UNREAL ENGINE 5.8</span>
-          <h1>¿Por qué caminos diferentes?</h1>
-          <p class="entrada" style="margin:0">Si el jugador puede elegir entre dos rutas, ¿elige por lo que promete cada una o por cuál parece más fácil?</p>
+          <span class="banda__num">// EXPERIMENT 01 · ¿POR QUÉ CAMINOS DIFERENTES?</span>
+          <h1>¿El diseño puede influir en la decisión del jugador?</h1>
           <div class="exp-resultado"><span class="b">B 4/4</span><span class="fl">→</span><span class="a">A 4/5</span>
-            <small>Abrir la entrada de la Ruta A invirtió la elección entre la ronda 1 y la ronda 2.</small></div>
+            <small>Ronda 1 → ronda 2 · qué ruta eligieron los testers</small></div>
         </div>
-        <div class="exp-clip">
-          <video src="../assets/video/testing-room/flujo-dp.mp4" poster="../assets/img/testing-room/flujo-dp.jpg" autoplay muted loop playsinline preload="metadata" aria-label="El jugador llega al Decision Point y ve las dos entradas"></video>
-          <span class="exp-clip__etq">Decision Point · build final</span>
-        </div>
+        <figure class="comparar comparar--portada">
+          <div class="comparar__marco">
+            <div class="comparar__capa"><img src="../assets/img/testing-room/povA.jpg" alt="Lo que ve el jugador hacia la Ruta A: el arco y un vigía en la ventana"></div>
+            <div class="comparar__capa comparar__despues"><img src="../assets/img/testing-room/povB.jpg" alt="Lo que ve el jugador hacia la Ruta B: la lava"></div>
+            <span class="comparar__linea" aria-hidden="true"></span>
+            <span class="comparar__chip comparar__chip--antes">A · Conquista</span>
+            <span class="comparar__chip comparar__chip--despues">B · Escape de lava</span>
+          </div>
+          <div class="comparar__control">
+            <label for="corte-portada">Desde el Decision Point, ¿cuál eliges?</label>
+            <input id="corte-portada" type="range" min="0" max="100" value="50">
+          </div>
+          <p class="portada-pie">
+            <span class="pp-m">Las dos entradas que ve el jugador antes de decidir. Mueve la línea o toca una etiqueta.</span>
+            <span class="pp-a"><strong style="color:var(--a)">Ruta A:</strong> el arco abierto y un vigía en la ventana prometen combate en una fortaleza.</span>
+            <span class="pp-b"><strong style="color:var(--b)">Ruta B:</strong> la lava a la vista promete un escape bajo presión.</span>
+          </p>
+        </figure>
       </div>
       <dl class="ficha ficha--linea">
         <div><dt>Mi rol</dt><dd>Diseño, blockout, playtesting e iteración</dd></div>
@@ -202,139 +344,392 @@
       </details>
     </section>
 
-    <!-- 2 · EL DISEÑO DE LA PRUEBA -->
+    <!-- 2 · EL DISEÑO DE LA PRUEBA: planeación → blockout, una sola historia -->
     <section class="banda banda--grafito" id="diseno">
       <span class="banda__num">02 · DECISION POINT</span>
       <h2>Un cuarto, dos experiencias, una decisión</h2>
-      <div class="exp-dos" style="margin-bottom:36px">
+      <div class="exp-dos" style="margin-bottom:44px">
         <div class="nota nota--a"><span class="etiqueta">Ruta A</span><p><strong>Conquista.</strong> Combate vertical en una fortaleza: ganar terreno, cubrirse y conquistar la cima.</p></div>
         <div class="nota nota--b"><span class="etiqueta">Ruta B</span><p><strong>Escape de lava.</strong> Traversal con lava que sube: moverse es vivir, detenerse es riesgo.</p></div>
       </div>
-      <figure class="exp-figura">
-        <img src="../assets/img/testing-room/mapa.jpg" alt="Vista superior del blockout: a la izquierda la Ruta B sobre lava, al centro el Decision Point y a la derecha la fortaleza de la Ruta A" loading="lazy">
-        <figcaption>Vista superior del blockout · al cruzar una entrada, un punto de no retorno cierra el camino: la decisión pesa.</figcaption>
-      </figure>
-      <details class="evidencia">
-        <summary>Del papel al blockout</summary>
-        <div class="exp-dos" style="align-items:start">
-          <figure class="exp-figura"><img src="../assets/img/testing-room/boceto.jpg" alt="Boceto del Decision Point, versión 3" loading="lazy"><figcaption>Boceto v3 · 18 oct · conos de visión, alturas y punto de no retorno.</figcaption></figure>
-          <div style="display:grid;gap:16px">
+      <figure class="comparar comparar--historia comparar--dos">
+        <div class="comparar__marco">
+          <div class="comparar__capa"><img src="../assets/img/testing-room/boceto.jpg" alt="Boceto del Decision Point, versión 3: conos de visión, alturas y punto de no retorno"></div>
+          <div class="comparar__capa comparar__despues"><img src="../assets/img/testing-room/mapa.jpg" alt="Vista superior del blockout: la Ruta B sobre lava, el Decision Point y la fortaleza de la Ruta A"></div>
+          <span class="comparar__linea" aria-hidden="true"></span>
+          <span class="comparar__chip comparar__chip--antes">Planeación</span>
+          <span class="comparar__chip comparar__chip--despues">Blockout</span>
+        </div>
+        <div class="comparar__control">
+          <label for="corte-diseno">Mueve la línea: del papel al motor →</label>
+          <input id="corte-diseno" type="range" min="0" max="100" value="100">
+        </div>
+        <div class="historia" aria-live="polite">
+          <div class="historia__pasos" aria-hidden="true"><span></span><span></span></div>
+          <div class="historia__paso historia__paso--antes">
+            <span class="etiqueta">1 de 2 · Planeación · 18 oct</span>
+            <h3>Rutas opuestas, vista limitada y un punto de no retorno</h3>
+            <p>En el boceto v3 dibujé los conos de visión, las alturas y el punto de no retorno del Decision Point.</p>
             <div class="nota"><span class="etiqueta">Decisión · opción C</span><p>Rutas en direcciones opuestas, una vista limitada de cada una y un punto de no retorno. La visión limitada cumple la función del arquetipo de Cyberpunk 2077 (GDC).</p></div>
+          </div>
+          <div class="historia__paso historia__paso--despues">
+            <span class="etiqueta">2 de 2 · Blockout en Unreal · nov</span>
+            <h3>Medir antes de dibujar cada ruta</h3>
+            <p>Al cruzar una entrada, un punto de no retorno cierra el camino: la decisión pesa.</p>
             <div class="nota"><span class="etiqueta">Métricas · 13 nov</span><p>Salto: 3 m caminando, 5 m corriendo, 1.5 m de alto. Se sube sin pensar hasta 1.2 m; pared desde 2 m.</p></div>
             <div class="nota"><span class="etiqueta">Combate · 20 nov</span><p>Le pego al enemigo desde más de 43 m; él solo me ve a 10 m. <span class="mano">→ el riesgo del alcance ya estaba aquí</span></p></div>
           </div>
         </div>
+      </figure>
+      <details class="evidencia">
+        <summary>Ver el recorrido del Decision Point · 19 s</summary>
+        <div class="exp-clip"><video src="../assets/video/testing-room/flujo-dp.mp4" poster="../assets/img/testing-room/flujo-dp.jpg" controls muted loop playsinline preload="none" aria-label="Recorrido del Decision Point, 19 s"></video></div>
       </details>
     </section>
 
-    <!-- 3 · LO QUE ESPERABA VS LO QUE PASÓ -->
-    <section class="banda banda--papel" id="predicciones">
-      <span class="banda__num">03 · PLAYTEST</span>
+    <!-- 3 · PRINCIPIOS: el criterio que puse a prueba (carrusel: un principio por diapositiva) -->
+    <section class="banda banda--papel" id="principios">
+      <span class="banda__num">03 · CRITERIO</span>
+      <h2>Principios que puse a prueba</h2>
+      <p class="entrada">Elegí tres principios de level design y diseñé el cuarto para probarlos. Cada uno con lo que esperaba, cómo lo probé y lo que pasó.</p>
+      <div class="carrusel carrusel--ruta carrusel--papel" data-carrusel>
+        <div class="ruta-pasos" aria-label="Partes"><button type="button" data-ir="0">1 · Openings attract</button><button type="button" data-ir="1">2 · La entrada promete una experiencia</button><button type="button" data-ir="2">3 · Risk / Pressure</button></div>
+        <div class="carrusel__pista" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Principios">
+          <div class="carrusel__item" role="group" aria-roledescription="diapositiva" aria-label="1 de 3: Openings attract">
+            <div class="ruta-fila paso-principio">
+              <img src="../assets/img/testing-room/portada-ronda2.jpg" alt="" loading="lazy">
+              <div>
+                <span class="etiqueta">Principio 1</span>
+                <h3>Openings attract</h3>
+                <p class="frase">Las puertas abiertas invitan a la gente a entrar, y las visualmente cerradas, aunque no lo estén, hacen que la pasen por alto.</p>
+                <dl>
+                  <div class="linea"><dt>Lo que esperaba</dt><dd>Que una entrada que se lee abierta atrae más que una que parece cerrada.</dd></div>
+                  <div class="linea"><dt>Cómo lo probé</dt><dd>Abrí y agrandé la entrada de la A entre la ronda 1 y la 2, con el mismo encuadre.</dd></div>
+                  <div class="linea"><dt>Qué pasó</dt><dd>B 4/4 → A 4/5. <span class="sello sello--si">SE CUMPLIÓ</span></dd></div>
+                </dl>
+                <a class="ir" href="#cambio" style="font:600 14px var(--f-mono);text-decoration:none">Ver la iteración →</a>
+              </div>
+            </div>
+          </div>
+          <div class="carrusel__item" role="group" aria-roledescription="diapositiva" aria-label="2 de 3: La entrada promete una experiencia">
+            <div class="ruta-fila paso-principio">
+              <div><div class="pov-par"><div class="exp-clip exp-clip--a"><img src="../assets/img/testing-room/povA.jpg" alt="Lo que ve el jugador hacia la Ruta A: el arco y un vigía en la ventana" loading="lazy"><span class="exp-clip__etq">Mirando a la A</span></div><div class="exp-clip exp-clip--b"><img src="../assets/img/testing-room/povB.jpg" alt="Lo que ve el jugador hacia la Ruta B: la lava" loading="lazy"><span class="exp-clip__etq">Mirando a la B</span></div></div>
+                <div style="display:grid;gap:12px;margin-top:22px">
+                  <p class="exp-quote" style="font-size:16px"><span class="t t--a">T5</span> “El camino A se veía el camino más ordenado… el otro lo vi como era lava y no sé, me sentí más inseguro.”</p>
+                  <p class="exp-quote" style="font-size:16px"><span class="t t--a">T8</span> “Elegí donde había enemigos.”</p>
+                  <p class="exp-quote" style="font-size:16px"><span class="t t--b">T7</span> “Como se alcanzaba a ver el final, sentía que era un camino extra.”</p>
+                </div>
+                <p class="mano" style="margin-top:10px">La perspectiva también cambia lo que promete un camino.</p></div>
+              <div>
+                <span class="etiqueta">Principio 2</span>
+                <h3>La entrada promete una experiencia</h3>
+                <p class="frase">Ahora que la entrada se lee de manera clara, el jugador puede ver la experiencia que le espera y generar un dilema.</p>
+                <dl>
+                  <div class="linea"><dt>Lo que esperaba</dt><dd>“Se va a elegir por cuál experiencia te llamó más la atención.”</dd></div>
+                  <div class="linea"><dt>Cómo lo probé</dt><dd>Les pregunté por qué eligieron su ruta y lo anoté en mis hojas de observación.</dd></div>
+                  <div class="linea"><dt>Qué pasó</dt><dd>3 de 5 eligieron por la experiencia (2 claro, 1 mixto). <span class="sello sello--casi">CASI</span></dd></div>
+                </dl>
+                
+              </div>
+            </div>
+          </div>
+          <div class="carrusel__item" role="group" aria-roledescription="diapositiva" aria-label="3 de 3: Risk / Pressure">
+            <div class="ruta-fila paso-principio">
+              <img src="../assets/img/testing-room/m3.jpg" alt="" loading="lazy">
+              <div>
+                <span class="etiqueta">Principio 3</span>
+                <h3>Risk / Pressure</h3>
+                <p class="frase">La presión no se siente igual para todos los jugadores; aun así, ayuda bastante tener el camino claro para accionar rápido.</p>
+                <dl>
+                  <div class="linea"><dt>Lo que esperaba</dt><dd>Que el jugador decida rápido bajo presión, sin quedarse congelado sin saber a dónde ir.</dd></div>
+                  <div class="linea"><dt>Cómo lo probé</dt><dd>Lava que sube en la Ruta B; observé si alguien se quedaba congelado.</dd></div>
+                  <div class="linea"><dt>Qué pasó</dt><dd>Nadie se congeló, pero no a todos los presionó igual. <span class="sello sello--si">EN PARTE</span></dd></div>
+                </dl>
+                <a class="ir" href="#ruta-b" style="font:600 14px var(--f-mono);text-decoration:none">Ver la Ruta B →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carrusel__controles">
+          <button type="button" class="carrusel__btn" data-anterior aria-label="Anterior">←</button>
+          <span class="carrusel__contador" aria-live="polite"><span data-actual>01</span> / 03</span>
+          <button type="button" class="carrusel__btn" data-siguiente aria-label="Siguiente">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · PLAYTEST (carrusel: método → ronda 1 → ronda 2) -->
+    <section class="banda banda--grafito-2" id="predicciones">
+      <span class="banda__num">04 · PLAYTEST</span>
       <h2>Lo que esperaba vs lo que pasó</h2>
-      <p class="entrada">Escribí mis predicciones antes de cada ronda. No les dije a los testers que había dos rutas ni que tenían que elegir. <span class="mano">1 tester = pista · 2 o más = patrón</span></p>
-      <table class="exp-tabla">
-        <thead><tr><th>Ronda</th><th>Lo que esperaba</th><th>Lo que pasó</th><th></th></tr></thead>
-        <tbody>
-          <tr><td>R1</td><td>En la A van a abusar del rango de las armas.</td><td>3 de 3 en la Ruta A.</td><td><span class="sello sello--si">SÍ</span></td></tr>
-          <tr><td>R1</td><td>En la B descubren solos que pueden correr.</td><td>Lo descubrieron sin que se los dijera.</td><td><span class="sello sello--si">SÍ</span></td></tr>
-          <tr><td>R1</td><td>La lava a 40 puede ser demasiado para el primer ciclo.</td><td>Fácil para quien sabe moverse.</td><td><span class="sello sello--no">NO</span></td></tr>
-          <tr><td>R2</td><td>“Se va a elegir por cuál experiencia te llamó más la atención.”</td><td>3 de 5 por la experiencia · 1 por el camino menos saturado · 1 sin comparar.</td><td><span class="sello sello--casi">CASI</span></td></tr>
-          <tr><td>R2</td><td>Descubren la recarga y recargan en zonas seguras.</td><td>Los 4 con dato descubrieron la R; la mayoría recargó a cubierto.</td><td><span class="sello sello--si">SÍ</span></td></tr>
-        </tbody>
-      </table>
+      <p class="entrada">Con los principios definidos, llevé el cuarto a testers reales.</p>
+      <div class="carrusel carrusel--ruta " data-carrusel>
+        <div class="ruta-pasos" aria-label="Partes"><button type="button" data-ir="0">1 · El método</button><button type="button" data-ir="1">2 · Ronda 1</button><button type="button" data-ir="2">3 · Ronda 2</button></div>
+        <div class="carrusel__pista" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Playtest">
+          <div class="carrusel__item" role="group" aria-roledescription="diapositiva" aria-label="1 de 3: El método">
+            <div class="ruta-fila" style="grid-template-columns:1fr 1fr">
+              <div>
+                <p class="ronda">9 testers · 2 rondas</p>
+                <p>No les dije que había dos rutas ni que tenían que elegir. Antes de cada ronda escribí mis predicciones, para comparar después lo que esperaba con lo que pasó.</p>
+                <p class="mano" style="color:var(--a);margin-top:14px">1 tester = pista · 2 o más = patrón</p>
+              </div>
+              <div class="metodo">
+                <div class="nota nota--b"><span class="etiqueta">Ronda 1 · 1–4 dic</span><div class="fichas" style="margin:6px 0 8px"><span class="t t--b">T1</span><span class="t t--b">T2</span><span class="t t--b">T3</span><span class="t t--b">T4</span></div><p>En vivo o en persona, con hoja de observación.</p></div>
+                <div class="nota nota--a"><span class="etiqueta">Ronda 2 · 9–15 dic</span><div class="fichas" style="margin:6px 0 8px"><span class="t t--a">T5</span><span class="t t--a">T6</span><span class="t t--b">T7</span><span class="t t--a">T8</span><span class="t t--a">T9</span></div><p>Testers nuevos; también sin moderador, con la build en itch.io.</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="carrusel__item" role="group" aria-roledescription="diapositiva" aria-label="2 de 3: Ronda 1">
+            <div>
+              <p class="ronda">Ronda 1: lo que esperaba vs lo que pasó</p>
+              <table class="exp-tabla"><thead><tr><th>Lo que esperaba</th><th>Lo que pasó</th><th></th></tr></thead><tbody><tr><td>En la A van a abusar del rango de las armas.</td><td>3 de 3 en la Ruta A.</td><td><span class="sello sello--si">SÍ</span></td></tr><tr><td>En la B descubren solos que pueden correr.</td><td>Lo descubrieron sin que se los dijera.</td><td><span class="sello sello--si">SÍ</span></td></tr><tr><td>La lava a 40 puede ser demasiado para el primer ciclo.</td><td>Fácil para quien sabe moverse.</td><td><span class="sello sello--no">NO</span></td></tr></tbody></table>
+              <p style="margin-top:16px">Y en la elección, <strong style="color:var(--b)">los 4 eligieron la B</strong>. Ahí empezó la iteración.</p>
+            </div>
+          </div>
+          <div class="carrusel__item" role="group" aria-roledescription="diapositiva" aria-label="3 de 3: Ronda 2">
+            <div>
+              <p class="ronda">Ronda 2: lo que esperaba vs lo que pasó</p>
+              <table class="exp-tabla"><thead><tr><th>Lo que esperaba</th><th>Lo que pasó</th><th></th></tr></thead><tbody><tr><td>“Se va a elegir por cuál experiencia te llamó más la atención.”</td><td>3 de 5 por la experiencia · 1 por el camino menos saturado · 1 sin comparar.</td><td><span class="sello sello--casi">CASI</span></td></tr><tr><td>Descubren la recarga y recargan en zonas seguras.</td><td>Los 4 con dato descubrieron la R; la mayoría recargó a cubierto.</td><td><span class="sello sello--si">SÍ</span></td></tr></tbody></table>
+              <p style="margin-top:16px">Entre rondas cambié la entrada de la A. Lo que pasó con la elección, abajo.</p>
+            </div>
+          </div>
+        </div>
+        <div class="carrusel__controles">
+          <button type="button" class="carrusel__btn" data-anterior aria-label="Anterior">←</button>
+          <span class="carrusel__contador" aria-live="polite"><span data-actual>01</span> / 03</span>
+          <button type="button" class="carrusel__btn" data-siguiente aria-label="Siguiente">→</button>
+        </div>
+      </div>
     </section>
 
     <!-- 4 · EL CAMBIO -->
     <section class="banda banda--grafito" id="cambio">
-      <span class="banda__num">04 · LA ITERACIÓN · PRINCIPIO: OPENINGS ATTRACT</span>
+      <span class="banda__num">05 · LA ITERACIÓN · PRINCIPIO 1: OPENINGS ATTRACT</span>
       <h2>Un pequeño detalle de diseño puede afectar una decisión</h2>
       <p class="entrada">Las puertas abiertas invitan a la gente a entrar, y las visualmente cerradas, aunque no lo estén, hacen que la pasen por alto.</p>
-      <figure class="comparar">
+      <figure class="comparar comparar--historia">
         <div class="comparar__marco">
-          <div class="comparar__capa"><img src="../assets/img/testing-room/portada-ronda1.jpg" alt="Ronda 1: la entrada de la Ruta A parecía cerrada"></div>
-          <div class="comparar__capa comparar__despues"><img src="../assets/img/testing-room/portada-ronda2.jpg" alt="Ronda 2: la entrada de la Ruta A, abierta y más grande"></div>
+          <div class="comparar__capa"><img src="../assets/img/testing-room/portada-ronda1.jpg" alt="Ronda 1: la entrada de la Ruta A parecía cerrada"><svg viewBox="0 0 1210 765" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="590" cy="575" rx="100" ry="100" fill="none" stroke="#FF7A5C" stroke-width="7" stroke-dasharray="16 10"/></svg></div>
+          <div class="comparar__capa comparar__despues"><img src="../assets/img/testing-room/portada-ronda2.jpg" alt="Ronda 2: la entrada de la Ruta A, abierta y más grande"><svg viewBox="0 0 1210 765" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="590" cy="575" rx="100" ry="100" fill="none" stroke="#5CC8C2" stroke-width="7" stroke-dasharray="16 10"/></svg></div>
           <span class="comparar__linea" aria-hidden="true"></span>
-          <span class="comparar__chip comparar__chip--antes">Ronda 1 · B 4/4</span>
-          <span class="comparar__chip comparar__chip--despues">Ronda 2 · A 4/5</span>
+          <span class="comparar__chip comparar__chip--antes">Ronda 1</span>
+          <span class="comparar__chip comparar__chip--despues">Ronda 2</span>
         </div>
         <div class="comparar__control">
-          <label for="corte-cambio">Mueve para ver el cambio del 7 de diciembre</label>
-          <input id="corte-cambio" type="range" min="0" max="100" value="50">
+          <label for="corte-cambio">Mueve la línea para recorrer la historia →</label>
+          <input id="corte-cambio" type="range" min="0" max="100" value="100">
+        </div>
+        <div class="historia" aria-live="polite">
+          <div class="historia__pasos" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="historia__paso historia__paso--antes">
+            <span class="etiqueta">1 de 3 · Ronda 1 · 1–4 dic</span>
+            <h3>La entrada de la A parecía cerrada</h3>
+            <div class="fichas"><span class="t t--b">T1</span><span class="t t--b">T2</span><span class="t t--b">T3</span><span class="t t--b">T4</span></div>
+            <p><strong style="color:var(--b)">4 de 4 eligieron la B.</strong></p>
+            <p>T3: “Porque estaba abierta.” Si la A hubiera estado abierta, habría elegido la A.</p>
+            <p>T4 eligió la B sin pensar ni ver la otra ruta. T1 sintió que la puerta lo invitaba.</p>
+          </div>
+          <div class="historia__paso historia__paso--mitad">
+            <span class="etiqueta">2 de 3 · El cambio · 7 dic</span>
+            <h3>Abrí y agrandé la entrada de la A</h3>
+            <p>Bajé barreras para que se leyera como fortaleza. También agregué vigías y la recarga con R.</p>
+            <p class="exp-nota-honesta" style="margin-top:18px"><strong>Una limitación honesta:</strong> cambié varias cosas a la vez, así que la inversión no se puede atribuir solo a la puerta. En el próximo experimento: un cambio por hipótesis.</p>
+          </div>
+          <div class="historia__paso historia__paso--despues">
+            <span class="etiqueta">3 de 3 · Ronda 2 · 9–15 dic</span>
+            <h3>La elección se invirtió</h3>
+            <div class="fichas"><span class="t t--a">T5</span><span class="t t--a">T6</span><span class="t t--b">T7</span><span class="t t--a">T8</span><span class="t t--a">T9</span></div>
+            <p><strong style="color:var(--a)">4 de 5 eligieron la A.</strong></p>
+            <p>T8: “Elegí donde había enemigos.” T7: “El camino que se veía menos saturado fue el que elegí primero.”</p>
+            <p>T9 entró por la primera que vio, sin comparar.</p>
+            <p class="mano" style="color:var(--a)">La apertura empieza en lo visual, no solo en lo físico.</p>
+          </div>
         </div>
       </figure>
-      <p class="exp-nota-honesta"><strong>Una limitación honesta:</strong> entre rondas cambié varias cosas a la vez (entrada abierta, vigías y recarga con R), así que la inversión no se puede atribuir solo a la puerta. En el próximo experimento: un cambio por hipótesis.</p>
-      <details class="evidencia">
-        <summary>Ver la evidencia · por qué eligió cada tester</summary>
-        <div class="exp-dos">
-          <div>
-            <span class="etiqueta">Ronda 1 · 1–4 dic</span>
-            <div class="fichas" style="margin:10px 0 14px"><span class="t t--b">T1</span><span class="t t--b">T2</span><span class="t t--b">T3</span><span class="t t--b">T4</span></div>
-            <p>T3: “Porque estaba abierta.” Si la A hubiera estado abierta, habría elegido la A. T4 eligió la B sin pensar ni ver la otra ruta. T1 sintió que la puerta lo invitaba.</p>
-            <div class="exp-clip exp-clip--pendiente" style="margin-top:16px">CLIP · T4 entra directo por la B · 3–8 s</div>
-          </div>
-          <div>
-            <span class="etiqueta">Ronda 2 · 9–15 dic</span>
-            <div class="fichas" style="margin:10px 0 14px"><span class="t t--a">T5</span><span class="t t--a">T6</span><span class="t t--b">T7</span><span class="t t--a">T8</span><span class="t t--a">T9</span></div>
-            <p>T8: “Elegí donde había enemigos.” T7: “El camino que se veía menos saturado fue el que elegí primero.” T9 entró por la primera que vio, sin comparar.</p>
-            <div class="exp-clip exp-clip--pendiente" style="margin-top:16px">CLIP · un tester de la ronda 2 mira las dos entradas y elige la A · 3–8 s</div>
-          </div>
-        </div>
-      </details>
-    </section>
-
-    <!-- 5 · QUÉ INFLUYÓ -->
-    <section class="banda banda--papel" id="influyo">
-      <span class="banda__num">05 · PRINCIPIO: LA ENTRADA PROMETE UNA EXPERIENCIA</span>
-      <h2>Ahora que no hay puerta cerrada, ¿qué influyó al jugador?</h2>
-      <div class="exp-dos">
-        <figure class="exp-figura"><div class="exp-clip exp-clip--a"><img src="../assets/img/testing-room/povA.jpg" alt="Lo que ve el jugador hacia la Ruta A: el arco y un vigía en la ventana" loading="lazy"><span class="exp-clip__etq">Mirando a la A · vigía en la ventana</span></div></figure>
-        <figure class="exp-figura"><div class="exp-clip exp-clip--b"><img src="../assets/img/testing-room/povB.jpg" alt="Lo que ve el jugador hacia la Ruta B: la lava" loading="lazy"><span class="exp-clip__etq">Mirando a la B · lava</span></div></figure>
-        <p class="exp-quote"><span class="t t--a">T5</span> “El camino A se veía el camino más ordenado… el otro lo vi como era lava y no sé, me sentí más inseguro.”</p>
-        <p class="exp-quote"><span class="t t--b">T7</span> “Como se alcanzaba a ver el final, sentía que era un camino extra.”</p>
-      </div>
-      <p class="mano" style="margin-top:24px">La perspectiva también cambia lo que promete un camino.</p>
-    </section>
-
-    <!-- 6 · LAS RUTAS -->
-    <section class="banda banda--grafito" id="rutas">
-      <span class="banda__num">06 · A · B</span>
-      <h2>Lo que vi en cada ruta</h2>
-      <div class="exp-dos" style="gap:48px;align-items:start">
-        <article class="ruta ruta--a">
-          <span class="etiqueta">Ruta A · Conquista</span>
-          <h3>Un buen ritmo de base, con un final agobiante</h3>
-          <div class="exp-clip"><video src="../assets/video/testing-room/flujo-a.mp4" poster="../assets/img/testing-room/flujo-a.jpg" controls muted loop playsinline preload="none" aria-label="Flujo de la Ruta A, 45 segundos"></video><span class="exp-clip__etq">Flujo · 45 s</span></div>
-          <ul>
-            <li class="mas">La recarga manual hizo que las coberturas cobraran sentido.</li>
-            <li class="mas">Cada tester pasó la parte alta a su estilo.</li>
-            <li class="menos">Ver enemigos a distancia invita a disparar desde lejos.</li>
-            <li class="menos">La parte alta no deja planear: ahí murieron 5 testers.</li>
-          </ul>
-        </article>
-        <article class="ruta ruta--b">
-          <span class="etiqueta">Ruta B · Escape de lava</span>
-          <h3>Un camino claro del que casi nadie se salió</h3>
-          <div class="exp-clip"><video src="../assets/video/testing-room/flujo-b.mp4" poster="../assets/img/testing-room/flujo-b.jpg" controls muted loop playsinline preload="none" aria-label="Flujo de la Ruta B, 28 segundos"></video><span class="exp-clip__etq">Flujo · 28 s</span></div>
-          <ul>
-            <li class="mas">Nadie se quedó congelado y la mayoría la terminó.</li>
-            <li class="mas">La lava genera presión y movimiento continuo.</li>
-            <li class="menos">El atajo existía, pero no se veía.</li>
-            <li class="menos">Casi todos la jugaron igual: no hubo espacio para expresarse.</li>
-          </ul>
-        </article>
-      </div>
       <details class="evidencia">
         <summary>Ver la evidencia · clips de los testers</summary>
         <div class="exp-dos">
-          <div class="exp-clip exp-clip--pendiente">CLIP · T5 muere en la parte alta de la A · 3–8 s</div>
-          <div class="exp-clip exp-clip--pendiente">CLIP · el único tester que toma el atajo de la B · 3–8 s</div>
+          <div class="exp-clip exp-clip--b"><video data-auto src="../assets/video/testing-room/clip-t1-directo-b.mp4" poster="../assets/img/testing-room/clip-t1-directo-b.jpg" muted loop playsinline preload="none" aria-label="Ronda 1 · T1 entra directo a la B"></video><span class="exp-clip__etq">Ronda 1 · T1 entra directo a la B</span></div>
+          <div class="exp-clip"><video data-auto src="../assets/video/testing-room/clip-dp-compara.mp4" poster="../assets/img/testing-room/clip-dp-compara.jpg" muted loop playsinline preload="none" aria-label="Ronda 2 · T8 compara las dos entradas"></video><span class="exp-clip__etq">Ronda 2 · T8 compara las dos entradas</span></div>
         </div>
       </details>
+    </section>
+
+
+    <!-- RUTAS: un carrusel por ruta (variante de .carrusel): el nivel → el ritmo → la evidencia -->
+    <section class="banda banda--ruta-a" id="ruta-a">
+      <span class="banda__num">06 · RUTA A · CONQUISTA</span>
+      <h2>Un buen ritmo de base, con un final agobiante</h2>
+      <div class="carrusel carrusel--ruta" data-carrusel>
+        <div class="ruta-pasos" aria-label="Partes de la ruta"><button type="button" data-ir="0">1 · El layout</button><button type="button" data-ir="1">2 · El nivel</button><button type="button" data-ir="2">3 · El ritmo que diseñé</button><button type="button" data-ir="3">4 · La evidencia</button><button type="button" data-ir="4">5 · Lo que cambiaría</button></div>
+        <div class="carrusel__pista" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Ruta A">
+          <div class="carrusel__item" role="group" aria-roledescription="diapositiva" aria-label="Del papel al blockout">
+            <figure class="comparar comparar--historia comparar--dos" style="margin:0">
+              <div class="comparar__marco">
+                <div class="comparar__capa"><img src="../assets/img/testing-room/layout-a-v0.jpg" alt="Layout V0 de la Ruta A dibujado a mano: medidas de 4 a 21 m y alturas de +0 a +6" loading="lazy"></div>
+                <div class="comparar__capa comparar__despues"><img src="../assets/img/testing-room/blockout-a-v2.jpg" alt="Vista superior del blockout v2 de la Ruta A en Unreal" loading="lazy"></div>
+                <span class="comparar__linea" aria-hidden="true"></span>
+                <span class="comparar__chip comparar__chip--antes">Layout V0</span>
+                <span class="comparar__chip comparar__chip--despues">Blockout</span>
+              </div>
+              <div class="comparar__control">
+                <label for="corte-layout-a">Mueve la línea: del papel al motor →</label>
+                <input id="corte-layout-a" type="range" min="0" max="100" value="100">
+              </div>
+              <div class="historia" aria-live="polite">
+                <div class="historia__pasos" aria-hidden="true"><span></span><span></span></div>
+                <div class="historia__paso historia__paso--antes"><span class="etiqueta">1 de 2 · Layout V0 · papel</span><h3>Medir la fortaleza antes de construirla</h3><p>21 m de largo y cuatro niveles, de +0 a +6.</p><p style="font-size:15px;color:#B9C0CC">Puntos magenta: enemigos rasos · conos amarillos: su visión · cuadros rayados: bloques de cobertura · flechas: subidas.</p></div>
+                <div class="historia__paso historia__paso--despues"><span class="etiqueta">2 de 2 · Blockout v2 · versión final</span><h3>Las medidas del papel no funcionaron</h3><p>Al ponerlo a prueba nos dimos cuenta de que las medidas y los tamaños no funcionaban.</p><p>La mayoría de los enemigos siguen ahí, pero cambiamos su distribución para darle mejor espacio al combate y reducir el ruido.</p></div>
+              </div>
+            </figure>
+          </div>
+          <div class="carrusel__item" role="group" aria-roledescription="diapositiva" aria-label="1 de 3: El nivel">
+            <div class="ruta-fila">
+              <div class="ruta-iso">
+                <img src="../assets/img/testing-room/isoA.jpg" alt="Vista isométrica completa de la Ruta A" loading="lazy">
+                <svg viewBox="0 0 1634 918" preserveAspectRatio="none" aria-label="Zona de la parte alta donde murieron cinco testers"><polygon points="590,555 688,496 789,426 880,389 959,350 1049,406 1128,474 1178,539 1167,553 1116,564 970,626 812,708 677,615" fill="rgba(255,122,92,.14)" stroke="#FF7A5C" stroke-width="4" stroke-dasharray="14 10" stroke-linejoin="round"/></svg>
+                <span class="pin" style="left:68%;top:80%">zona de muertes frecuentes · 5 testers</span>
+              </div>
+              <div class="ruta-listas" style="grid-template-columns:1fr">
+                <div class="mas"><h3>Funcionó</h3><ul><li>Enemigos de uno en uno al inicio: aprenden a cubrirse y recargar antes del reto final.</li><li>La mayoría fue ganando terreno; en la parte alta cada tester la pasó a su estilo.</li><li>Un jugador inexperto aprendía con cada intento y llegaba más lejos.</li><li>La recarga manual hizo que las coberturas cobraran sentido.</li></ul></div>
+                <div class="menos"><h3>No funcionó</h3><ul><li>Ver enemigos a distancia invita a disparar desde lejos, incluso desde el Decision Point.</li><li>La parte alta no deja planear: ahí murieron los testers 1, 3, 5, 7 y 9.</li><li>Los enemigos no comunican su jerarquía.</li><li>La dispersión de las balas molestó a varios testers.</li></ul></div>
+              </div>
+            </div>
+          </div>
+          <div class="carrusel__item" role="group" aria-roledescription="diapositiva" aria-label="2 de 3: El ritmo que diseñé">
+            <div class="ruta-fila">
+              <div class="exp-clip exp-clip--a"><video src="../assets/video/testing-room/flujo-a.mp4" poster="../assets/img/testing-room/flujo-a.jpg" controls muted loop playsinline preload="none" aria-label="Flujo de la Ruta A, 45 s"></video><span class="exp-clip__etq">Ataca, cúbrete, recarga, avanza · 45 s</span></div>
+              <div>
+                <ol class="beats" style="margin-top:0"><li>Observa la situación</li><li>Avanza al área</li><li>Enfrentamiento</li><li>Conquista la posición</li><li>Consolida y recarga</li><li>Analiza la siguiente situación</li><li>Salida: la vista desde arriba</li></ol>
+                <div class="nota" style="margin-top:24px"><span class="etiqueta">De dónde salió · Halo CE, The Silent Cartographer</span><p>Entrada abajo y meta arriba · primer combate con orden claro · plataforma alta que muestra al siguiente grupo · diferentes tipos de enemigos · coberturas como guía.</p><p class="mano" style="margin-top:8px">La plataforma alta sirvió para observar… y para disparar desde lejos.</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="carrusel__item" role="group" aria-roledescription="diapositiva" aria-label="3 de 3: La evidencia">
+            <div class="ruta-fila" style="grid-template-columns:1fr 1fr">
+              <div class="predicciones" style="margin-top:0">
+                <div class="nota"><span class="etiqueta">Predicción · ronda 1</span><p>En la A van a abusar del rango de las armas. → 3 de 3 en la Ruta A.</p><span class="sello sello--si">SÍ</span></div>
+                <div class="nota"><span class="etiqueta">Predicción · ronda 2</span><p>Descubren la recarga y recargan en zonas seguras. → Los 4 con dato descubrieron la R; la mayoría recargó a cubierto.</p><span class="sello sello--si">SÍ</span></div></div>
+              <div style="display:grid;gap:16px">
+                <div class="exp-clip exp-clip--a"><video data-auto src="../assets/video/testing-room/clip-a-t1-sincobertura.mp4" poster="../assets/img/testing-room/clip-a-t1-sincobertura.jpg" muted loop playsinline preload="none" aria-label="Ronda 1 · T1 dispara sin cubrirse"></video><span class="exp-clip__etq">Ronda 1 · T1 dispara sin cubrirse</span></div>
+                <div class="exp-clip exp-clip--a"><video data-auto src="../assets/video/testing-room/clip-a-t5-cobertura.mp4" poster="../assets/img/testing-room/clip-a-t5-cobertura.jpg" muted loop playsinline preload="none" aria-label="Ronda 2 · T5 recarga a cubierto"></video><span class="exp-clip__etq">Ronda 2 · T5 recarga a cubierto</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="carrusel__item" role="group" aria-roledescription="diapositiva" aria-label="Lo que cambiaría">
+            <div>
+              <span class="etiqueta">Lo que vi → lo que cambiaría en la siguiente iteración</span>
+              <div class="cambios" style="margin-top:18px">
+                <div class="cambio-par"><p class="problema">Ver enemigos a distancia invita a disparar desde lejos, incluso desde el Decision Point.</p><span class="flecha" aria-hidden="true">→</span><div class="nota"><p>Controlar el fuego a distancia con líneas de visión o limitando el arma, un riesgo que ya había detectado al medir el combate.</p></div></div>
+                <div class="cambio-par"><p class="problema">La parte alta no deja planear: ahí murieron 5 testers.</p><span class="flecha" aria-hidden="true">→</span><div class="nota"><p>Más espacio para planear al final y menos alcance de los enemigos.</p></div></div>
+                <div class="cambio-par"><p class="problema">Los enemigos no comunican su jerarquía.</p><span class="flecha" aria-hidden="true">→</span><div class="nota"><p>Presentar cada tipo de enemigo solo antes de mezclarlos.</p></div></div>
+              </div>
+              <div class="exp-clips-pie"><div class="exp-clip exp-clip--a"><video data-auto src="../assets/video/testing-room/clip-dp-dispara.mp4" poster="../assets/img/testing-room/clip-dp-dispara.jpg" muted loop playsinline preload="none" aria-label="T8 dispara desde el Decision Point"></video><span class="exp-clip__etq">T8 dispara desde el Decision Point</span></div><div class="exp-clip exp-clip--a"><video data-auto src="../assets/video/testing-room/clip-a-t5-partealta.mp4" poster="../assets/img/testing-room/clip-a-t5-partealta.jpg" muted loop playsinline preload="none" aria-label="T5 muere en la parte alta"></video><span class="exp-clip__etq">T5 muere en la parte alta</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="carrusel__controles">
+          <button type="button" class="carrusel__btn" data-anterior aria-label="Anterior">←</button>
+          <span class="carrusel__contador" aria-live="polite"><span data-actual>01</span> / 05</span>
+          <button type="button" class="carrusel__btn" data-siguiente aria-label="Siguiente">→</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="banda banda--ruta-b" id="ruta-b">
+      <span class="banda__num">07 · RUTA B · ESCAPE DE LAVA</span>
+      <h2>Un camino claro del que casi nadie se salió</h2>
+      <div class="carrusel carrusel--ruta" data-carrusel>
+        <div class="ruta-pasos" aria-label="Partes de la ruta"><button type="button" data-ir="0">1 · El layout</button><button type="button" data-ir="1">2 · El nivel</button><button type="button" data-ir="2">3 · El ritmo que diseñé</button><button type="button" data-ir="3">4 · La evidencia</button><button type="button" data-ir="4">5 · Principio 3</button><button type="button" data-ir="5">6 · Lo que cambiaría</button></div>
+        <div class="carrusel__pista" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Ruta B">
+          <div class="carrusel__item" role="group" aria-roledescription="diapositiva" aria-label="Del papel al blockout">
+            <figure class="comparar comparar--historia comparar--dos" style="margin:0">
+              <div class="comparar__marco">
+                <div class="comparar__capa"><img src="../assets/img/testing-room/layout-b-v0.jpg" alt="Layout V0 de la Ruta B dibujado a mano: recorrido en azul, alturas de +0 a +1.25 y velocidad de la lava" loading="lazy"></div>
+                <div class="comparar__capa comparar__despues"><img src="../assets/img/testing-room/isoB.jpg" alt="Vista isométrica del blockout de la Ruta B" loading="lazy"></div>
+                <span class="comparar__linea" aria-hidden="true"></span>
+                <span class="comparar__chip comparar__chip--antes">Layout V0</span>
+                <span class="comparar__chip comparar__chip--despues">Blockout</span>
+              </div>
+              <div class="comparar__control">
+                <label for="corte-layout-b">Mueve la línea: del papel al motor →</label>
+                <input id="corte-layout-b" type="range" min="0" max="100" value="100">
+              </div>
+              <div class="historia" aria-live="polite">
+                <div class="historia__pasos" aria-hidden="true"><span></span><span></span></div>
+                <div class="historia__paso historia__paso--antes"><span class="etiqueta">1 de 2 · Layout V0 · papel</span><h3>El flujo antes que las plataformas</h3><p>La línea azul es el recorrido. Alturas de +0 a +1.25 y la lava entre 20 y 40 cm/s.</p></div>
+                <div class="historia__paso historia__paso--despues"><span class="etiqueta">2 de 2 · Blockout · versión final</span><h3>Prácticamente el mismo diseño</h3><p>Agregué los muros negros que se ven en el blockout y cambiaron un poco las alturas, pero el diseño es prácticamente el mismo.</p></div>
+              </div>
+            </figure>
+          </div>
+          <div class="carrusel__item" role="group" aria-roledescription="diapositiva" aria-label="1 de 4: El nivel">
+            <div class="ruta-fila">
+              <div class="ruta-iso"><img src="../assets/img/testing-room/isoB.jpg" alt="Vista isométrica completa de la Ruta B" loading="lazy"></div>
+              <div class="ruta-listas" style="grid-template-columns:1fr">
+                <div class="mas"><h3>Funcionó</h3><ul><li>El camino se lee claro: nadie se quedó congelado y la mayoría la terminó.</li><li>La lava roja se lee como peligro desde la entrada.</li><li>Dos testers descubrieron solos que tenían que correr.</li><li>Un tester encontró el atajo y además usó otro que no diseñé.</li></ul></div>
+                <div class="menos"><h3>No funcionó</h3><ul><li>El atajo existía, pero no se veía. Lo que no se ve no existe.</li><li>Faltó variedad: “sentí que solo saltaba”.</li><li>Casi todos la jugaron igual: no hubo espacio para expresarse.</li></ul></div>
+              </div>
+            </div>
+          </div>
+          <div class="carrusel__item" role="group" aria-roledescription="diapositiva" aria-label="2 de 4: El ritmo que diseñé">
+            <div class="ruta-fila">
+              <div class="exp-clip exp-clip--b"><video src="../assets/video/testing-room/flujo-b.mp4" poster="../assets/img/testing-room/flujo-b.jpg" controls muted loop playsinline preload="none" aria-label="Flujo de la Ruta B, 28 s"></video><span class="exp-clip__etq">Correr con la lava detrás · 28 s</span></div>
+              <div>
+                <ol class="beats" style="margin-top:0"><li>Evalúa la situación</li><li>Identifica la ruta de escape</li><li>Avanza bajo presión</li><li>Toma o ignora el atajo</li><li>La presión aumenta</li><li>Salida: “por fin puedo descansar”</li></ol>
+                <div class="nota" style="margin-top:24px"><span class="etiqueta">De dónde salió · Hoffstetter, Game Developer 2016</span><p>Efecto túnel de mi brief + principios de traversal: aprovechar el espacio 3D, variar el movimiento, no dejar señales ambiguas.</p><p class="mano" style="margin-top:8px">El atajo era binario… pero no visible de un vistazo.</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="carrusel__item" role="group" aria-roledescription="diapositiva" aria-label="3 de 4: La evidencia">
+            <div class="ruta-fila" style="grid-template-columns:1fr 1fr">
+              <div class="predicciones" style="margin-top:0">
+                <div class="nota"><span class="etiqueta">Predicción · ronda 1</span><p>En la B descubren solos que pueden correr. → Lo descubrieron sin que se los dijera.</p><span class="sello sello--si">SÍ</span></div>
+                <div class="nota"><span class="etiqueta">Predicción · ronda 1</span><p>La lava a 40 puede ser demasiado para el primer ciclo. → Fácil para quien sabe moverse.</p><span class="sello sello--no">NO</span></div></div>
+              <div style="display:grid;gap:16px">
+                <div class="exp-clip exp-clip--b"><video data-auto src="../assets/video/testing-room/clip-b-t3-correr.mp4" poster="../assets/img/testing-room/clip-b-t3-correr.jpg" muted loop playsinline preload="none" aria-label="T3 descubre que hay que correr"></video><span class="exp-clip__etq">T3 descubre que hay que correr</span></div>
+                <div class="exp-clip exp-clip--b"><video data-auto src="../assets/video/testing-room/clip-b-t3-atajo.mp4" poster="../assets/img/testing-room/clip-b-t3-atajo.jpg" muted loop playsinline preload="none" aria-label="T3 toma el atajo"></video><span class="exp-clip__etq">T3 toma el atajo</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="carrusel__item" role="group" aria-roledescription="diapositiva" aria-label="4 de 4: Principio 3">
+            <div class="ruta-fila">
+              <div class="exp-clip exp-clip--b"><video data-auto src="../assets/video/testing-room/clip-b-t6-reintenta.mp4" poster="../assets/img/testing-room/clip-b-t6-reintenta.jpg" muted loop playsinline preload="none" aria-label="T6 muere en la lava y lo intenta de nuevo"></video><span class="exp-clip__etq">T6 muere en la lava y lo intenta de nuevo</span></div>
+              <div>
+                <span class="etiqueta">Principio 3 · Risk / Pressure</span>
+                <h3 style="color:#EEF1F4;font-size:26px;margin:8px 0 16px">La claridad permite manejar presión</h3>
+                <div style="display:grid;gap:12px">
+                  <p class="exp-quote"><span class="t t--a">T5</span> “El otro lo vi como era lava y no sé, me sentí más inseguro.”</p>
+                  <p class="exp-quote"><span class="t t--b">T7</span> “El primero se sintió tranquilo, no tuve dificultad.”</p>
+                  <p class="exp-quote"><span class="t t--a">T8</span> “Sentí que solo saltaba.”</p>
+                  <p class="exp-quote"><span class="t t--a">T6</span> Murió unas 5 veces en la lava, pero la terminó.</p>
+                </div>
+                <p class="mano" style="color:var(--b);margin-top:14px">Sí genera presión y movimiento continuo, pero no para todos.</p>
+              </div>
+            </div>
+          </div>
+          <div class="carrusel__item" role="group" aria-roledescription="diapositiva" aria-label="Lo que cambiaría">
+            <div>
+              <span class="etiqueta">Lo que vi → lo que cambiaría en la siguiente iteración</span>
+              <div class="cambios" style="margin-top:18px">
+                <div class="cambio-par"><p class="problema">El atajo existía, pero no se veía.</p><span class="flecha" aria-hidden="true">→</span><div class="nota"><p>Caminos cortos alternos, más precisos y visibles de un vistazo.</p></div></div>
+                <div class="cambio-par"><p class="problema">Casi todos la jugaron igual: no hubo espacio para expresarse.</p><span class="flecha" aria-hidden="true">→</span><div class="nota"><p>El jugador con más habilidad elige más presión y el casual conserva un camino seguro.</p></div></div>
+                <div class="cambio-par"><p class="problema">Faltó variedad: “sentí que solo saltaba”.</p><span class="flecha" aria-hidden="true">→</span><div class="nota"><p>Objetos a los que disparar mientras te mueves: el ciclo 3 que no alcancé a construir.</p></div></div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+        <div class="carrusel__controles">
+          <button type="button" class="carrusel__btn" data-anterior aria-label="Anterior">←</button>
+          <span class="carrusel__contador" aria-live="polite"><span data-actual>01</span> / 06</span>
+          <button type="button" class="carrusel__btn" data-siguiente aria-label="Siguiente">→</button>
+        </div>
+      </div>
     </section>
 
     <!-- 7 · LO QUE APRENDÍ -->
     <section class="banda banda--papel" id="aprendi">
-      <span class="banda__num">07 · LO QUE APRENDÍ</span>
+      <span class="banda__num">08 · LO QUE APRENDÍ</span>
       <div class="leccion leccion--grande" style="margin-top:12px">
         <p>La experiencia que busca el jugador juega un rol sumamente importante, pero es igual de importante la presentación y el diseño.</p>
       </div>
@@ -354,7 +749,7 @@
 
     <!-- 8 · MATERIAL COMPLETO -->
     <section class="banda banda--grafito banda--corta" id="material">
-      <span class="banda__num">08 · MATERIAL COMPLETO</span>
+      <span class="banda__num">09 · MATERIAL COMPLETO</span>
       <h2 style="font-size:30px">Para quien quiera profundizar</h2>
       <div class="descargas">
         <a class="descarga" href="../assets/docs/experiment-01-canek-cruz.pdf" target="_blank" rel="noopener">Presentación completa (17 láminas, PDF)</a>
@@ -379,5 +774,37 @@
   </footer>
 </div>
 <script src="../assets/js/main.js"></script>
+<script>
+  // Clips cortos: se reproducen solos (sin sonido) cuando se ven; clic para pausar.
+  (function () {
+    const clips = document.querySelectorAll('video[data-auto]');
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    clips.forEach(v => v.addEventListener('click', () => v.paused ? v.play() : v.pause()));
+    if (quieto || !('IntersectionObserver' in window)) { clips.forEach(v => v.setAttribute('controls', '')); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else { v.pause(); }
+    }), { threshold: 0.5 });
+    clips.forEach(v => io.observe(v));
+  })();
+</script>
+<script>
+  // Pasos con nombre para los carruseles de ruta (marca el paso actual y lleva a él)
+  document.querySelectorAll('.carrusel--ruta').forEach((c) => {
+    const pista = c.querySelector('.carrusel__pista');
+    const items = [...pista.querySelectorAll('.carrusel__item')];
+    const botones = [...c.querySelectorAll('[data-ir]')];
+    const marcar = () => {
+      let i = items.findIndex((it) => it.offsetLeft - pista.offsetLeft + it.clientWidth / 2 > pista.scrollLeft);
+      if (i < 0) i = items.length - 1;
+      botones.forEach((b, j) => b.setAttribute('aria-current', j === i ? 'true' : 'false'));
+    };
+    botones.forEach((b) => b.addEventListener('click', () => {
+      pista.scrollTo({ left: items[+b.dataset.ir].offsetLeft - pista.offsetLeft, behavior: 'smooth' });
+    }));
+    pista.addEventListener('scroll', () => requestAnimationFrame(marcar), { passive: true });
+    marcar();
+  });
+</script>
 </body>
 </html>
