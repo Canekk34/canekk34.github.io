@@ -13,6 +13,8 @@ assets/img/night-hunt-x/**
 !assets/img/night-hunt-x/**/.gitkeep
 assets/docs/*
 !assets/docs/.gitkeep
+# Experiment 01 sí se publica (es 100 % mío)
+!assets/docs/experiment-01-canek-cruz.pdf
 
 # Archivos temporales
 *.tmp
