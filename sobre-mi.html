@@ -29,6 +29,71 @@
   .sm-juegos span { color: var(--suave); font-size: 15px; }
   .sm-herramientas { display: flex; flex-wrap: wrap; gap: 8px; }
   .sm-herramientas span { font: 500 13px var(--f-mono); padding: 6px 12px; border-radius: 99px; background: var(--blanco); }
+  .sm-seccion--corta { padding: 48px 0; }
+  .sm-saber { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px 40px; margin-top: 14px; }
+  .sm-saber h3 { font-size: 16px; margin: 0 0 10px; }
+  .sm-flujo { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px; }
+  .sm-flujo li { flex: 1 1 220px; }
+  .sm-flujo li { background: var(--blanco); border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 8px; border-left: 4px solid var(--acento); }
+  .sm-flujo h3 { font-size: 17px; margin: 0; }
+  .sm-flujo p { margin: 0; font-size: 15px; color: var(--suave); }
+  .sm-flujo a { margin-top: auto; font: 500 13px var(--f-mono); }
+  .sm-aprendo { padding: 48px 0 56px; }
+  .sm-aprendo p { font-family: var(--f-titulo); font-size: 20px; max-width: 680px; margin: 6px 0 18px; }
+  /* v4: ritmo — ruta (cuadrícula) → pico (navy) → descanso */
+  .sm-intro p.sm-cita { font-family: var(--f-mano); font-size: 25px; line-height: 1.35; color: var(--acento); max-width: 600px; }
+  .sm-banda { padding: 64px 0; border-top: 1px dashed var(--gris-3); }
+  .sm-banda h2 { margin: 6px 0 28px; }
+  body { overflow-x: clip; }
+  .sm-banda--cuadricula, .sm-banda--navy { margin: 0 calc(50% - 50vw); padding-left: calc(50vw - 50%); padding-right: calc(50vw - 50%); border-top: 0; }
+  .sm-banda--cuadricula + .sm-banda--navy { margin-top: 0; }
+  .sm-banda--navy + .sm-banda { border-top: 0; }
+  .sm-banda--cuadricula { background-color: #F4F6FF; background-image: linear-gradient(rgba(143,151,178,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(143,151,178,.18) 1px, transparent 1px); background-size: 32px 32px; }
+  .sm-banda--navy { background: var(--navy); color: #EEF1F4; }
+  .sm-banda--navy h2 { color: #fff; } .sm-banda--navy .etiqueta { color: #9FB0E8; }
+  .sm-ruta { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; position: relative; }
+  .sm-ruta::before { content: ""; position: absolute; left: 18px; right: 18px; top: 17px; border-top: 2px dashed var(--gris-3); }
+  .sm-ruta a { position: relative; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit; }
+  .sm-nodo { width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font: 600 13px var(--f-mono); margin-bottom: 6px; transition: background .2s; }
+  .sm-ruta a:hover .sm-nodo { background: var(--acento); }
+  .sm-ruta strong { font-family: var(--f-titulo); font-size: 16px; }
+  .sm-ruta span:not(.sm-nodo) { font-size: 14px; color: var(--suave); line-height: 1.45; }
+  .sm-tira { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; }
+  .sm-tira figure { margin: 0; } .sm-tira img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; display: block; background: #fff; }
+  .sm-tira figcaption { font: 500 12px var(--f-mono); color: var(--suave); margin-top: 6px; }
+  .sm-tira figure:first-child img { object-fit: contain; }
+  .sm-nota { font-size: 14px; color: var(--suave); margin: 18px 0 0; }
+  .sm-banda--navy .sm-principio { background: rgba(255,255,255,.06); border-top-color: #5C7CFF; }
+  .sm-banda--navy .sm-principio h3 { color: #fff; } .sm-banda--navy .sm-principio p { color: #B9C3E3; }
+  .sm-banda--navy .sm-donde { color: #9FB0E8; }
+  .sm-dos { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: start; }
+  .sm-valor { padding: 18px 0; border-top: 1px dashed var(--gris-3); } .sm-valor h3 { font-size: 18px; margin: 0 0 6px; } .sm-valor p { margin: 0; font-size: 16px; }
+  .sm-aprendo { background: var(--blanco); border-radius: 10px; padding: 28px; }
+  .sm-aprendo p { font-size: 16px; margin: 8px 0 18px; }
+  .sm-juegos { margin-top: 14px; }
+  @media (max-width: 820px) {
+    .sm-ruta { grid-template-columns: 1fr; gap: 18px; }
+    .sm-ruta::before { left: 17px; right: auto; top: 18px; bottom: 18px; border-top: 0; border-left: 2px dashed var(--gris-3); }
+    .sm-ruta a { display: grid; grid-template-columns: 36px 1fr; column-gap: 14px; }
+    .sm-ruta a .sm-nodo { grid-row: span 2; }
+    .sm-tira { grid-template-columns: 1fr 1fr; }
+    .sm-dos { grid-template-columns: 1fr; }
+  }
+  .sm-garabato { display: block; font: 600 19px var(--f-mano); color: var(--acento); font-style: normal; margin: 2px 0 2px; }
+  .sm-firma { font-family: var(--f-mano) !important; font-size: 30px !important; color: var(--acento); margin-top: 14px !important; }
+  /* Juegos como tarjetas con el color que caracteriza a cada uno (sin arte de terceros) */
+  .sm-juegos { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .sm-juegos li.sm-juego { border-top: 0; border-radius: 10px; padding: 22px 22px 24px; position: relative; overflow: hidden; color: #fff;
+    background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 24px 24px; }
+  .sm-juego strong { font-size: 19px; } .sm-juego span { color: rgba(255,255,255,.85) !important; }
+  .sm-juego .sm-garabato { color: rgba(255,255,255,.95) !important; }
+  .sm-juego--z   { background-color: #5C4444; }
+  .sm-juego--ow  { background-color: #A0603A; }
+  .sm-juego--lol { background-color: #2E3850; box-shadow: inset 0 0 0 2px #A8977A; }
+  .sm-juego--ash { background-color: #4E7A75; }
+  .sm-juego--rc  { background-color: #45618C; }
+  .sm-juego--lbp { background-color: #6B6458; }
+  .sm-juego--lol .sm-garabato { color: #D9CBA8 !important; }
 </style>
 </head>
 <body>
@@ -55,7 +120,7 @@
         <div class="etiqueta">// Sobre mí</div>
         <h1>Hola, soy Canek.</h1>
         <p>Empecé queriendo crear juegos, y encontré en el diseño de niveles el lugar donde puedo construir. Me gusta porque armas las piezas como un director, pero mucho más cerca de la experiencia.</p>
-        <p class="suave">Cuando una película o un juego me genera una emoción importante, me digo: “quiero hacer esto”. No sé cómo, pero quiero generar ese impacto en otra persona. Por eso investigo por qué pasa, y algún día quiero crear algo que impacte y esté bien hecho, como lo que he jugado.</p>
+        <p class="sm-cita">Cuando una película o un juego me genera una emoción importante, me digo: “quiero hacer esto”. No sé cómo, pero quiero generar ese impacto en otra persona. Por eso investigo por qué pasa, y algún día quiero crear algo que impacte y esté bien hecho, como lo que he jugado.</p>
         <div class="sm-acciones">
           <a class="descarga" href="proyectos/experiment-01.html">Ver mi último experimento →</a>
           <a class="descarga descarga--claro" href="#contacto">Contacto</a>
@@ -67,59 +132,69 @@
       </figure>
     </header>
 
-    <section class="sm-seccion" id="como-trabajo">
-      <span class="etiqueta">Cómo trabajo</span>
-      <h2>Lo que me importa</h2>
-      <div class="tarjetas">
-        <div class="tarjeta"><span class="etiqueta">01</span><h3>Nadie es una isla</h3>
-          <p>En Night Hunt X empecé como tester dando feedback. Fui proponiendo ideas hasta crear ambientes, proponer mecánicas y diseñar niveles con su ambiente.</p>
-          <p class="sm-dato">Props, texturas, iluminación, programación y el diseño final eran del lead.</p></div>
-        <div class="tarjeta"><span class="etiqueta">02</span><h3>Con cariño</h3>
-          <p>Diseño para generar una emoción en el jugador.</p>
-          <p class="sm-dato">En Experiment 01 quería que el jugador eligiera la experiencia que quería vivir, no la ruta más fácil.</p></div>
-        <div class="tarjeta"><span class="etiqueta">03</span><h3>Lo que aún no sé</h3>
-          <p>Estoy aprendiendo a probar flujos, a documentar mejor y a sacar mejores conclusiones.</p>
-          <p class="sm-dato">Ahora no trabajo en un estudio: sigo estudiando y lo pongo a prueba con experimentos y playtests.</p></div>
+    <section class="sm-seccion sm-seccion--corta" id="que-se-hacer">
+      <span class="etiqueta">Lo que sé hacer</span>
+      <div class="sm-saber">
+        <div><h3>Level design</h3><div class="sm-herramientas"><span>Layout y flujo</span><span>Métricas</span><span>Blockout</span><span>Playtesting e iteración</span><span>Documentación</span></div></div>
+        <div><h3>Environment</h3><div class="sm-herramientas"><span>Ambientes para gameplay</span><span>Modelado en Blender</span><span>Materiales en Substance (básico)</span></div></div>
+        <div><h3>Herramientas</h3><div class="sm-herramientas"><span>Unreal Engine</span><span>Unity</span><span>Blender</span><span>ProBuilder</span><span>Substance Painter (básico)</span><span>Substance Designer (básico)</span><span>Godot (aprendiendo)</span></div></div>
       </div>
-    </section>
-
-    <section class="sm-seccion" id="principios">
-      <span class="etiqueta">Cómo pienso el diseño</span>
-      <h2>Cuatro principios que ya puse a prueba</h2>
-      <div class="sm-principios">
-        <div class="sm-principio"><span class="etiqueta">P05</span><h3>El reto tiene que poder leerse</h3><p>La lava roja se leyó como peligro desde la entrada. El atajo que no se veía, nadie lo usó.</p><a class="sm-donde" href="proyectos/experiment-01.html#ruta-b">Lo probé en: Experiment 01 · Ruta B →</a></div>
-        <div class="sm-principio"><span class="etiqueta">P08</span><h3>Introducir → desarrollar → girar → combinar</h3><p>Enemigos de uno en uno al inicio: aprendían a cubrirse y recargar antes del reto final.</p><a class="sm-donde" href="proyectos/experiment-01.html#ruta-a">Lo probé en: Experiment 01 · Ruta A →</a></div>
-        <div class="sm-principio"><span class="etiqueta">P09</span><h3>El ritmo necesita tensión y descanso</h3><p>Ataca, cúbrete, recarga, avanza: la recarga a cubierto es el descanso dentro del combate.</p><a class="sm-donde" href="proyectos/experiment-01.html#ruta-a">Lo probé en: Experiment 01 · Ruta A →</a></div>
-        <div class="sm-principio"><span class="etiqueta">P15</span><h3>El diseño está en dónde pones los límites</h3><p>Un punto de no retorno para que la decisión pese, y muros negros en la Ruta B que limitan el movimiento sin invitar a saltarlos.</p><a class="sm-donde" href="proyectos/experiment-01.html#diseno">Lo probé en: Experiment 01 · Decision Point →</a></div>
-        <!-- P11 · La mecánica principal es el corazón, no una llave. Agregar cuando Night Hunt X sea público (enero 2027): el nivel se diseñó en base a la mecánica principal. -->
-      </div>
-      <p class="suave" style="margin-top:22px;font-size:15px">El resto de mis principios salen de mis críticas y están en <a href="analisis.html">Análisis</a>.</p>
-    </section>
-
-    <section class="sm-seccion" id="de-donde-vengo">
-      <span class="etiqueta">Juegos que me formaron</span>
-      <h2>De dónde vengo</h2>
-      <ul class="sm-juegos">
-        <li><strong>Zombies (Treyarch)</strong><span>Lo importante que es el diseño de un mapa.</span></li>
-        <li><strong>Overwatch</strong><span>El trabajo en equipo y la coordinación.</span></li>
-        <li><strong>League of Legends</strong><span>Cómo los sistemas se conectan entre sí, y cómo la intención de un personaje marca su gameplay.</span></li>
-        <li><strong>A Short Hike</strong><span>No tienes que hacer algo complejo para impactar de manera profunda.</span></li>
-        <li><strong>Ratchet &amp; Clank</strong><span>Pensar fuera de la caja para crear algo divertido e interesante.</span></li>
-        <li><strong>LittleBigPlanet</strong><span>Que el jugador pueda personalizar y sentirse parte del mundo.</span></li>
-      </ul>
-    </section>
-
-    <section class="sm-seccion" id="herramientas">
-      <span class="etiqueta">Herramientas</span>
-      <div class="sm-herramientas" style="margin-top:14px"><span>Unreal Engine</span><span>Unity</span><span>Blender</span><span>ProBuilder</span><span>Substance Painter</span><span>Substance Designer</span><span>Godot (aprendiendo)</span></div>
       <!-- CV: descomentar cuando exista assets/cv-canek.pdf
       <p style="margin-top:18px"><a href="assets/cv-canek.pdf">Descargar CV en PDF</a></p>
       -->
     </section>
 
+    <section class="sm-banda sm-banda--cuadricula" id="como-trabajo">
+      <span class="etiqueta">Cómo trabajo un nivel</span>
+      <h2>Mi ruta, de la idea al playtest</h2>
+      <ol class="sm-ruta"><li><a href="proyectos/experiment-01.html#pregunta"><span class="sm-nodo">01</span><strong>Pregunta</strong><span>Qué debe sentir el jugador y cómo sabré si funcionó.</span></a></li><li><a href="proyectos/experiment-01.html#principios"><span class="sm-nodo">02</span><strong>Referentes</strong><span>Halo CE, GDC… y los principios que voy a probar.</span></a></li><li><a href="proyectos/experiment-01.html#ruta-b"><span class="sm-nodo">03</span><strong>Layout</strong><span>Flujo, alturas, enemigos y visión, en papel.</span></a></li><li><a href="proyectos/experiment-01.html#diseno"><span class="sm-nodo">04</span><strong>Métricas</strong><span>Salto, alcance y alturas antes de cada ruta.</span></a></li><li><a href="proyectos/experiment-01.html#ruta-a"><span class="sm-nodo">05</span><strong>Blockout</strong><span>En gris en Unreal; el color solo comunica.</span></a></li><li><a href="proyectos/experiment-01.html#predicciones"><span class="sm-nodo">06</span><strong>Playtest</strong><span>Sin explicar nada; predicciones antes de cada ronda.</span></a></li><li><a href="proyectos/experiment-01.html#cambio"><span class="sm-nodo">07</span><strong>Iteración</strong><span>Cambio lo que el playtest señala y vuelvo a probar.</span></a></li></ol>
+      <div class="sm-tira"><figure><img src="assets/img/testing-room/layout-b-v0.jpg" alt="Layout en papel de la Ruta B" loading="lazy"><figcaption>Layout</figcaption></figure><figure><img src="assets/img/testing-room/isoA.jpg" alt="Blockout de la Ruta A en Unreal" loading="lazy"><figcaption>Blockout</figcaption></figure><figure><img src="assets/img/testing-room/clip-t1-directo-b.jpg" alt="Un tester entra a la Ruta B" loading="lazy"><figcaption>Playtest</figcaption></figure><figure><img src="assets/img/testing-room/portada-ronda2.jpg" alt="La entrada de la Ruta A después del cambio" loading="lazy"><figcaption>Iteración</figcaption></figure></div>
+      <p class="sm-nota">Cada paso lleva a donde se ve en <a href="proyectos/experiment-01.html">Experiment 01</a>.</p>
+    </section>
+
+    <section class="sm-banda sm-banda--navy" id="principios">
+      <span class="etiqueta">Cómo pienso el diseño</span>
+      <h2>Tres principios que ya puse a prueba</h2>
+      <div class="sm-principios">
+        <div class="sm-principio"><span class="etiqueta">P05</span><h3>El reto tiene que poder leerse</h3><p>La lava roja se leyó como peligro desde la entrada. El atajo que no se veía, nadie lo usó.</p><a class="sm-donde" href="proyectos/experiment-01.html#ruta-b">Ruta B →</a></div>
+        <div class="sm-principio"><span class="etiqueta">P08</span><h3>Introducir → desarrollar → girar → combinar</h3><p>Enemigos de uno en uno al inicio: aprendían a cubrirse y recargar antes del reto final.</p><a class="sm-donde" href="proyectos/experiment-01.html#ruta-a">Ruta A →</a></div>
+        <div class="sm-principio"><span class="etiqueta">P09</span><h3>El ritmo necesita tensión y descanso</h3><p>Ataca, cúbrete, recarga, avanza: la recarga a cubierto es el descanso dentro del combate.</p><a class="sm-donde" href="proyectos/experiment-01.html#ruta-a">Ruta A →</a></div>
+        <!-- P15 · El diseño está en dónde pones los límites: agregar cuando haya un dato de playtest que lo pruebe. -->
+        <!-- P11 · La mecánica principal es el corazón, no una llave. Agregar cuando Night Hunt X sea público (enero 2027). -->
+      </div>
+    </section>
+
+    <section class="sm-banda" id="valores">
+      <div class="sm-dos">
+        <div>
+          <span class="etiqueta">Quién soy</span>
+          <h2>Lo que me importa</h2>
+          <div class="sm-valor"><h3>Nadie es una isla</h3><p>En proyectos como Night Hunt X aprendí que una persona no puede hacer todo: cuando colaboramos y escuchamos el punto de vista del otro, logramos un mejor resultado. No lo sabemos todo.</p><p class="suave" style="margin-top:8px;font-size:15px">Ahí empecé como tester dando feedback y terminé creando ambientes, proponiendo mecánicas y diseñando niveles. Props, texturas, iluminación, programación y el diseño final eran del lead.</p></div>
+          <div class="sm-valor"><h3>Con cariño</h3><p>Diseño para generar una emoción en el jugador. En Experiment 01 quería que eligiera la experiencia que quería vivir, no la ruta más fácil.</p></div>
+        </div>
+        <div class="sm-aprendo">
+          <span class="mano">sigo aprendiendo…</span>
+          <p>Ahora no trabajo en un estudio: sigo estudiando. Analizo juegos, pero también tutoriales y charlas de GDC, para entender por qué un diseño me hace sentir algo. Hoy aprendo a probar flujos, a documentar mejor y a sacar mejores conclusiones.</p>
+          <a class="descarga descarga--claro" href="analisis.html">Ver mis análisis →</a>
+        </div>
+      </div>
+      <div id="de-donde-vengo" style="margin-top:56px">
+        <span class="etiqueta">Juegos que me formaron</span>
+        <ul class="sm-juegos">
+          <li class="sm-juego sm-juego--z"><strong>Zombies <em class="sm-garabato">mi primer multijugador</em></strong><span>El diseño de un espacio crea variedad y frescura con una misma mecánica.</span></li>
+          <li class="sm-juego sm-juego--ow"><strong>Overwatch <em class="sm-garabato">ahí conocí a mis amigos más importantes</em></strong><span>Trabajo en equipo y coordinación.</span></li>
+          <li class="sm-juego sm-juego--lol"><strong>League of Legends <em class="sm-garabato">el que más juego hoy</em></strong><span>Sistemas conectados; la intención del personaje marca su gameplay.</span></li>
+          <li class="sm-juego sm-juego--ash"><strong>A Short Hike <em class="sm-garabato">tranquilo, hecho con mucho amor</em></strong><span>No hace falta algo complejo para impactar profundo.</span></li>
+          <li class="sm-juego sm-juego--rc"><strong>Ratchet &amp; Clank <em class="sm-garabato">crecí con la saga</em></strong><span>Pensar fuera de la caja para crear algo divertido.</span></li>
+          <li class="sm-juego sm-juego--lbp"><strong>LittleBigPlanet</strong><span>Que el jugador personalice y se sienta parte del mundo.</span></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="algun-dia punteado">
       <span class="mano">algún día…</span>
       <p>Un pequeño estudio donde un equipo viva bien haciendo juegos con personalidad.</p>
+      <p class="sm-firma">— Canek</p>
     </section>
   </main>
 
