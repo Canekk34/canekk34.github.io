@@ -10,6 +10,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
+<style>
+  /* Sobre mí v2: menos bloques, cada uno con su espacio */
+  .sm-intro p { font-size: 19px; line-height: 1.65; color: var(--navy); max-width: 620px; margin: 0 0 14px; }
+  .sm-intro p.suave { font-size: 17px; color: var(--suave); }
+  .sm-acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .sm-seccion { padding: 72px 0; border-top: 1px dashed var(--gris-3); }
+  .sm-seccion h2 { margin: 6px 0 28px; }
+  .tarjeta .sm-dato { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--gris-3); font-size: 14px; color: var(--suave); }
+  .sm-principios { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .sm-principio { background: var(--blanco); border-radius: 10px; padding: 26px; border-top: 4px solid var(--acento); display: flex; flex-direction: column; gap: 10px; }
+  .sm-principio h3 { font-size: 18px; margin: 0; }
+  .sm-principio p { margin: 0; font-size: 15px; color: var(--suave); }
+  .sm-principio .sm-donde { margin-top: auto; font: 500 13px var(--f-mono); }
+  .sm-juegos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 40px; }
+  .sm-juegos li { padding: 16px 0; border-top: 1px dashed var(--gris-3); }
+  .sm-juegos strong { display: block; font-family: var(--f-titulo); font-size: 17px; margin-bottom: 4px; }
+  .sm-juegos span { color: var(--suave); font-size: 15px; }
+  .sm-herramientas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sm-herramientas span { font: 500 13px var(--f-mono); padding: 6px 12px; border-radius: 99px; background: var(--blanco); }
+</style>
 </head>
 <body>
 <div class="contenedor">
@@ -31,10 +51,15 @@
 
   <main>
     <header class="hero hero--perfil">
-      <div class="hero__texto">
+      <div class="hero__texto sm-intro">
         <div class="etiqueta">// Sobre mí</div>
         <h1>Hola, soy Canek.</h1>
-        <p class="entrada pregunta">[¿Quién eres en dos o tres líneas? Cómo llegaste al diseño de niveles y qué te mueve.]</p>
+        <p>Empecé queriendo crear juegos, y encontré en el diseño de niveles el lugar donde puedo construir. Me gusta porque armas las piezas como un director, pero mucho más cerca de la experiencia.</p>
+        <p class="suave">Cuando una película o un juego me genera una emoción importante, me digo: “quiero hacer esto”. No sé cómo, pero quiero generar ese impacto en otra persona. Por eso investigo por qué pasa, y algún día quiero crear algo que impacte y esté bien hecho, como lo que he jugado.</p>
+        <div class="sm-acciones">
+          <a class="descarga" href="proyectos/experiment-01.html">Ver mi último experimento →</a>
+          <a class="descarga descarga--claro" href="#contacto">Contacto</a>
+        </div>
       </div>
       <figure class="foto-perfil">
         <img src="assets/img/canek.jpg" width="640" height="800" alt="Canek Cruz sonriendo frente a una pared blanca">
@@ -42,89 +67,59 @@
       </figure>
     </header>
 
-
-    <section class="seccion" id="principios">
-      <div class="seccion__cabeza">
-        <h2>Cómo pienso el diseño</h2>
-        <span class="etiqueta" style="color:#434E79">mis principios, sacados de críticas, análisis y mis propios niveles</span>
-      </div>
-      <ol class="principios">
-          <li><span class="etiqueta">P01</span> <strong>Menos es más</strong> <span class="suave">— Profundidad antes que amplitud.</span></li>
-          <li><span class="etiqueta">P02</span> <strong>Cada elemento necesita personalidad y peso</strong> <span class="suave">— Arquetipos y perfiles que se reconocen.</span></li>
-          <li><span class="etiqueta">P03</span> <strong>Los sistemas deben conectarse… y sentirse conectados</strong> <span class="suave">— La forma óptima de jugar no debe separarlos.</span></li>
-          <li><span class="etiqueta">P04</span> <strong>La dificultad debe hacer pensar, no solo repetir</strong></li>
-          <li><span class="etiqueta">P05</span> <strong>El reto y la interacción tienen que poder leerse</strong> <span class="suave">— Ventanas claras, affordance consistente.</span></li>
-          <li><span class="etiqueta">P06</span> <strong>Enseñar sin palabras, pero con límites claros</strong> <span class="suave">— Si el jugador tiene que buscarlo en YouTube, falló.</span></li>
-          <li><span class="etiqueta">P07</span> <strong>El jugador no debe perderse sin querer</strong> <span class="suave">— Landmarks como parte del objetivo; debe poder explicar su ruta.</span></li>
-          <li><span class="etiqueta">P08</span> <strong>Introducir → desarrollar → girar → combinar</strong></li>
-          <li><span class="etiqueta">P09</span> <strong>El ritmo necesita tensión y descanso</strong></li>
-          <li><span class="etiqueta">P10</span> <strong>Las decisiones pesan cuando el jugador se ve reflejado</strong> <span class="suave">— Voz (una opción que suena a él) y eco (alguien que lo recuerda).</span></li>
-          <li><span class="etiqueta">P11</span> <strong>La mecánica principal es el corazón, no una llave</strong> <span class="suave">— Mecánica = mensaje.</span></li>
-          <li><span class="etiqueta">P12</span> <strong>El entorno guía la mirada y se diseña para la cámara</strong> <span class="suave">— El detalle va donde mira la cámara.</span></li>
-          <li><span class="etiqueta">P13</span> <strong>Los sistemas se diseñan para el jugador, no para el sistema</strong></li>
-          <li><span class="etiqueta">P14</span> <strong>La fricción solo vale si crea una decisión</strong></li>
-          <li><span class="etiqueta">P15</span> <strong>El diseño está en dónde pones los límites</strong> <span class="suave">— Los límites deben sentirse lógicos, parte del mundo.</span></li>
-          <li><span class="etiqueta">P16</span> <strong>Una promesa visual necesita un pago</strong> <span class="suave">— Cada vista grande responde al menos una pregunta.</span></li>
-          <li><span class="etiqueta">P17</span> <strong>Sostén la amenaza, no el miedo</strong> <span class="suave">— El miedo se gasta; la amenaza es lo que hay que sostener.</span></li>
-      </ol>
-    </section>
-
-    <section class="seccion" id="como-trabajo">
+    <section class="sm-seccion" id="como-trabajo">
+      <span class="etiqueta">Cómo trabajo</span>
+      <h2>Lo que me importa</h2>
       <div class="tarjetas">
-        <div class="tarjeta"><span class="etiqueta">01</span><h3>Nadie es una isla</h3><p>[Tus palabras sobre el equipo]</p></div>
-        <div class="tarjeta"><span class="etiqueta">02</span><h3>Con cariño</h3><p>[Lo que amas de diseñar]</p></div>
-        <div class="tarjeta"><span class="etiqueta">03</span><h3>Lo que aún no sé</h3><p>[Lo que estás trabajando ahora]</p></div>
+        <div class="tarjeta"><span class="etiqueta">01</span><h3>Nadie es una isla</h3>
+          <p>En Night Hunt X empecé como tester dando feedback. Fui proponiendo ideas hasta crear ambientes, proponer mecánicas y diseñar niveles con su ambiente.</p>
+          <p class="sm-dato">Props, texturas, iluminación, programación y el diseño final eran del lead.</p></div>
+        <div class="tarjeta"><span class="etiqueta">02</span><h3>Con cariño</h3>
+          <p>Diseño para generar una emoción en el jugador.</p>
+          <p class="sm-dato">En Experiment 01 quería que el jugador eligiera la experiencia que quería vivir, no la ruta más fácil.</p></div>
+        <div class="tarjeta"><span class="etiqueta">03</span><h3>Lo que aún no sé</h3>
+          <p>Estoy aprendiendo a probar flujos, a documentar mejor y a sacar mejores conclusiones.</p>
+          <p class="sm-dato">Ahora no trabajo en un estudio: sigo estudiando y lo pongo a prueba con experimentos y playtests.</p></div>
       </div>
     </section>
 
-    <section class="seccion">
-      <div class="caso">
-        <section class="paso">
-          <div class="paso__lado">
-            <span class="etiqueta">Cómo trabajo</span>
-            <h2>En equipo y con cariño</h2>
-          </div>
-          <div class="paso__cuerpo">
-            <p class="pregunta">[¿Qué significa para ti "nadie es una isla"? ¿Un momento en un equipo que te lo enseñó?]</p>
-            <p class="pregunta">[¿Qué no sabes todavía y estás aprendiendo ahora?]</p>
-          </div>
-        </section>
-
-        <section class="paso">
-          <div class="paso__lado">
-            <span class="etiqueta">Herramientas</span>
-            <h2>Con lo que construyo</h2>
-          </div>
-          <div class="paso__cuerpo">
-            <p>Unity · Unreal Engine · Blender · ProBuilder · Godot (aprendiendo) · Substance Painter y Designer</p>
-          </div>
-        </section>
-
-        <section class="paso">
-          <div class="paso__lado">
-            <span class="etiqueta">Juegos que me formaron</span>
-            <h2>De dónde vengo</h2>
-          </div>
-          <div class="paso__cuerpo">
-            <p class="pregunta">[Una línea tuya por juego: Zombies de Treyarch, Overwatch, League of Legends, A Short Hike y Lil Gator Game, Ratchet &amp; Clank, LittleBigPlanet]</p>
-          </div>
-        </section>
-
-        <section class="paso">
-          <div class="paso__lado">
-            <span class="etiqueta">CV</span>
-            <h2>En una página</h2>
-          </div>
-          <div class="paso__cuerpo">
-            <p><a href="[assets/cv-canek.pdf]">[Descargar CV en PDF]</a></p>
-          </div>
-        </section>
+    <section class="sm-seccion" id="principios">
+      <span class="etiqueta">Cómo pienso el diseño</span>
+      <h2>Cuatro principios que ya puse a prueba</h2>
+      <div class="sm-principios">
+        <div class="sm-principio"><span class="etiqueta">P05</span><h3>El reto tiene que poder leerse</h3><p>La lava roja se leyó como peligro desde la entrada. El atajo que no se veía, nadie lo usó.</p><a class="sm-donde" href="proyectos/experiment-01.html#ruta-b">Lo probé en: Experiment 01 · Ruta B →</a></div>
+        <div class="sm-principio"><span class="etiqueta">P08</span><h3>Introducir → desarrollar → girar → combinar</h3><p>Enemigos de uno en uno al inicio: aprendían a cubrirse y recargar antes del reto final.</p><a class="sm-donde" href="proyectos/experiment-01.html#ruta-a">Lo probé en: Experiment 01 · Ruta A →</a></div>
+        <div class="sm-principio"><span class="etiqueta">P09</span><h3>El ritmo necesita tensión y descanso</h3><p>Ataca, cúbrete, recarga, avanza: la recarga a cubierto es el descanso dentro del combate.</p><a class="sm-donde" href="proyectos/experiment-01.html#ruta-a">Lo probé en: Experiment 01 · Ruta A →</a></div>
+        <div class="sm-principio"><span class="etiqueta">P15</span><h3>El diseño está en dónde pones los límites</h3><p>Un punto de no retorno para que la decisión pese, y muros negros en la Ruta B que limitan el movimiento sin invitar a saltarlos.</p><a class="sm-donde" href="proyectos/experiment-01.html#diseno">Lo probé en: Experiment 01 · Decision Point →</a></div>
+        <!-- P11 · La mecánica principal es el corazón, no una llave. Agregar cuando Night Hunt X sea público (enero 2027): el nivel se diseñó en base a la mecánica principal. -->
       </div>
+      <p class="suave" style="margin-top:22px;font-size:15px">El resto de mis principios salen de mis críticas y están en <a href="analisis.html">Análisis</a>.</p>
+    </section>
+
+    <section class="sm-seccion" id="de-donde-vengo">
+      <span class="etiqueta">Juegos que me formaron</span>
+      <h2>De dónde vengo</h2>
+      <ul class="sm-juegos">
+        <li><strong>Zombies (Treyarch)</strong><span>Lo importante que es el diseño de un mapa.</span></li>
+        <li><strong>Overwatch</strong><span>El trabajo en equipo y la coordinación.</span></li>
+        <li><strong>League of Legends</strong><span>Cómo los sistemas se conectan entre sí, y cómo la intención de un personaje marca su gameplay.</span></li>
+        <li><strong>A Short Hike</strong><span>No tienes que hacer algo complejo para impactar de manera profunda.</span></li>
+        <li><strong>Ratchet &amp; Clank</strong><span>Pensar fuera de la caja para crear algo divertido e interesante.</span></li>
+        <li><strong>LittleBigPlanet</strong><span>Que el jugador pueda personalizar y sentirse parte del mundo.</span></li>
+      </ul>
+    </section>
+
+    <section class="sm-seccion" id="herramientas">
+      <span class="etiqueta">Herramientas</span>
+      <div class="sm-herramientas" style="margin-top:14px"><span>Unreal Engine</span><span>Unity</span><span>Blender</span><span>ProBuilder</span><span>Substance Painter</span><span>Substance Designer</span><span>Godot (aprendiendo)</span></div>
+      <!-- CV: descomentar cuando exista assets/cv-canek.pdf
+      <p style="margin-top:18px"><a href="assets/cv-canek.pdf">Descargar CV en PDF</a></p>
+      -->
     </section>
 
     <section class="algun-dia punteado">
       <span class="mano">algún día…</span>
-      <p>Un pequeño estudio donde un equipo viva bien haciendo juegos con personalidad. [Tu versión corta]</p>
+      <p>Un pequeño estudio donde un equipo viva bien haciendo juegos con personalidad.</p>
     </section>
   </main>
 
