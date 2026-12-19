@@ -10,6 +10,37 @@
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <style>
+    .in-hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px 56px; align-items: center; }
+    .in-hero h1 { font-size: clamp(34px, 4.4vw, 54px); line-height: 1.08; margin: 10px 0 18px; }
+    .in-hero__prueba .comparar__marco { height: auto; aspect-ratio: 1210 / 765; }
+    .in-destacados { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; }
+    .in-resumen { margin: 0; padding: 0 8px; color: var(--suave); font-size: 16px; }
+    .in-pronto { background: var(--navy); color: #E8EDFF; border-radius: var(--radio); padding: 28px; display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden;
+      background-image: linear-gradient(rgba(232,237,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(232,237,255,.06) 1px, transparent 1px); background-size: 28px 28px; }
+    .in-pronto .chip-pronto { color: #D5D8FF; border-color: #434E79; align-self: flex-start; }
+    .in-pronto h3 { color: #fff; font-size: 24px; margin: 6px 0 0; }
+    .in-pronto p { margin: 0; color: #B9C3E3; font-size: 15px; }
+    .in-pronto__bloques { margin-top: auto; display: flex; align-items: flex-end; gap: 10px; height: 90px; }
+    .in-pronto__bloques span { flex: 1; background: #434E79; border-radius: 3px 3px 0 0; }
+    .in-pronto__bloques span:nth-child(1) { height: 45%; } .in-pronto__bloques span:nth-child(2) { height: 100%; background: #5C6BA0; } .in-pronto__bloques span:nth-child(3) { height: 30%; }
+    .in-puertas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .in-puerta { display: flex; flex-direction: column; gap: 6px; background: var(--blanco); border-radius: var(--radio); padding: 22px; text-decoration: none; color: var(--navy); border-top: 4px solid var(--gris-3); transition: border-color .2s, transform .2s; }
+    .in-puerta:hover { border-top-color: var(--acento); transform: translateY(-3px); }
+    .in-puerta strong { font-family: var(--f-titulo); font-size: 20px; }
+    .in-puerta span:last-child { color: var(--suave); font-size: 15px; }
+    .in-ruta { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; position: relative; }
+    .in-ruta::before { content: ""; position: absolute; left: 18px; right: 18px; top: 17px; border-top: 2px dashed var(--gris-3); }
+    .in-ruta a { position: relative; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--navy); }
+    .in-nodo { width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font: 600 13px var(--f-mono); transition: background .2s; }
+    .in-ruta a:hover .in-nodo { background: var(--acento); }
+    .in-ruta strong { font-family: var(--f-titulo); font-size: 15px; }
+    @media (max-width: 860px) {
+      .in-hero, .in-destacados { grid-template-columns: 1fr; }
+      .in-puertas { grid-template-columns: 1fr 1fr; }
+      .in-ruta { grid-template-columns: repeat(4, 1fr); row-gap: 22px; } .in-ruta::before { display: none; }
+    }
+  </style>
 </head>
 <body>
 <div class="contenedor">
@@ -31,44 +62,27 @@
   </nav>
 
   <main>
-    <!-- ===== Portada ===== -->
-    <header class="hero">
-      <div class="hero__intro">
-        <div class="hero__texto">
-          <div class="etiqueta">// Inicio · blockout v1</div>
-          <h1>Diseño niveles. Empiezo en gris y aprendo de cada uno.</h1>
-          <!-- PENDIENTE: tu frase en tus palabras -->
-          <p class="entrada">Soy Canek, diseñador de niveles creativo, dispuesto a aprender y crecer.</p>
+    <!-- ===== Portada: gancho + prueba real ===== -->
+    <header class="hero in-hero">
+      <div class="in-hero__texto">
+        <div class="etiqueta">// Inicio · Canek Cruz · level designer</div>
+        <h1>Un diseño con intención puede generar una emoción.</h1>
+        <p class="entrada">Soy Canek, diseñador de niveles. Diseño con una intención clara y pruebo mis niveles con jugadores para saber si lo logré.</p>
+        <div class="descargas" style="margin-top:24px">
+          <a class="descarga" href="proyectos/experiment-01.html">Ver mi último experimento →</a>
+          <a class="descarga descarga--claro" href="sobre-mi.html">Sobre mí</a>
         </div>
-        <figure class="foto-perfil foto-perfil--hero">
-          <img src="assets/img/canek.jpg" width="640" height="800" alt="Canek Cruz">
-        </figure>
       </div>
-
-      <figure class="comparar">
+      <figure class="comparar in-hero__prueba">
         <div class="comparar__marco">
-          <!-- Capa ANTES: blockout. Cuando tengas captura: <img src="assets/img/portada-blockout.jpg" alt="..."> -->
-          <div class="comparar__capa cuadricula">
-            <div class="escena" aria-hidden="true">
-              <div class="bloque" style="left:10%;width:24%;height:44%"></div>
-              <div class="bloque" style="left:42%;width:18%;height:72%;background:#8F97B2"></div>
-              <div class="bloque" style="left:68%;width:22%;height:32%"></div>
-              <svg class="ruta" viewBox="0 0 1040 400" preserveAspectRatio="none"><path d="M60 370 C220 360 300 300 420 240 S620 120 530 70" fill="none" stroke="#0A1330" stroke-width="2" stroke-dasharray="7 7"/></svg>
-              <span class="nota" style="left:3%;top:5%">ruta del jugador →</span>
-              <span class="nota" style="left:50%;top:5%">▲ landmark</span>
-              <span class="nota" style="left:10%;bottom:46%">|← 6 m →|</span>
-            </div>
-          </div>
-          <!-- Capa DESPUÉS: final. Cuando tengas captura: <img src="assets/img/portada-final.jpg" alt="..."> -->
-          <div class="comparar__capa comparar__despues">
-            <div class="pendiente pendiente--final" style="height:100%;border-radius:0">[CAPTURA FINAL · MISMO ÁNGULO]</div>
-          </div>
+          <div class="comparar__capa"><img src="assets/img/testing-room/portada-ronda1.jpg" alt="Ronda 1: la entrada de la Ruta A parecía cerrada"></div>
+          <div class="comparar__capa comparar__despues"><img src="assets/img/testing-room/portada-ronda2.jpg" alt="Ronda 2: la entrada de la Ruta A, abierta y más grande"></div>
           <span class="comparar__linea" aria-hidden="true"></span>
-          <span class="comparar__chip comparar__chip--antes">Blockout</span>
-          <span class="comparar__chip comparar__chip--despues">Final</span>
+          <span class="comparar__chip comparar__chip--antes">Ronda 1 · B 4/4</span>
+          <span class="comparar__chip comparar__chip--despues">Ronda 2 · A 4/5</span>
         </div>
         <div class="comparar__control">
-          <label for="corte-portada">Mueve para ver el proceso</label>
+          <label for="corte-portada">Un detalle en la entrada invirtió la decisión →</label>
           <input id="corte-portada" type="range" min="0" max="100" value="50">
         </div>
       </figure>
@@ -80,85 +94,44 @@
         <h2>Destacado</h2>
         <span class="etiqueta" style="color:#434E79">lo primero que me gustaría que vieras</span>
       </div>
-      <div class="destacados">
-        <a class="destacado" href="proyectos/night-hunt-x/index.html">
-          <div class="destacado__img"><div class="pendiente pendiente--final">[IMAGEN DEL JUEGO]</div></div>
-          <span class="proyecto__tag">JUEGO · STEAM · 2027</span>
-          <h3>Night Hunt X</h3>
-          <span class="destacado__ir">Ver el juego →</span>
-        </a>
-        <a class="destacado" href="proyectos/night-hunt-x/hollow-graves.html">
-          <div class="destacado__img"><div class="pendiente">[IMAGEN DEL NIVEL]</div></div>
-          <span class="proyecto__tag">NIVEL · NIGHT HUNT X</span>
-          <h3>Hollow Graves</h3>
-          <span class="destacado__ir">Ver el nivel →</span>
-        </a>
-        <a class="destacado" href="proyectos/experiment-01.html">
+      <div class="in-destacados">
+        <a class="destacado in-destacado--grande" href="proyectos/experiment-01.html">
           <div class="destacado__img"><img src="assets/img/testing-room/portada-experimento.jpg" alt="Desde el Decision Point: a la izquierda la entrada de la Ruta A, a la derecha la de la Ruta B"></div>
-          <span class="proyecto__tag">EXPERIMENTO · UNREAL</span>
-          <h3>¿Por qué caminos diferentes?</h3>
+          <span class="proyecto__tag">EXPERIMENTO · UNREAL · 2 RONDAS DE PLAYTEST</span>
+          <h3>¿El diseño puede influir en la decisión del jugador?</h3>
+          <p class="in-resumen">Dos rutas, nueve testers y un cambio en la entrada que invirtió la elección.</p>
           <span class="destacado__ir">Ver el experimento →</span>
         </a>
-      </div>
-      <div class="descargas" style="margin-top:24px">
-        <a class="descarga" href="juegos.html">Juegos y experimentos</a>
-        <a class="descarga descarga--claro" href="niveles.html">Todos los niveles</a>
+        <div class="in-pronto">
+          <span class="chip-pronto">Próximamente · enero 2027</span>
+          <h3>Night Hunt X</h3>
+          <p>El juego en el que diseñé niveles y ambientes en equipo. Sus piezas se publican con el lanzamiento.</p>
+          <div class="in-pronto__bloques" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
       </div>
     </section>
 
-    <!-- ===== Cómo diseño ===== -->
-    <section class="seccion" id="como-diseno">
+    <!-- ===== Explora: el lobby ===== -->
+    <section class="seccion" id="explora">
       <div class="seccion__cabeza">
-        <h2>Cómo diseño</h2>
-        <span class="etiqueta" style="color:#434E79">principios que saqué de jugar, analizar y equivocarme</span>
+        <h2>Explora</h2>
+        <span class="etiqueta" style="color:#434E79">elige una puerta</span>
       </div>
-      <!-- PENDIENTE: Canek confirma qué principios van aquí, el texto corto y dónde los aprendió -->
-      <div class="carrusel carrusel--tarjetas" data-carrusel>
-        <div class="carrusel__pista" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Mis principios de diseño">
-          <article class="tarjeta principio carrusel__item">
-            <span class="etiqueta">P07</span>
-            <h3>El jugador no debe perderse sin querer</h3>
-            <p>Los landmarks son parte del objetivo, no decoración. El jugador debe poder explicar su ruta.</p>
-            <span class="principio__donde">Lo aprendí en: <a href="proyectos/night-hunt-x/ancient-citadel.html">Ancient Citadel</a></span>
-          </article>
-          <article class="tarjeta principio carrusel__item">
-            <span class="etiqueta">P12</span>
-            <h3>El entorno guía la mirada</h3>
-            <p>El detalle va donde mira la cámara. El espacio se diseña para lo que el jugador va a ver.</p>
-            <span class="principio__donde">Lo aprendí en: <a href="proyectos/night-hunt-x/index.html">Night Hunt X</a></span>
-          </article>
-          <article class="tarjeta principio carrusel__item">
-            <span class="etiqueta">P02</span>
-            <h3>Cada elemento necesita personalidad y peso</h3>
-            <p>Si dos caminos se sienten iguales, el jugador elige por conveniencia, no por la experiencia.</p>
-            <span class="principio__donde">Lo aprendí en: <a href="proyectos/experiment-01.html">¿Por qué caminos diferentes?</a></span>
-          </article>
-          <article class="tarjeta principio carrusel__item">
-            <span class="etiqueta">P15</span>
-            <h3>El diseño está en dónde pones los límites</h3>
-            <p>La libertad no hace elegante a un juego; lo hacen los límites que se sienten parte del mundo.</p>
-            <span class="principio__donde">Lo aprendí en: <a href="analisis.html">mi análisis de Grounded</a></span>
-          </article>
-          <article class="tarjeta principio carrusel__item">
-            <span class="etiqueta">P14</span>
-            <h3>La fricción solo vale si crea una decisión</h3>
-            <p>Si caminar o esperar no me hace decidir nada, solo me está quitando tiempo.</p>
-            <span class="principio__donde">Lo aprendí en: <a href="analisis.html">mi análisis de Flotsam</a></span>
-          </article>
-          <article class="tarjeta principio carrusel__item">
-            <span class="etiqueta">P16</span>
-            <h3>Una promesa visual necesita un pago</h3>
-            <p>Cada vista grande debe responder al menos una pregunta del jugador.</p>
-            <span class="principio__donde">Lo aprendí en: <a href="analisis.html">mi análisis de Reanimal</a></span>
-          </article>
-        </div>
-        <div class="carrusel__controles carrusel__controles--izq">
-          <button type="button" class="carrusel__btn" data-anterior aria-label="Principio anterior">←</button>
-          <span class="carrusel__contador" aria-live="polite"><span data-actual>01</span> / 06</span>
-          <button type="button" class="carrusel__btn" data-siguiente aria-label="Principio siguiente">→</button>
-          <a href="sobre-mi.html#principios" class="enlace-flecha" style="margin-left:auto">Ver los 17 principios →</a>
-        </div>
+      <div class="in-puertas">
+        <a class="in-puerta" href="juegos.html"><span class="etiqueta">01</span><strong>Juegos</strong><span>Juegos y experimentos en los que participé.</span></a>
+        <a class="in-puerta" href="niveles.html"><span class="etiqueta">02</span><strong>Niveles</strong><span>Mis niveles, del blockout al resultado.</span></a>
+        <a class="in-puerta" href="analisis.html"><span class="etiqueta">03</span><strong>Análisis</strong><span>Lo que aprendo de los juegos que juego.</span></a>
+        <a class="in-puerta" href="sobre-mi.html"><span class="etiqueta">04</span><strong>Sobre mí</strong><span>Quién soy, qué sé hacer y cómo trabajo.</span></a>
       </div>
+    </section>
+
+    <!-- ===== Cómo trabajo (mini) ===== -->
+    <section class="seccion in-ruta-banda" id="como-trabajo">
+      <div class="seccion__cabeza">
+        <h2>Cómo trabajo un nivel</h2>
+        <a class="enlace-flecha" href="sobre-mi.html#como-trabajo">La ruta completa →</a>
+      </div>
+      <ol class="in-ruta"><li><a href="proyectos/experiment-01.html#pregunta"><span class="in-nodo">01</span><strong>Pregunta</strong></a></li><li><a href="proyectos/experiment-01.html#principios"><span class="in-nodo">02</span><strong>Referentes</strong></a></li><li><a href="proyectos/experiment-01.html#ruta-b"><span class="in-nodo">03</span><strong>Layout</strong></a></li><li><a href="proyectos/experiment-01.html#diseno"><span class="in-nodo">04</span><strong>Métricas</strong></a></li><li><a href="proyectos/experiment-01.html#ruta-a"><span class="in-nodo">05</span><strong>Blockout</strong></a></li><li><a href="proyectos/experiment-01.html#predicciones"><span class="in-nodo">06</span><strong>Playtest</strong></a></li><li><a href="proyectos/experiment-01.html#cambio"><span class="in-nodo">07</span><strong>Iteración</strong></a></li></ol>
     </section>
   </main>
 
