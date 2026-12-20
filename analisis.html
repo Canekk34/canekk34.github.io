@@ -3,23 +3,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Análisis · Canek Cruz</title>
-  <meta name="description" content="Portafolio de Canek, diseñador de niveles. Blockouts, decisiones de diseño, errores y lecciones.">
+  <title>Cuaderno de investigación · Canek Cruz</title>
+  <meta name="description" content="Mi cuaderno de investigación: lo que noto en los juegos, los principios que salen de ahí y lo que pruebo en mis niveles.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cuaderno de investigación · Canek Cruz">
+  <meta property="og:description" content="Mi cuaderno de investigación: lo que noto en los juegos, los principios que salen de ahí y lo que pruebo en mis niveles.">
+  <meta property="og:image" content="https://canekk34.github.io/assets/img/testing-room/portada-experimento.jpg">
+  <meta property="og:url" content="https://canekk34.github.io/analisis.html">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <style>
-  a.an-card { text-decoration: none; color: inherit; transition: transform .2s; } a.an-card:hover { transform: translateY(-3px); }
-  .an-card__img { aspect-ratio: 16/9; border-radius: 8px; margin-bottom: 12px; display: grid; place-items: center; background-color: #EEF3E6;
-    background-image: linear-gradient(45deg, rgba(143,151,178,.25) 1px, transparent 1px); background-size: 10px 10px; }
-  .an-card__img span { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--f-mano); font-size: 40px; color: var(--navy); }
-  .an-card__img { position: relative; }
-  .an-card__img--pronto { background-color: var(--fondo); }
+  /* Cuaderno de investigación: la única sección "a mano" del sitio */
+  body.cuaderno { background-color: #FBF8F0; background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(67,78,121,.12) 31px 32px); }
+  .cu-hero { position: relative; padding-bottom: 8px; }
+  .cu-hero h1 { max-width: 14ch; }
+  .cu-margen { font-family: var(--f-mano); font-size: 22px; color: #B5523B; transform: rotate(-2deg); display: inline-block; margin-top: 6px; }
+  .cu-titulo { display: flex; align-items: baseline; gap: 12px; margin: 48px 0 16px; }
+  .cu-titulo h2 { margin: 0; font-family: var(--f-titulo); font-size: 24px; }
+  .cu-titulo .mano { color: var(--suave); }
+
+  /* Entrada (ficha con cinta) */
+  .cu-entrada { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; background: var(--blanco); padding: 36px 36px 32px; border-radius: 4px; box-shadow: 0 1px 0 rgba(10,19,48,.08), 8px 10px 0 rgba(10,19,48,.06); transform: rotate(-.4deg); }
+  .cu-entrada::before { content: ""; position: absolute; top: -12px; left: 50%; width: 120px; height: 26px; margin-left: -60px; background: rgba(213,216,255,.85); transform: rotate(2deg); }
+  .cu-num { font: 500 12px var(--f-mono); color: var(--suave); letter-spacing: .05em; }
+  .cu-entrada h3 { margin: 6px 0 4px; font-family: var(--f-titulo); font-size: 28px; line-height: 1.15; }
+  .cu-entrada h3 small { display: block; font-size: 17px; font-weight: 400; color: var(--suave); margin-top: 6px; }
+  .cu-sello { position: absolute; bottom: 26px; right: 28px; font: 600 12px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #3E7D5A; border: 2px solid #3E7D5A; padding: 4px 10px; border-radius: 4px; transform: rotate(6deg); opacity: .85; }
+  .cu-lecciones { list-style: none; margin: 18px 0 0; padding: 0; counter-reset: l; }
+  .cu-lecciones li { counter-increment: l; padding: 10px 0 10px 34px; border-bottom: 1px dashed var(--gris-3); position: relative; font-weight: 600; }
+  .cu-lecciones li::before { content: counter(l); position: absolute; left: 0; top: 8px; font-family: var(--f-mano); font-size: 24px; color: #B5523B; }
+  .cu-probar { background: #FFF6C9; padding: 18px 20px; border-radius: 2px; transform: rotate(1.2deg); box-shadow: 3px 4px 0 rgba(10,19,48,.07); margin-bottom: 18px; }
+  .cu-probar b { font: 500 12px var(--f-mono); letter-spacing: .05em; text-transform: uppercase; display: block; margin-bottom: 6px; color: #7A6420; }
+  .cu-probar p { margin: 0; font-family: var(--f-mano); font-size: 24px; line-height: 1.2; color: var(--navy); }
+  .cu-ficha { font: 500 13px var(--f-mono); color: var(--suave); display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 0; }
+  .cu-leer { display: inline-block; margin-top: 18px; font-weight: 600; }
+
+  /* De la crítica al nivel */
+  .cu-cadena { background: var(--blanco); border-radius: 4px; padding: 28px; box-shadow: 0 1px 0 rgba(10,19,48,.08); }
+  .cu-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .cu-chips button { border: 1.5px solid var(--navy); background: none; border-radius: 99px; padding: 7px 14px; cursor: pointer; font: 500 14px var(--f-cuerpo, inherit); color: var(--navy); }
+  .cu-chips button small { font-family: var(--f-mono); color: var(--suave); margin-left: 6px; }
+  .cu-chips button[aria-pressed="true"] { background: var(--navy); color: var(--blanco); }
+  .cu-chips button[aria-pressed="true"] small { color: var(--lavanda); }
+  .cu-pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .cu-pasos li { position: relative; padding: 0 22px 0 0; }
+  .cu-pasos li:not(:last-child)::after { content: "→"; position: absolute; right: 2px; top: 0; font-family: var(--f-mano); font-size: 26px; color: #B5523B; }
+  .cu-pasos .etq { font: 500 12px var(--f-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--suave); display: block; margin-bottom: 6px; }
+  .cu-pasos p { margin: 0; font-size: 15px; line-height: 1.45; }
+  .cu-estado { display: inline-block; font: 600 12px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border: 2px dashed #B5523B; color: #B5523B; border-radius: 4px; transform: rotate(-3deg); }
+  .cu-pasos [data-c] { transition: opacity .25s; }
+  .cu-cadena.cambia [data-c] { opacity: 0; }
+
+  .cu-pronto { padding: 8px 0 64px; }
+  .cu-pronto ul { list-style: none; margin: 0; padding: 0; }
+  .cu-pronto li { display: grid; grid-template-columns: 110px 1fr auto; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px dashed var(--gris-3); }
+  .cu-pronto .cu-num { font-size: 12px; } .cu-pronto strong { font-family: var(--f-titulo); }
+  .cu-pronto em { font-family: var(--f-mano); font-style: normal; font-size: 20px; color: var(--suave); }
+  @media (max-width: 760px) {
+    .cu-entrada { grid-template-columns: 1fr; padding: 32px 22px 24px; transform: none; }
+    .cu-pasos { grid-template-columns: 1fr; gap: 14px; }
+    .cu-pasos li { padding: 0 0 0 0; } .cu-pasos li:not(:last-child)::after { content: "↓"; position: static; display: block; margin-top: 4px; }
+    .cu-pronto li { grid-template-columns: 1fr auto; } .cu-pronto .cu-num { grid-column: 1 / -1; }
+  }
 </style>
 </head>
-<body>
+<body class="cuaderno">
 <div class="contenedor">
 
   <!-- ===== Navegación ===== -->
@@ -32,7 +84,7 @@
       <a href="index.html">Inicio</a>
       <a href="juegos.html">Proyectos</a>
       <a href="niveles.html">Niveles</a>
-      <a href="analisis.html" aria-current="page">Análisis</a>
+      <a href="analisis.html" aria-current="page">Cuaderno</a>
       <a href="sobre-mi.html">Sobre mí</a>
       <a href="#contacto">Contacto</a>
     </div>
@@ -40,39 +92,89 @@
 
 
   <main>
-    <header class="hero" style="padding-bottom:24px">
-      <div class="etiqueta">// Análisis</div>
-      <h1>Análisis</h1>
-      <p class="entrada">Juego, me pregunto por qué funciona (o no) y lo escribo. De aquí salen mis principios.</p>
+    <header class="hero cu-hero">
+      <div class="etiqueta">// Cuaderno de investigación</div>
+      <h1>Cuaderno de investigación</h1>
+      <p class="entrada">Juego, me pregunto por qué funciona (o no) y lo escribo. Aquí paso en limpio lo que noto, el principio que sale de ahí y lo que quiero probar en mis niveles.</p>
+      <span class="cu-margen">mi investigación personal ✎</span>
     </header>
 
-    <section class="seccion" id="analisis">
-            <div class="tarjetas">
-        <a class="tarjeta analisis an-card" href="analisis/grounded.html">
-          <div class="analisis__img an-card__img" aria-hidden="true"><span>Grounded</span></div>
-          <span class="etiqueta">ANÁLISIS · GROUNDED · OBSIDIAN</span>
-          <h3>Libre, pero con límites que el mundo te pone</h3>
-          <p>Un patio convertido en parque de diversiones: faros vs. zonas grises, el ambiente como candado y cómo sostener la amenaza cuando el miedo se gasta.</p>
-          <span class="principio__donde">Principios: P7 · P15 · P17</span>
-          <span class="enlace-flecha">Leer el análisis →</span>
-        </a>
-        <div class="tarjeta analisis">
-          <div class="analisis__img an-card__img an-card__img--pronto" aria-hidden="true"></div>
-          <span class="etiqueta">ANÁLISIS · FLOTSAM</span>
-          <h3>Flotsam</h3>
-          <span class="principio__donde">Principios: P13 · P14 · P15</span>
-          <span class="chip-pronto">Próximamente</span>
-        </div>
-        <div class="tarjeta analisis">
-          <div class="analisis__img an-card__img an-card__img--pronto" aria-hidden="true"></div>
-          <span class="etiqueta">ANÁLISIS · REANIMAL</span>
-          <h3>Reanimal</h3>
-          <span class="principio__donde">Principios: P07 · P16</span>
-          <span class="chip-pronto">Próximamente</span>
-        </div>
+    <div class="cu-titulo"><h2>Entradas</h2><span class="mano">las reviso antes de pasarlas aquí</span></div>
+
+    <article class="cu-entrada" id="entrada-01">
+      <span class="cu-sello">cerrada</span>
+      <div>
+        <span class="cu-num">ENTRADA 01 · NOV 2026</span>
+        <h3>Grounded<small>Libre, pero con límites que el mundo te pone</small></h3>
+        <div class="cu-ficha"><span>~50 h</span><span>co-op de 3</span><span>Xbox</span></div>
+        <ol class="cu-lecciones">
+          <li>El ambiente como candado</li>
+          <li>El faro dice hacia dónde, no dónde estás</li>
+          <li>Sostén la amenaza, no el miedo</li>
+        </ol>
       </div>
+      <div>
+        <div class="cu-probar"><b>Voy a probar</b><p>micro-landmarks con nombre para co-op en zonas sin identidad</p></div>
+        <p style="margin:0">Un patio convertido en parque de diversiones: cómo el entorno pone los límites, dónde la orientación falla y qué hacer cuando el miedo se gasta.</p>
+        <a class="cu-leer" href="analisis/grounded.html">Leer la entrada →</a>
+      </div>
+    </article>
+
+    <div class="cu-titulo"><h2>De la crítica al nivel</h2><span class="mano">elige una lección ↓</span></div>
+
+    <section class="cu-cadena" aria-live="polite">
+      <div class="cu-chips" role="group" aria-label="Lecciones">
+        <button type="button" data-l="0" aria-pressed="true">El ambiente como candado<small>P15</small></button>
+        <button type="button" data-l="1" aria-pressed="false">El faro dice hacia dónde<small>P7</small></button>
+        <button type="button" data-l="2" aria-pressed="false">Sostén la amenaza<small>P17</small></button>
+      </div>
+      <ol class="cu-pasos">
+        <li><span class="etq">Lo que noté · Grounded</span><p data-c="noto"></p></li>
+        <li><span class="etq">El principio</span><p data-c="principio"></p></li>
+        <li><span class="etq">Lo que voy a hacer</span><p data-c="hacer"></p></li>
+        <li><span class="etq">Probado en</span><p data-c="probado"></p></li>
+      </ol>
+    </section>
+
+    <section class="cu-pronto" aria-label="Próximas entradas">
+      <div class="cu-titulo"><h2>En investigación</h2></div>
+      <ul>
+        <li><span class="cu-num">ENTRADA 02</span><strong>Flotsam</strong><em>en investigación</em></li>
+        <li><span class="cu-num">ENTRADA 03</span><strong>Reanimal</strong><em>en investigación</em></li>
+      </ul>
     </section>
   </main>
+
+  <script>
+    // De la crítica al nivel: cada lección muestra su cadena. Solo datos del análisis; "probado en" se llena cuando exista la prueba.
+    (function () {
+      const L = [
+        { noto: 'Para entrar al arenero necesitas una armadura contra el calor o ir de noche: el bloqueo lo pone el propio entorno.',
+          principio: 'El límite se siente lógico cuando es el mundo. Con dos llaves para la misma puerta, el límite se vuelve una decisión.',
+          hacer: 'Copiar: calor, peste o agua bloquean una zona, y la llave tiene sentido en el mundo.' },
+        { noto: 'Los objetos gigantes orientan porque sobresalen del pasto; entre ellos hay zonas grises donde no puedes decirle a tu equipo dónde estás.',
+          principio: 'Un faro dice hacia dónde ir, no dónde estás. En co-op, los lugares necesitan nombre.',
+          hacer: 'Probar: micro-landmarks con nombre (callouts) en zonas sin identidad.' },
+        { noto: 'Al inicio casi no salía de noche; el miedo se fue al aprender los spawns, pero los bichos siguieron exigiendo respeto.',
+          principio: 'No "¿cómo doy miedo?", sino "¿qué hago cuando el miedo se normalice para que el enemigo siga siendo amenaza?".',
+          hacer: 'Por definir: lo trabajo en el siguiente experimento.' }
+      ];
+      const caja = document.querySelector('.cu-cadena');
+      const pinta = i => {
+        const d = L[i];
+        caja.querySelector('[data-c="noto"]').textContent = d.noto;
+        caja.querySelector('[data-c="principio"]').textContent = d.principio;
+        caja.querySelector('[data-c="hacer"]').textContent = d.hacer;
+        caja.querySelector('[data-c="probado"]').innerHTML = '<span class="cu-estado">pendiente</span>';
+      };
+      caja.querySelectorAll('.cu-chips button').forEach(b => b.addEventListener('click', () => {
+        caja.querySelectorAll('.cu-chips button').forEach(x => x.setAttribute('aria-pressed', x === b));
+        caja.classList.add('cambia');
+        setTimeout(() => { pinta(+b.dataset.l); caja.classList.remove('cambia'); }, 200);
+      }));
+      pinta(0);
+    })();
+  </script>
 
   <!-- ===== Contacto ===== -->
   <footer class="pie" id="contacto">

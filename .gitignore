@@ -18,3 +18,7 @@ assets/docs/*
 
 # Archivos temporales
 *.tmp
+
+# Borradores que no se publican (Night Hunt X hasta enero 2027, testing-room.html viejo).
+# En enero: mover _borradores/proyectos/night-hunt-x de vuelta a proyectos/.
+_borradores/

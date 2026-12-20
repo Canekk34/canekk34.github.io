@@ -4,12 +4,54 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Niveles · Canek Cruz</title>
-  <meta name="description" content="Portafolio de Canek, diseñador de niveles. Blockouts, decisiones de diseño, errores y lecciones.">
+  <meta name="description" content="Niveles diseñados del layout al playtest: blockouts, decisiones y lecciones.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Niveles · Canek Cruz">
+  <meta property="og:description" content="Niveles diseñados del layout al playtest: blockouts, decisiones y lecciones.">
+  <meta property="og:image" content="https://canekk34.github.io/assets/img/testing-room/portada-experimento.jpg">
+  <meta property="og:url" content="https://canekk34.github.io/niveles.html">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <style>
+    .nv-hero { padding-bottom: 8px; }
+    .nv-selector { margin: 0 calc(50% - 50vw); padding: 40px calc(50vw - 50%) 48px; }
+    .nv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .nv-card { background: var(--blanco); border-radius: var(--radio); overflow: hidden; box-shadow: 10px 10px 0 var(--lavanda); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+    .nv-card:hover { transform: translate(-3px,-3px); box-shadow: 13px 13px 0 var(--lavanda); }
+    .nv-vista { position: relative; aspect-ratio: 16 / 10; background: var(--fondo); }
+    .nv-vista img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; }
+    .nv-vista[data-vista="papel"] img[data-v="papel"],
+    .nv-vista[data-vista="blockout"] img[data-v="blockout"],
+    .nv-vista[data-vista="jugador"] img[data-v="jugador"] { opacity: 1; }
+    .nv-vista img[data-v="papel"] { object-fit: contain; background: #FFFFFF; }
+    .nv-tabs { display: flex; border-bottom: 1px dashed var(--gris-3); }
+    .nv-tabs button { flex: 1; padding: 10px 0; border: 0; background: none; cursor: pointer; font: 500 13px var(--f-mono); color: var(--suave); border-bottom: 3px solid transparent; }
+    .nv-tabs button[aria-pressed="true"] { color: var(--navy); border-bottom-color: var(--acento); }
+    .nv-tabs button:hover { color: var(--navy); }
+    .nv-texto { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .nv-num { font: 500 12px var(--f-mono); color: var(--suave); letter-spacing: .04em; }
+    .nv-texto h3 { margin: 0; font-family: var(--f-titulo); font-size: 26px; }
+    .nv-ciclo { margin: 0; font-weight: 600; }
+    .nv-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0; padding: 0; }
+    .nv-chips li { font: 500 12px var(--f-mono); padding: 3px 10px; border-radius: 99px; background: var(--fondo); color: var(--navy); }
+    .nv-resultado { margin: 4px 0 0; }
+    .nv-texto .mano { margin: 0; display: block; }
+    .nv-link { margin-top: auto; padding-top: 8px; font-weight: 600; }
+    .jg-pronto { padding: 24px 0 64px; }
+    .jg-pronto ul { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px dashed var(--gris-3); }
+    .jg-pronto li { display: grid; grid-template-columns: 180px 1fr auto; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px dashed var(--gris-3); }
+    .jg-pronto strong { font-family: var(--f-titulo); }
+    .jg-pronto span { color: var(--suave); font-size: 15px; }
+    .jg-pronto em { font: 500 13px var(--f-mono); font-style: normal; color: var(--suave); }
+    @media (max-width: 760px) {
+      .nv-grid { grid-template-columns: 1fr; }
+      .jg-pronto li { grid-template-columns: 1fr auto; } .jg-pronto span { grid-column: 1 / -1; grid-row: 2; }
+    }
+  </style>
 </head>
 <body>
 <div class="contenedor">
@@ -24,7 +66,7 @@
       <a href="index.html">Inicio</a>
       <a href="juegos.html">Proyectos</a>
       <a href="niveles.html" aria-current="page">Niveles</a>
-      <a href="analisis.html">Análisis</a>
+      <a href="analisis.html">Cuaderno</a>
       <a href="sobre-mi.html">Sobre mí</a>
       <a href="#contacto">Contacto</a>
     </div>
@@ -32,74 +74,83 @@
 
 
   <main>
-    <header class="hero" style="padding-bottom:24px">
+    <header class="hero nv-hero">
       <div class="etiqueta">// Niveles</div>
       <h1>Niveles</h1>
-      <p class="entrada pregunta">[Una línea: los niveles que he diseñado, de juegos publicados y de mis experimentos]</p>
+      <p class="entrada">Los niveles que he diseñado, del layout al playtest. Cada uno resuelve un problema distinto.</p>
     </header>
-    <section class="seccion" id="niveles">
-      <div class="seccion__cabeza">
-        <h2>Bitácora</h2>
-        <span class="etiqueta" style="color:#434E79">pasa el cursor: blockout → final</span>
+
+    <!-- Regla: máximo 6 niveles, los mejores primero (no los más nuevos).
+         Cuando entra uno mejor, sale uno. El proceso completo vive en la página de su proyecto. -->
+    <section class="nv-selector cuadricula" id="niveles" aria-label="Selector de niveles">
+      <div class="nv-grid">
+
+        <article class="nv-card nv-card--a" id="nivel-conquista">
+          <div class="nv-vista" data-vista="papel">
+            <img data-v="papel" src="assets/img/testing-room/layout-a-v0.jpg" alt="Layout en papel de la Ruta A: fortaleza de cuatro niveles" loading="lazy">
+            <img data-v="blockout" src="assets/img/testing-room/blockout-a-v2.jpg" alt="Blockout final de la Ruta A" loading="lazy">
+            <img data-v="jugador" src="assets/img/testing-room/povA.jpg" alt="Vista del jugador al entrar a la Ruta A" loading="lazy">
+          </div>
+          <div class="nv-tabs" role="group" aria-label="Cambiar vista del nivel">
+            <button type="button" data-v="papel" aria-pressed="true">Papel</button>
+            <button type="button" data-v="blockout" aria-pressed="false">Blockout</button>
+            <button type="button" data-v="jugador" aria-pressed="false">Jugador</button>
+          </div>
+          <div class="nv-texto">
+            <span class="nv-num">NIVEL 01 · EXPERIMENT 01 · UNREAL</span>
+            <h3>Conquista</h3>
+            <p class="nv-ciclo">Ataca, cúbrete, recarga, avanza · 45 s</p>
+            <ul class="nv-chips"><li>combate</li><li>ritmo</li><li>coberturas como guía</li></ul>
+            <p class="nv-resultado"><b>Resultado:</b> un buen ritmo de base, con un final agobiante.</p>
+            <p class="mano">lo que cambiaría: más espacio para planear al final</p>
+            <a class="nv-link" href="proyectos/experiment-01.html#ruta-a">Ver el nivel completo →</a>
+          </div>
+        </article>
+
+        <article class="nv-card nv-card--b" id="nivel-lava">
+          <div class="nv-vista" data-vista="papel">
+            <img data-v="papel" src="assets/img/testing-room/layout-b-v0.jpg" alt="Layout en papel de la Ruta B: recorrido con lava" loading="lazy">
+            <img data-v="blockout" src="assets/img/testing-room/isoB.jpg" alt="Blockout de la Ruta B en vista isométrica" loading="lazy">
+            <img data-v="jugador" src="assets/img/testing-room/povB.jpg" alt="Vista del jugador al entrar a la Ruta B" loading="lazy">
+          </div>
+          <div class="nv-tabs" role="group" aria-label="Cambiar vista del nivel">
+            <button type="button" data-v="papel" aria-pressed="true">Papel</button>
+            <button type="button" data-v="blockout" aria-pressed="false">Blockout</button>
+            <button type="button" data-v="jugador" aria-pressed="false">Jugador</button>
+          </div>
+          <div class="nv-texto">
+            <span class="nv-num">NIVEL 02 · EXPERIMENT 01 · UNREAL</span>
+            <h3>Escape de lava</h3>
+            <p class="nv-ciclo">Correr con la lava detrás · 28 s</p>
+            <ul class="nv-chips"><li>traversal</li><li>presión</li><li>lectura del camino</li></ul>
+            <p class="nv-resultado"><b>Resultado:</b> un camino claro del que casi nadie se salió.</p>
+            <p class="mano">lo que cambiaría: atajos visibles de un vistazo</p>
+            <a class="nv-link" href="proyectos/experiment-01.html#ruta-b">Ver el nivel completo →</a>
+          </div>
+        </article>
+
       </div>
-      <ul class="proyectos">
-        <li>
-          <a class="proyecto" href="proyectos/night-hunt-x/hollow-graves.html">
-            <span class="proyecto__num">01</span>
-            <div class="proyecto__texto">
-              <span class="proyecto__tag">NIGHT HUNT X · UNITY</span>
-              <h3>Hollow Graves</h3>
-              <p>Level design de un cementerio con combate: layout, rutas y ritmo.</p>
-              <span class="chip-pronto">Llega con el lanzamiento del juego · enero 2027</span>
-            </div>
-            <div class="proyecto__img"><div class="pendiente">[BLOCKOUT]</div></div>
-          </a>
-        </li>
-        <li>
-          <a class="proyecto" href="proyectos/night-hunt-x/ancient-citadel.html">
-            <span class="proyecto__num">02</span>
-            <div class="proyecto__texto">
-              <span class="proyecto__tag">NIGHT HUNT X · UNITY</span>
-              <h3>Ancient Citadel</h3>
-              <p>Mi primer mega nivel: layout y exploración, entregado como obra gris.</p>
-              <span class="chip-pronto">Llega con el lanzamiento del juego · enero 2027</span>
-            </div>
-            <div class="proyecto__img">
-              <img src="assets/img/night-hunt-x/ancient-citadel/aerea-blockout.jpg" alt="" loading="lazy">
-              <img class="final" src="assets/img/night-hunt-x/ancient-citadel/aerea-final.jpg" alt="Ancient Citadel, vista aérea" loading="lazy">
-            </div>
-          </a>
-        </li>
-        <li>
-          <a class="proyecto" href="proyectos/night-hunt-x/environment.html">
-            <span class="proyecto__num">03</span>
-            <div class="proyecto__texto">
-              <span class="proyecto__tag">NIGHT HUNT X · ENVIRONMENT</span>
-              <h3>[Pieza de environment]</h3>
-              <p>Cómo construí los espacios con un kit propio.</p>
-              <span class="chip-pronto">Llega con el lanzamiento del juego · enero 2027</span>
-            </div>
-            <div class="proyecto__img"><div class="pendiente">[BLOCKOUT]</div></div>
-          </a>
-        </li>
-        <li>
-          <a class="proyecto" href="proyectos/experiment-01.html">
-            <span class="proyecto__num">04</span>
-            <div class="proyecto__texto">
-              <span class="proyecto__tag">EXPERIMENTO · UNREAL ENGINE</span>
-              <h3>¿Por qué caminos diferentes?</h3>
-              <p>Testing room en Unreal: un Decision Point y dos rutas. Dos rondas de playtest con 9 testers; abrir la entrada invirtió la elección.</p>
-              <span class="mano">lección: la experiencia es fundamental, pero pesa más el acceso visual que el jugador tiene a ella</span>
-            </div>
-            <div class="proyecto__img">
-              <img src="assets/img/testing-room/portada-ronda1.jpg" alt="Ronda 1: la entrada de la Ruta A parecía cerrada">
-              <img class="final" src="assets/img/testing-room/portada-ronda2.jpg" alt="Ronda 2: la entrada de la Ruta A, abierta">
-            </div>
-          </a>
-        </li>
+    </section>
+
+    <section class="jg-pronto" aria-label="Próximamente">
+      <div class="etiqueta">// Próximamente</div>
+      <ul>
+        <li><strong>Hollow Graves</strong><span>Night Hunt X · cementerio con combate: layout, rutas y ritmo</span><em>enero 2027</em></li>
+        <li><strong>Ancient Citadel</strong><span>Night Hunt X · mi primer mega nivel: layout y exploración</span><em>enero 2027</em></li>
       </ul>
     </section>
   </main>
+
+  <script>
+    // Selector de vista por nivel: papel → blockout → jugador.
+    document.querySelectorAll('.nv-card').forEach(card => {
+      const vista = card.querySelector('.nv-vista');
+      card.querySelectorAll('.nv-tabs button').forEach(b => b.addEventListener('click', () => {
+        vista.dataset.vista = b.dataset.v;
+        card.querySelectorAll('.nv-tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      }));
+    });
+  </script>
 
   <!-- ===== Contacto ===== -->
   <footer class="pie" id="contacto">
