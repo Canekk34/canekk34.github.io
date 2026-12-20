@@ -3,13 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Juegos · Canek Cruz</title>
+  <title>Proyectos · Canek Cruz</title>
   <meta name="description" content="Portafolio de Canek, diseñador de niveles. Blockouts, decisiones de diseño, errores y lecciones.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <style>
+    .jg-filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .jg-filtros button { font: 500 14px var(--f-mono); cursor: pointer; border: 1px solid var(--gris-3); background: transparent; color: var(--navy); border-radius: 99px; padding: 8px 16px; transition: background .2s, color .2s; }
+    .jg-filtros button:hover { background: var(--blanco); }
+    .jg-filtros button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .jg-filtros span { opacity: .6; margin-left: 4px; }
+    .jg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .jg-card { display: flex; flex-direction: column; background: var(--blanco); border-radius: var(--radio); overflow: hidden; text-decoration: none; color: var(--navy); transition: transform .2s, box-shadow .2s; }
+    a.jg-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(10,19,48,.12); }
+    .jg-card[hidden] { display: none; }
+    .jg-card--grande { grid-column: 1 / -1; flex-direction: row; }
+    .jg-card--grande .jg-card__img { flex: 0 0 56%; }
+    .jg-card__img { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--navy); }
+    .jg-card__img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .3s; }
+    /* Avance del proceso: 3 cuadros que aparecen en orden al pasar el cursor */
+    .jg-avance { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: #F4F6FF; opacity: 0; transition: opacity .3s;
+      background-image: linear-gradient(rgba(143,151,178,.2) 1px, transparent 1px), linear-gradient(90deg, rgba(143,151,178,.2) 1px, transparent 1px); background-size: 20px 20px; }
+    .jg-avance figure { margin: 0; position: relative; border-radius: 6px; overflow: hidden; background: #fff; opacity: 0; transform: translateY(10px); transition: opacity .35s, transform .35s; }
+    .jg-avance img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .jg-avance figure:first-child img { object-fit: contain; }
+    .jg-avance figcaption { position: absolute; left: 6px; bottom: 6px; font: 600 11px var(--f-mono); background: rgba(10,19,48,.85); color: #fff; padding: 3px 7px; border-radius: 4px; }
+    .jg-card:hover .jg-avance, .jg-card:focus-visible .jg-avance { opacity: 1; }
+    .jg-card:hover .jg-avance figure, .jg-card:focus-visible .jg-avance figure { opacity: 1; transform: none; }
+    .jg-avance figure:nth-child(2) { transition-delay: .25s; } .jg-avance figure:nth-child(3) { transition-delay: .5s; }
+    .jg-card:not(:hover) .jg-avance figure { transition-delay: 0s; }
+    .jg-pista { position: absolute; right: 10px; bottom: 10px; font: 600 12px var(--f-mono); background: rgba(10,19,48,.8); color: #fff; padding: 4px 9px; border-radius: 4px; transition: opacity .2s; }
+    .jg-card:hover .jg-pista { opacity: 0; }
+    @media (hover: none) { .jg-pista { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .jg-avance, .jg-avance figure { transition: none; } }
+    .jg-card__texto { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 8px; }
+    .jg-card--grande .jg-card__texto { justify-content: center; padding: 28px 32px; }
+    .jg-cat { align-self: flex-start; font: 600 11px var(--f-mono); text-transform: uppercase; letter-spacing: .06em; padding: 3px 9px; border-radius: 4px; background: #E1E6FF; color: var(--navy); }
+    .jg-card--experimento .jg-cat { background: #F4F6FF; border: 1px dashed var(--gris-3); }
+    .jg-card h3 { margin: 0; font-size: 22px; line-height: 1.25; }
+    .jg-rol { margin: 0; font-size: 15px; background: var(--fondo); border-radius: 6px; padding: 8px 12px; }
+    .jg-linea { margin: 0; color: var(--suave); font-size: 15px; }
+    .jg-card .juego__ir { color: var(--acento); font-weight: 600; margin-top: 4px; }
+    .jg-vacio { background: var(--blanco); border: 1px dashed var(--gris-3); border-radius: var(--radio); padding: 28px; color: var(--suave); margin: 0; }
+    .jg-vacio strong { color: var(--navy); }
+    .jg-pronto { padding: 24px 0 64px; }
+    .jg-pronto ul { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px dashed var(--gris-3); }
+    .jg-pronto li { display: grid; grid-template-columns: 180px 1fr auto; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px dashed var(--gris-3); }
+    .jg-pronto strong { font-family: var(--f-titulo); }
+    .jg-pronto span { color: var(--suave); font-size: 15px; }
+    .jg-pronto em { font: 500 13px var(--f-mono); font-style: normal; color: var(--suave); }
+    .jg-pronto li.jg-resalta { background: var(--blanco); border-radius: 6px; }
+    @media (max-width: 860px) {
+      .jg-grid { grid-template-columns: 1fr; }
+      .jg-card--grande { flex-direction: column; } .jg-card--grande .jg-card__img { flex: none; }
+      .jg-pronto li { grid-template-columns: 1fr auto; } .jg-pronto span { grid-column: 1 / -1; grid-row: 2; }
+    }
+    .jg-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 56px; align-items: center; padding-bottom: 28px; }
+    .jg-escena { position: relative; height: 240px; border-radius: var(--radio); background-color: var(--blanco); overflow: hidden; box-shadow: 10px 10px 0 var(--lavanda); }
+    .jg-card { box-shadow: 10px 10px 0 var(--lavanda); }
+    a.jg-card:hover { transform: translate(-3px, -3px); box-shadow: 13px 13px 0 var(--lavanda); }
+    .jg-vacio { box-shadow: none; }
+    @media (max-width: 860px) { .jg-hero { grid-template-columns: 1fr; } .jg-escena { height: 180px; } }
+  </style>
 </head>
 <body>
 <div class="contenedor">
@@ -22,7 +80,7 @@
     </a>
     <div class="nav__links">
       <a href="index.html">Inicio</a>
-      <a href="juegos.html" aria-current="page">Juegos</a>
+      <a href="juegos.html" aria-current="page">Proyectos</a>
       <a href="niveles.html">Niveles</a>
       <a href="analisis.html">Análisis</a>
       <a href="sobre-mi.html">Sobre mí</a>
@@ -32,47 +90,66 @@
 
 
   <main>
-    <header class="hero" style="padding-bottom:24px">
-      <div class="etiqueta">// Juegos</div>
-      <h1>Juegos</h1>
-      <p class="entrada pregunta">[Una línea: los juegos en los que he trabajado y los experimentos donde pruebo ideas]</p>
-    </header>
-    <section class="seccion" id="publicados">
-      <div class="seccion__cabeza">
-        <h2>Publicados</h2>
-        <span class="etiqueta" style="color:#434E79">juegos en los que he trabajado</span>
+    <header class="hero jg-hero">
+      <div>
+        <div class="etiqueta">// Proyectos</div>
+        <h1>Proyectos</h1>
+        <p class="entrada">Los juegos en los que he trabajado, los experimentos donde pruebo ideas y los proyectos de donde vengo.</p>
       </div>
-      <a class="juego" href="proyectos/night-hunt-x/index.html">
-        <div class="juego__img">
-          <!-- Con imagen del juego: <img src="assets/img/night-hunt-x/juego.jpg" alt="Night Hunt X"> -->
-          <div class="pendiente pendiente--final">[IMAGEN DEL JUEGO]</div>
+      <div class="jg-escena cuadricula" aria-hidden="true">
+        <div class="escena">
+          <div class="bloque" style="left:10%;width:18%;height:34%"></div>
+          <div class="bloque" style="left:36%;width:16%;height:66%;background:#8F97B2"></div>
+          <div class="bloque" style="left:58%;width:16%;height:7%;bottom:52%"></div><div class="bloque" style="left:0;width:100%;height:4%;background:#C9CEE3"></div><span style="position:absolute;left:3%;bottom:6%;width:14px;height:14px;border-radius:50%;background:var(--acento)"></span>
+          <div class="bloque" style="left:78%;width:16%;height:48%"></div>
+          <svg class="ruta" viewBox="0 0 520 260" preserveAspectRatio="none"><path d="M20 245 C90 240 120 200 160 170 S250 90 230 40 M230 40 C300 60 330 150 360 190 S440 150 470 120" fill="none" stroke="#0A1330" stroke-width="2" stroke-dasharray="7 7"/></svg>
+          <span class="nota" style="left:4%;top:6%">elige un nivel ↓</span>
+          <span class="nota" style="left:40%;top:6%">▲ experimento</span>
+          <span class="nota" style="right:4%;top:30%">origen →</span>
         </div>
-        <div class="juego__texto">
-          <span class="proyecto__tag">STEAM · UNITY · 2027</span>
-          <h3>Night Hunt X</h3>
-          <p class="pregunta">[Una línea: qué es el juego y qué hiciste tú]</p>
-          <span class="chip-pronto">Llega con el lanzamiento del juego · enero 2027</span>
-          <span class="juego__ir">Ver el juego y mis tres piezas →</span>
-        </div>
-      </a>
+      </div>
+    </header>
+
+    <section class="seccion" id="proyectos">
+      <div class="jg-filtros" role="group" aria-label="Filtrar proyectos">
+        <button type="button" data-filtro="todos" aria-pressed="true">Todos <span>1</span></button>
+        <button type="button" data-filtro="equipo" aria-pressed="false">En equipo <span>0</span></button>
+        <button type="button" data-filtro="experimento" aria-pressed="false">Experimentos <span>1</span></button>
+        <button type="button" data-filtro="origen" aria-pressed="false">Origen <span>0</span></button>
+      </div>
+
+      <!-- Cada proyecto: una tarjeta con data-cat="equipo|experimento|origen". La más reciente lleva jg-card--grande.
+           El avance (.jg-avance) muestra 3 imágenes del proceso al pasar el cursor. -->
+      <div class="jg-grid" id="jg-grid">
+        <a class="jg-card jg-card--grande jg-card--experimento" data-cat="experimento" href="proyectos/experiment-01.html">
+          <div class="jg-card__img">
+            <img src="assets/img/testing-room/portada-experimento.jpg" alt="Desde el Decision Point: a la izquierda la entrada de la Ruta A, a la derecha la de la Ruta B">
+            <div class="jg-avance" aria-hidden="true">
+              <figure><img src="assets/img/testing-room/layout-a-v0.jpg" alt="" loading="lazy"><figcaption>1 · layout</figcaption></figure>
+              <figure><img src="assets/img/testing-room/isoA.jpg" alt="" loading="lazy"><figcaption>2 · blockout</figcaption></figure>
+              <figure><img src="assets/img/testing-room/portada-ronda2.jpg" alt="" loading="lazy"><figcaption>3 · ronda 2</figcaption></figure>
+            </div>
+            <span class="jg-pista" aria-hidden="true">pasa el cursor: el proceso →</span>
+          </div>
+          <div class="jg-card__texto">
+            <span class="jg-cat">Experimento</span>
+            <span class="proyecto__tag">EXPERIMENT 01 · UNREAL ENGINE · DIC 2026</span>
+            <h3>¿El diseño puede influir en la decisión del jugador?</h3>
+            <p class="jg-rol"><strong>Mi rol:</strong> solo; diseño, blockout, playtesting e iteración.</p>
+            <p class="jg-linea">Dos rutas, nueve testers y un cambio en la entrada que invirtió la elección: <strong>B 4/4 → A 4/5</strong>.</p>
+            <span class="juego__ir">Ver el experimento →</span>
+          </div>
+        </a>
+      </div>
+      <p class="jg-vacio" id="jg-vacio" hidden></p>
     </section>
 
-    <section class="seccion" id="experimentos">
-      <div class="seccion__cabeza">
-        <h2>Experimentos</h2>
-        <span class="etiqueta" style="color:#434E79">donde pruebo una idea de diseño</span>
-      </div>
-      <a class="juego juego--experimento" href="proyectos/experiment-01.html">
-        <div class="juego__img">
-          <img src="assets/img/testing-room/portada-experimento.jpg" alt="Desde el Decision Point: a la izquierda la entrada de la Ruta A, a la derecha la de la Ruta B">
-        </div>
-        <div class="juego__texto">
-          <span class="proyecto__tag">EXPERIMENTO · UNREAL ENGINE</span>
-          <h3>¿Por qué caminos diferentes?</h3>
-          <p>Si el jugador puede elegir entre dos rutas, ¿elige por lo que promete cada una o por cuál parece más fácil?</p>
-          <span class="juego__ir">Ver el experimento →</span>
-        </div>
-      </a>
+    <section class="jg-pronto" aria-label="Próximamente">
+      <span class="etiqueta">Próximamente</span>
+      <ul>
+        <li data-cat="equipo"><strong>Night Hunt X</strong><span>Juego en equipo · diseño de niveles y ambientes</span><em>enero 2027</em></li>
+        <li data-cat="origen"><strong>Tlalokan</strong><span>Proyecto escolar · diseño de niveles y mecánicas</span><em>pronto</em></li>
+      </ul>
     </section>
   </main>
 
@@ -88,5 +165,25 @@
   </footer>
 </div>
 <script src="assets/js/main.js"></script>
+<script>
+  // Filtros tipo "selector de nivel": muestra solo la categoría elegida.
+  (function () {
+    const botones = document.querySelectorAll('[data-filtro]');
+    const tarjetas = document.querySelectorAll('#jg-grid [data-cat]');
+    const vacio = document.getElementById('jg-vacio');
+    const pronto = document.querySelectorAll('.jg-pronto li');
+    const nombres = { equipo: 'juegos en equipo', experimento: 'experimentos', origen: 'proyectos de origen' };
+    function filtrar(f) {
+      botones.forEach(b => b.setAttribute('aria-pressed', b.dataset.filtro === f ? 'true' : 'false'));
+      let visibles = 0;
+      tarjetas.forEach(t => { const ver = f === 'todos' || t.dataset.cat === f; t.hidden = !ver; if (ver) visibles++; });
+      pronto.forEach(li => li.classList.toggle('jg-resalta', li.dataset.cat === f));
+      const viene = [...pronto].filter(li => li.dataset.cat === f).map(li => li.querySelector('strong').textContent);
+      vacio.hidden = visibles > 0;
+      if (!visibles) vacio.innerHTML = 'Todavía no hay ' + nombres[f] + ' publicados.' + (viene.length ? ' Viene <strong>' + viene.join(', ') + '</strong>: míralo abajo en Próximamente.' : '');
+    }
+    botones.forEach(b => b.addEventListener('click', () => filtrar(b.dataset.filtro)));
+  })();
+</script>
 </body>
 </html>

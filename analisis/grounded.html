@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grounded · Análisis · Canek</title>
+  <meta name="description" content="Análisis de level design de Grounded: libertad con límites que pone el mundo, faros vs. zonas grises y cómo sostener la amenaza cuando el miedo se gasta.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<style>
+  .an-ficha { display: flex; flex-wrap: wrap; gap: 8px 24px; font: 500 13px var(--f-mono); color: var(--suave); margin-top: 18px; }
+  .an-frase { font-family: var(--f-mano); font-size: 28px; line-height: 1.3; color: var(--acento); max-width: 760px; margin: 18px 0 0; }
+  .an-bloque { padding: 56px 0; border-top: 1px dashed var(--gris-3); }
+  .an-bloque h2 { margin: 6px 0 22px; }
+  .an-veredicto { display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; align-items: start; }
+  .an-notas { background: var(--blanco); border-radius: 10px; padding: 22px; display: grid; gap: 10px; }
+  .an-notas div { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--gris-3); padding-bottom: 8px; font-size: 15px; }
+  .an-notas strong { font-family: var(--f-titulo); }
+  .an-tabla { width: 100%; border-collapse: collapse; background: var(--blanco); border-radius: 10px; overflow: hidden; font-size: 15px; }
+  .an-tabla th, .an-tabla td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--fondo); vertical-align: top; }
+  .an-tabla th { font: 600 12px var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--suave); }
+  .an-leccion { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; padding: 28px 0; border-top: 1px dashed var(--gris-3); }
+  .an-leccion:first-of-type { border-top: 0; }
+  .an-leccion h3 { grid-column: 1 / -1; margin: 0; font-size: 22px; }
+  .an-vivi { background: var(--blanco); border-left: 4px solid var(--gris-3); border-radius: 6px; padding: 16px 18px; margin: 0; font-size: 16px; }
+  .an-vivi .etiqueta { display: block; margin-bottom: 6px; }
+  .an-aprendi p { margin: 0 0 10px; }
+  .an-p { font: 600 12px var(--f-mono); color: var(--acento); }
+  .an-mapa { background: var(--blanco); border-radius: 10px; padding: 12px; margin: 0; }
+  .an-mapa figcaption { font-size: 13px; color: var(--suave); margin: 8px 4px 2px; }
+  .an-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .an-lista li { background: var(--blanco); border-radius: 8px; padding: 14px 16px; font-size: 15px; }
+  .an-tag { font: 600 12px var(--f-mono); padding: 2px 8px; border-radius: 99px; margin-right: 8px; }
+  .an-tag--copiar { background: #DDF3E8; color: #1E6B47; } .an-tag--evitar { background: #FBE3DF; color: #A23A28; } .an-tag--probar { background: #E1E6FF; color: #2E3A8C; }
+  .an-fuentes { font-size: 14px; } .an-fuentes li { margin-bottom: 4px; }
+  @media (max-width: 820px) { .an-veredicto, .an-leccion { grid-template-columns: 1fr; } .an-tabla { font-size: 14px; } .an-tabla th, .an-tabla td { padding: 10px; } }
+</style>
+</head>
+<body>
+<div class="contenedor">
+
+  <!-- ===== Navegación ===== -->
+  <nav class="nav" aria-label="Principal">
+    <a class="nav__marca" href="../index.html">
+      <img src="../assets/img/logo.png" width="40" height="40" alt="">
+      <span>Canek</span>
+    </a>
+    <div class="nav__links">
+      <a href="../index.html">Inicio</a>
+      <a href="../juegos.html">Proyectos</a>
+      <a href="../niveles.html">Niveles</a>
+      <a href="../analisis.html" aria-current="page" >Análisis</a>
+      <a href="../sobre-mi.html">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </nav>
+
+
+  <main>
+    <header class="hero" style="padding-bottom:16px">
+      <nav class="etiqueta" aria-label="Ruta"><a href="../analisis.html">Análisis</a> / Grounded</nav>
+      <h1 style="margin-top:12px">Grounded: libre, pero con límites que el mundo te pone</h1>
+      <p class="an-frase">Un patio convertido en parque de diversiones. El miedo se gasta; la amenaza alcanza para respetarlo.</p>
+      <div class="an-ficha"><span>Obsidian Entertainment · 2022</span><span>Xbox · ~50 h</span><span>co-op de 3</span><span>normal y difícil</span><span>análisis: nov 2026</span></div>
+    </header>
+
+    <section class="an-bloque">
+      <span class="etiqueta">Veredicto</span>
+      <div class="an-veredicto">
+        <div>
+          <p>Un juego <strong>entretenido que te divierte cada vez que lo juegas</strong>: una experiencia sólida, con buen ritmo, límites claros y mucho crecimiento. Lo que más aplaudo es que trajo <strong>algo único y fresco a los sandbox</strong>. Esa creatividad me hizo jugarlo dos veces, y eso no lo suelo hacer.</p>
+          <p>En diseño cumplieron lo que buscaron, aunque <strong>pudieron ser más audaces</strong>: aprovechar mucho más el patio y los bichos, y no reutilizar enemigos en la última zona.</p>
+        </div>
+        <div class="an-notas">
+          <div><span>Como jugador</span><strong>8.25</strong></div>
+          <div><span>Diseño</span><strong>9</strong></div>
+          <div><span>Intención cumplida</span><strong>9</strong></div>
+          <div><span>Legibilidad</span><strong>7</strong></div>
+          <div><span>Ritmo</span><strong>7</strong></div>
+          <div style="border:0;padding:0"><span>Coherencia entorno–gameplay</span><strong>7</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="an-bloque">
+      <span class="etiqueta">Lo que querían lograr vs. lo que viví</span>
+      <h2>¿Lo lograron?</h2>
+      <table class="an-tabla">
+        <thead><tr><th>Intención de Obsidian</th><th>¿Lo lograron?</th><th>Por qué (según yo)</th></tr></thead>
+        <tbody>
+          <tr><td>Un patio como parque temático</td><td>Sí (~80 %)</td><td>Cada zona tiene tema, bicho insignia, objetos gigantes y paleta propia, y el ambiente pone los candados. La última zona se siente como relleno.</td></tr>
+          <tr><td>Orientarse con landmarks cotidianos</td><td>Sí, con una desventaja</td><td>Los objetos gigantes funcionan como faros porque sobresalen del muro de pasto. Entre ellos hay "zonas grises" donde te pierdes y no puedes decirle a tu equipo dónde estás.</td></tr>
+          <tr><td>Miedo a los bichos, sin frustración</td><td>Sí, como puerta de entrada</td><td>El miedo enseña respeto y nunca se vuelve frustración. Se gasta al conocer los patrones, pero la amenaza alcanza para respetar a los bichos.</td></tr>
+          <tr><td>Supervivencia accesible, con historia que da dirección</td><td>Sí, no perfecto</td><td>Se aprende fácil y la historia te manda a explorar los laboratorios. Las bases no son necesarias y construir es incómodo.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="an-bloque">
+      <span class="etiqueta">Tres lecciones de level design</span>
+      <h2>Lo que me llevo</h2>
+
+      <div class="an-leccion">
+        <h3>1 · El ambiente como candado</h3>
+        <blockquote class="an-vivi"><span class="etiqueta">Lo que viví</span>Para ir al arenero necesitas una armadura que resista el calor, o ir de noche, y no siempre es cómodo ir de noche. El arenero era una zona gigante a la que no podías subir al inicio: tenías que buscar formas de subir.</blockquote>
+        <div class="an-aprendi"><p>El bloqueo lo pone <strong>el propio entorno</strong>, y la llave tiene sentido en él. El límite se siente lógico porque es el mundo. Y con dos llaves para la misma puerta (armadura o noche), el límite se vuelve una decisión.</p><span class="an-p">P15 · P14</span></div>
+      </div>
+
+      <div class="an-leccion">
+        <h3>2 · El faro dice hacia dónde, no dónde estás</h3>
+        <blockquote class="an-vivi"><span class="etiqueta">Lo que viví</span>El pasto actúa como un muro verde que tapa todo; por eso funcionan las cosas gigantes: sobresalen del bosque verde. El problema es encontrarse en co-op: si estabas en una zona gris, decir dónde estabas era casi imposible.</blockquote>
+        <div class="an-aprendi"><figure class="an-mapa"><svg viewBox="0 0 520 300" role="img" aria-label="Esquema: cuatro faros que sobresalen del pasto y zonas grises entre ellos">
+  <defs><pattern id="pasto" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10 L10 0" stroke="#B9C7A8" stroke-width="1.2"/></pattern>
+  <pattern id="gris" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 L8 0" stroke="#8F97B2" stroke-width="1.2"/></pattern></defs>
+  <rect x="0" y="0" width="520" height="300" rx="8" fill="#EEF3E6"/><rect x="0" y="0" width="520" height="300" rx="8" fill="url(#pasto)"/>
+  <ellipse cx="250" cy="160" rx="70" ry="45" fill="url(#gris)" stroke="#8F97B2" stroke-dasharray="5 5"/>
+  <ellipse cx="400" cy="235" rx="58" ry="34" fill="url(#gris)" stroke="#8F97B2" stroke-dasharray="5 5"/>
+  <text x="250" y="164" text-anchor="middle" font-family="Caveat" font-size="20" fill="#0A1330">zona gris: ¿dónde estoy?</text>
+  <text x="400" y="240" text-anchor="middle" font-family="Caveat" font-size="18" fill="#0A1330">"estoy en el pasto"</text>
+  <g font-family="JetBrains Mono" font-size="11" fill="#0A1330">
+    <circle cx="90" cy="80" r="30" fill="#0A1330"/><text x="90" y="128" text-anchor="middle">roble</text>
+    <rect x="370" y="40" width="80" height="50" rx="4" fill="#0A1330"/><text x="410" y="106" text-anchor="middle">arenero</text>
+    <rect x="70" y="200" width="70" height="40" rx="4" fill="#0A1330"/><text x="105" y="256" text-anchor="middle">mesa de picnic</text>
+    <circle cx="250" cy="45" r="20" fill="#0A1330"/><text x="250" y="80" text-anchor="middle">moras</text>
+  </g>
+</svg><figcaption>Esquema mío: los faros orientan, pero el pasto entre ellos no tiene identidad.</figcaption></figure><p style="margin-top:12px">En co-op, los lugares necesitan nombre. "Estoy junto a la mesa de picnic" funciona; "estoy en el pasto" no.</p><span class="an-p">P7 · P12</span></div>
+      </div>
+
+      <div class="an-leccion">
+        <h3>3 · Sostén la amenaza, no el miedo</h3>
+        <blockquote class="an-vivi"><span class="etiqueta">Lo que viví</span>Al inicio tenía mucho miedo: en las noches casi no salía. Más adelante ese miedo se fue perdiendo, porque aprendí los spawns. Aun así, los bichos siguieron siendo amenazas: no para dar miedo, pero sí para respetarlos.</blockquote>
+        <div class="an-aprendi"><p>La pregunta no debería ser "¿cómo doy miedo?", sino <strong>"¿qué hago cuando el miedo se normalice para que el enemigo siga siendo una amenaza?"</strong>. En Prey se perdió la amenaza y el miedo con ella; en Grounded el centro es el ciclo de progresión, así que basta con que los bichos exijan respeto.</p><span class="an-p">P17 · nació de este análisis</span></div>
+      </div>
+    </section>
+
+    <section class="an-bloque">
+      <span class="etiqueta">Para mis diseños</span>
+      <h2>Copiar, evitar, probar</h2>
+      <ul class="an-lista">
+        <li><span class="an-tag an-tag--copiar">copiar</span><strong>Identidad de zona:</strong> tema + bicho insignia + objeto gigante + paleta propia.</li>
+        <li><span class="an-tag an-tag--copiar">copiar</span><strong>El ambiente como candado:</strong> calor, peste o agua bloquean la zona, y la llave tiene sentido en el mundo.</li>
+        <li><span class="an-tag an-tag--evitar">evitar</span><strong>Desventajas apiladas que el jugador evita con el menú:</strong> en los pozos (sin arma + sin orientación + rodeado), subíamos el gamma y la decisión desaparecía.</li>
+        <li><span class="an-tag an-tag--evitar">evitar</span><strong>Zonas que solo dan "más poder":</strong> sin tema, reto ni secreto propio, se sienten como relleno.</li>
+        <li><span class="an-tag an-tag--probar">probar</span><strong>Micro-landmarks nombrables para co-op</strong> (callouts) en zonas sin identidad.</li>
+      </ul>
+    </section>
+
+    <section class="an-bloque">
+      <span class="etiqueta">Límites de este análisis</span>
+      <p style="max-width:760px">Unas 50 horas en Xbox, en co-op de 3. Lo jugué durante el acceso anticipado, así que mi experiencia mezcla varias versiones del juego. Lo terminé en normal y en difícil. No lo jugué solo.</p>
+      <details class="an-fuentes"><summary>Fuentes sobre las intenciones del estudio</summary>
+        <ul>
+          <li><a href="https://gameinformer.com/2020/05/05/looking-into-groundeds-unnatural-wonders" target="_blank" rel="noopener">Game Informer (2020)</a></li>
+          <li><a href="https://www.gamesradar.com/behind-the-tiny-biomes-and-giant-bugs-of-obsidians-grounded" target="_blank" rel="noopener">GamesRadar+ (2020)</a></li>
+          <li><a href="https://www.denofgeek.com/games/grounded-obsidian-interview-pc-xbox/" target="_blank" rel="noopener">Den of Geek (2020)</a></li>
+          <li><a href="https://gamespot.com/articles/grounded-director-talks-about-building-a-world-for-the-story-to-play-inside/1100-6483740/" target="_blank" rel="noopener">GameSpot</a></li>
+          <li><a href="https://www.pcgamer.com/how-rpg-studio-obsidian-ended-up-making-a-survival-game" target="_blank" rel="noopener">PC Gamer (2019)</a></li>
+        </ul>
+      </details>
+      <nav class="navpiezas punteado" style="margin-top:40px"><a href="../analisis.html">← Todos los análisis</a><a href="../sobre-mi.html#principios">Mis principios →</a></nav>
+    </section>
+  </main>
+
+  <footer class="pie" id="contacto">
+    <strong>¿Hacemos algo juntos?</strong>
+    <div class="pie__links">
+      <a href="mailto:canekx06@gmail.com">canekx06@gmail.com</a>
+      <a href="https://www.linkedin.com/in/canek-cruz-gamedev/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.artstation.com/canekcruz" target="_blank" rel="noopener">ArtStation</a>
+      <a href="https://canekk34.itch.io" target="_blank" rel="noopener">itch.io</a>
+    </div>
+  </footer>
+</div>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
