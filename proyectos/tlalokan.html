@@ -25,7 +25,7 @@
 <style>
   .tema-tl {
     --gris: #DFE3E6; --tinta: #1D2A2B; --piedra: #1B1410; --hueso: #F1E6D6; --fuego: #F2913D;
-    --selva: #12302A; --musgo: #A5D25A; --agua: #1C6F85;
+    --selva: #12302A; --musgo: #A5D25A; --agua: #19647A;
     --f-titulo: "Josefin Sans", "Sora", system-ui, sans-serif;
     --navy: var(--tinta); --fondo: var(--gris); --suave: #4A5A5C; --acento: var(--agua);
     background: var(--gris); color: var(--tinta);
@@ -86,6 +86,7 @@
   .tl-hero p { font-size: 18px; margin-bottom: 20px; }
   .tl-boton { display: inline-block; background: var(--tinta); color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; padding: 13px 22px; border-radius: 6px; }
   .tl-boton:hover { background: var(--agua); color: #fff; }
+  .tl .tl-rol { font-size: 16px; padding-top: 14px; border-top: 2px solid var(--tinta); }
   .tl .tl-trailer { display: inline-block; padding: 13px 16px; font-weight: 600; font-size: 16px; }
   .tl-hero__img { margin: 0 calc(-1 * max(0px, min(80px, 50vw - 544px))) !important; }
   .tl-hero__img img { aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 0; }
@@ -107,8 +108,11 @@
   .tira__pie strong { color: var(--tinta); font: 600 19px var(--f-titulo); margin-right: 6px; }
   .tl-selva .tira__pie strong { color: #EAF1E6; }
   .tira__nodos { position: relative; display: flex; gap: 14px; }
-  .tira__nodos::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed currentColor; opacity: .35; }
-  .tira__nodos button { position: relative; flex: 1 1 0; min-width: 0; max-width: 190px; aspect-ratio: 4 / 3; padding: 0; border: 3px solid transparent; border-radius: 8px; background: #0E2A24; cursor: pointer; overflow: hidden; transition: transform .25s ease, border-color .25s ease; }
+  .tira__nodos::before { content: ""; position: absolute; left: 0; right: 0; top: 34%; border-top: 2px dashed currentColor; opacity: .35; }
+  .tira__nodos button { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 3px solid transparent; border-radius: 8px; background: #0E2A24; cursor: pointer; overflow: hidden; transition: transform .25s ease, border-color .25s ease; }
+  .tira__nodo { flex: 1 1 0; min-width: 0; max-width: 190px; }
+  .tira__nodo span { display: block; margin-top: 8px; font-size: 13px; font-weight: 600; line-height: 1.25; color: var(--suave); text-align: center; }
+  .tira__nodo button[aria-pressed="true"] + span { color: var(--acento); }
   .tira__nodos img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; filter: saturate(.6) brightness(.92); transition: filter .25s ease; }
   .tira__nodos button:hover img, .tira__nodos button[aria-pressed="true"] img { filter: none; }
   .tira__nodos button:hover { transform: translateY(-3px); }
@@ -157,6 +161,7 @@
   .tl-nota { font-size: 14px; color: var(--suave); margin: 48px 0 0 !important; }
   .tl-selva .navpiezas { border-color: #3E5F55; }
 
+  @media (max-width: 960px) { .tl-lugar li { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 760px) {
     .tl-hero__txt, .tl-dos, .tl-dos--texto, .tl-dos--equipo, .tl-creditos { grid-template-columns: minmax(0, 1fr); }
     .tl-hero__img img { aspect-ratio: 4 / 3; object-position: 70% 50%; }
@@ -164,7 +169,7 @@
     .tl-dos--texto { row-gap: 0; }
     .tl-pares { grid-template-columns: minmax(0, 1fr); }
     .tl-lugar li { grid-template-columns: minmax(0, 1fr); }
-    .tira__nodos { gap: 8px; } .tira__flecha--ant { left: 6px; } .tira__flecha--sig { right: 6px; }
+    .tira__nodos { gap: 8px; } .tira__nodo span { display: none; } .tira__nodos::before { top: 50%; } .tira__flecha--ant { left: 6px; } .tira__flecha--sig { right: 6px; }
   }
   @media (prefers-reduced-motion: reduce) { .tira *, .tira--lista .tira__marco figure { transition: none !important; }
   }
@@ -194,11 +199,12 @@
         <h1>Tlalokan <small>De copiar a encontrar una identidad</small></h1>
         <div>
           <p>Mi tesis: un juego de aventura isométrico con mitología azteca, hecho por 5 estudiantes en un año. Aquí aprendí a dejar de calcar los juegos que me gustan.</p>
+          <p class="tl-rol"><strong>Mi rol:</strong> diseño de niveles, ambiente e iluminación, y guía del equipo. Hecho en Unity con ProBuilder.</p>
           <a class="tl-boton" href="https://tlaxcaltecas.itch.io/tlalokan" target="_blank" rel="noopener">Jugar en itch.io</a>
           <a class="tl-trailer" href="https://www.youtube.com/watch?v=24ncmWK11Ls" target="_blank" rel="noopener">Ver el tráiler</a>
         </div>
       </div>
-      <figure class="tl-hero__img"><img src="../assets/img/tlalokan/afueras-final.webp" width="1800" height="1013" alt="Vista panorámica de Afueras del Templo: ruinas de piedra con musgo, pinos y agua turquesa"><figcaption>Afueras del Templo. <small class="cred">Nivel e iluminación: Canek Cruz · Texturas y árboles: Hugo Gómez · Efectos: Andrés Ramírez</small></figcaption></figure>
+      <figure class="tl-hero__img"><img src="../assets/img/tlalokan/afueras-final.webp" width="1800" height="1013" alt="Vista panorámica de Afueras del Templo: ruinas de piedra con musgo, pinos y agua turquesa"><figcaption>Afueras del Templo. <small class="cred">Nivel e iluminación: Canek Cruz · Props: Eliel Pérez · Texturas y árboles: Hugo Gómez · Efectos: Andrés Ramírez</small></figcaption></figure>
     </header>
 
     <section class="tl tl-gris tl-papel" id="meta">
@@ -238,8 +244,8 @@
               <input type="range" min="0" max="100" value="50" aria-label="Comparar el blockout y la versión final del nivel 1">
               <span class="comparar__chip comparar__chip--antes">Blockout</span><span class="comparar__chip comparar__chip--despues">Final</span>
             </div></div>
-            <figcaption>La misma zona y la misma cámara. Arrastra para ver cómo quedó. <small class="cred">Nivel e iluminación: Canek Cruz · Texturas y árboles: Hugo Gómez · Efectos: Andrés Ramírez</small></figcaption></figure>
-          <figure data-nombre="El altar"><img src="../assets/img/tlalokan/nivel1-altar.webp" width="1280" height="720" loading="lazy" alt="El personaje jaguar frente al altar del nivel 1, rodeado de columnas y pinos"><figcaption>Al final del puente, ya con arte y luz. <small class="cred">Nivel e iluminación: Canek Cruz · Texturas y árboles: Hugo Gómez · Efectos: Andrés Ramírez</small></figcaption></figure>
+            <figcaption>La misma zona y la misma cámara. Arrastra para ver cómo quedó. <small class="cred">Nivel e iluminación: Canek Cruz · Props: Eliel Pérez · Texturas y árboles: Hugo Gómez · Efectos: Andrés Ramírez</small></figcaption></figure>
+          <figure data-nombre="El altar"><img src="../assets/img/tlalokan/nivel1-altar.webp" width="1280" height="720" loading="lazy" alt="El personaje jaguar frente al altar del nivel 1, rodeado de columnas y pinos"><figcaption>Al final del puente, ya con arte y luz. <small class="cred">Nivel e iluminación: Canek Cruz · Props: Eliel Pérez · Texturas y árboles: Hugo Gómez · Efectos: Andrés Ramírez</small></figcaption></figure>
         </div>
       </div></div>
       <p class="tl-previa">En medio de esos cambios apareció una pregunta importante:</p>
@@ -256,9 +262,9 @@
         <div class="tira" data-tira aria-label="Las escalinatas, de blockout a final" role="group">
         <div class="tira__marco">
           <figure data-nombre="Blockout"><img src="../assets/img/tlalokan/transicion-3.webp" width="1400" height="782" loading="lazy" alt="Escalinatas enormes en blockout, con el personaje muy pequeño subiendo"><figcaption>El personaje es el punto pequeño al centro. <small class="cred">Nivel: Canek Cruz</small></figcaption></figure>
-          <figure data-nombre="Las escalinatas"><img src="../assets/img/tlalokan/escalinatas-final.webp" width="1280" height="720" loading="lazy" alt="El personaje jaguar sube las escalinatas de piedra cubiertas de musgo"><figcaption>Ya con arte y luz, en la versión final. <small class="cred">Nivel e iluminación: Canek Cruz · Texturas y árboles: Hugo Gómez · Efectos: Andrés Ramírez</small></figcaption></figure>
-          <figure data-nombre="La entrada"><img src="../assets/img/tlalokan/escalinatas-templo.webp" width="1280" height="720" loading="lazy" alt="El personaje llega a la entrada del templo, mucho más grande que él"><figcaption>Lo que te espera al subir. <small class="cred">Nivel e iluminación: Canek Cruz · Texturas y árboles: Hugo Gómez · Efectos: Andrés Ramírez</small></figcaption></figure>
-          <figure data-nombre="El puente"><img src="../assets/img/tlalokan/puente.webp" width="1280" height="720" loading="lazy" alt="Puente de piedra levantado, con musgo y un gran círculo grabado, junto al agua"><figcaption>También lo hice con ProBuilder. <small class="cred">Nivel e iluminación: Canek Cruz · Texturas y árboles: Hugo Gómez · Efectos: Andrés Ramírez</small></figcaption></figure>
+          <figure data-nombre="Las escalinatas"><img src="../assets/img/tlalokan/escalinatas-final.webp" width="1280" height="720" loading="lazy" alt="El personaje jaguar sube las escalinatas de piedra cubiertas de musgo"><figcaption>Ya con arte y luz, en la versión final. <small class="cred">Nivel e iluminación: Canek Cruz · Props: Eliel Pérez · Texturas y árboles: Hugo Gómez · Efectos: Andrés Ramírez</small></figcaption></figure>
+          <figure data-nombre="La entrada"><img src="../assets/img/tlalokan/escalinatas-templo.webp" width="1280" height="720" loading="lazy" alt="El personaje llega a la entrada del templo, mucho más grande que él"><figcaption>Lo que te espera al subir. <small class="cred">Nivel e iluminación: Canek Cruz · Props: Eliel Pérez · Texturas y árboles: Hugo Gómez · Efectos: Andrés Ramírez</small></figcaption></figure>
+          <figure data-nombre="El puente"><img src="../assets/img/tlalokan/puente.webp" width="1280" height="720" loading="lazy" alt="Puente de piedra levantado, con musgo y un gran círculo grabado, junto al agua"><figcaption>También lo hice con ProBuilder. <small class="cred">Nivel e iluminación: Canek Cruz · Props: Eliel Pérez · Texturas y árboles: Hugo Gómez · Efectos: Andrés Ramírez</small></figcaption></figure>
         </div>
       </div>
       </div>
@@ -286,7 +292,7 @@
             <span class="comparar__chip comparar__chip--antes">Blockout</span>
             <span class="comparar__chip comparar__chip--despues">Final</span>
           </div>
-          <figcaption>La sala del botón, con la misma cámara antes y después del arte y la luz. Arrastra sobre la imagen. <small class="cred">Nivel e iluminación: Canek Cruz · Texturas: Hugo Gómez · Efectos y programación del puzzle: Andrés Ramírez</small></figcaption>
+          <figcaption>La sala del botón, con la misma cámara antes y después del arte y la luz. Arrastra sobre la imagen. <small class="cred">Nivel e iluminación: Canek Cruz · Props: Eliel Pérez · Texturas: Hugo Gómez · Efectos y programación del puzzle: Andrés Ramírez</small></figcaption>
         </figure>
         <div class="tl-dos tl-dos--texto tl-sala">
           <h3>Un botón es un mecanismo</h3>
@@ -316,7 +322,7 @@
       </div>
       <figure class="tl-abajo">
         <video data-auto src="../assets/video/tlalokan/afueras-recorrido.mp4" poster="../assets/img/tlalokan/afueras-recorrido.jpg" width="1280" height="574" muted loop playsinline preload="none" aria-label="Recorrido de cámara por Afueras del Templo, desde un puente hasta ver todo el nivel"></video>
-        <figcaption>Afueras del Templo, versión final. El mismo nivel de las escalinatas blancas, ya con arte y luz. <small class="cred">Nivel e iluminación: Canek Cruz · Texturas y árboles: Hugo Gómez · Efectos: Andrés Ramírez</small></figcaption>
+        <figcaption>Afueras del Templo, versión final. El mismo nivel de las escalinatas blancas, ya con arte y luz. <small class="cred">Nivel e iluminación: Canek Cruz · Props: Eliel Pérez · Texturas y árboles: Hugo Gómez · Efectos: Andrés Ramírez</small></figcaption>
       </figure>
       <details class="tl-mas">
         <summary>Ver cómo cambiaron la interfaz y el lenguaje</summary>
@@ -325,7 +331,7 @@
           <figure><img class="chica" src="../assets/img/tlalokan/hud-final.webp" width="244" height="211" loading="lazy" alt="Barra de vida final en el juego, con cabeza de serpiente de piedra"><figcaption>La serpiente en el juego. <small class="cred">Interfaz, diseño y programación: Luis Montoya</small></figcaption></figure>
           <figure><img src="../assets/img/tlalokan/libro.webp" width="860" height="540" loading="lazy" alt="Libro abierto con símbolos dibujados, la primera idea para el lenguaje"><figcaption>El libro para anotar símbolos, la idea que dejamos. <small class="cred">Arte: equipo de Tlalokan</small></figcaption></figure>
           <figure><img src="../assets/img/tlalokan/mural.webp" width="1280" height="800" loading="lazy" alt="Pantalla del mural: un símbolo amarillo iluminado y dos espacios vacíos para asignar símbolos"><figcaption>El mural propio, donde asignas los símbolos. <small class="cred">Interfaz, diseño y programación: Luis Montoya</small></figcaption></figure>
-          <figure><img src="../assets/img/tlalokan/selector.webp" width="426" height="240" loading="lazy" alt="Personaje junto a un pilar con el selector circular de símbolos abierto"><figcaption>Los símbolos dentro del mundo, en la versión final. <small class="cred">Nivel e iluminación: Canek Cruz · Texturas y árboles: Hugo Gómez · Interfaz: Luis Montoya</small></figcaption></figure>
+          <figure><img src="../assets/img/tlalokan/selector.webp" width="426" height="240" loading="lazy" alt="Personaje junto a un pilar con el selector circular de símbolos abierto"><figcaption>Los símbolos dentro del mundo, en la versión final. <small class="cred">Nivel e iluminación: Canek Cruz · Props: Eliel Pérez · Texturas y árboles: Hugo Gómez · Interfaz: Luis Montoya</small></figcaption></figure>
           <figure><img src="../assets/img/tlalokan/inventario.webp" width="1280" height="800" loading="lazy" alt="Inventario con espacios para armas, tótems y flechas"><figcaption>El inventario final. <small class="cred">Interfaz, diseño y programación: Luis Montoya</small></figcaption></figure>
         </div>
       </details>
@@ -376,7 +382,7 @@
       <dl class="tl-creditos">
         <div><dt>Lo que hice</dt><dd>Diseño de niveles, flujo y progresión, ambiente e iluminación, historia y concept de los personajes, documentación y organización del equipo. También di feedback durante todo el proceso de arte.</dd></div>
         <div><dt>Lo que no hice</dt><dd>Las texturas, la música, la programación, la interfaz, los efectos, las animaciones, ni muchos de los props pequeños y personajes.</dd></div>
-        <div><dt>El equipo</dt><dd><ul><li><strong>Eliel Pérez:</strong> arte 2D.</li><li><strong>Andrés Ramírez:</strong> arte 3D, enemigos, animaciones, efectos y programación de puzzles y eventos.</li><li><strong>Hugo Gómez:</strong> música, texturas y árboles.</li><li><strong>Luis Montoya:</strong> programación y toda la interfaz, desde el diseño.</li></ul></dd></div>
+        <div><dt>El equipo</dt><dd><ul><li><strong>Eliel Pérez:</strong> arte 2D y props del ambiente, como hongos, jarrones y barriles.</li><li><strong>Andrés Ramírez:</strong> arte 3D, enemigos, animaciones, efectos y programación de puzzles y eventos.</li><li><strong>Hugo Gómez:</strong> música, texturas y árboles.</li><li><strong>Luis Montoya:</strong> programación y toda la interfaz, desde el diseño.</li></ul></dd></div>
       </dl>
       <p class="tl-nota"><strong>Sobre el uso de IA:</strong> Claude (IA) me ayudó a sacar las vistas de blockout desde las escenas originales de Unity y a montar esta página.</p>
       <nav class="navpiezas punteado" aria-label="Más proyectos" style="margin-top:40px">
@@ -421,7 +427,11 @@
       b.title = f.dataset.nombre;
       b.appendChild(mini);
       b.addEventListener('click', () => mostrar(i));
-      nodos.appendChild(b);
+      const nodo = crear('div', 'tira__nodo');
+      const letrero = crear('span', '', f.dataset.nombre);
+      letrero.setAttribute('aria-hidden', 'true');
+      nodo.append(b, letrero);
+      nodos.appendChild(nodo);
       return b;
     });
     const flecha = (clase, texto, etiqueta, paso) => {
