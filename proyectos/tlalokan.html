@@ -32,6 +32,8 @@
   }
   .tema-tl .nav__marca, .tema-tl .nav__marca span { font-family: "Sora", system-ui, sans-serif; }
 
+  .tema-tl .pie { margin: clamp(48px, 7vw, 88px) 0 48px; }
+
   /* Bandas a todo el ancho */
   .tl { margin: 0 calc(50% - 50vw); padding: clamp(64px, 9vw, 112px) max(24px, calc(50vw - 520px)); }
   .tl-gris {
@@ -280,7 +282,7 @@
         </div>
         <div class="tira" data-tira aria-label="Las escalinatas, de blockout a final" role="group">
         <div class="tira__marco">
-          <figure data-nombre="Blockout"><img src="../assets/img/tlalokan/transicion-3.webp" width="1400" height="782" loading="lazy" alt="Escalinatas enormes en blockout, con el personaje muy pequeño subiendo"><figcaption>El personaje es el punto pequeño al centro. <small class="cred">Nivel: Canek Cruz</small></figcaption></figure>
+          <figure data-nombre="Blockout"><img src="../assets/img/tlalokan/escalinatas-blockout.webp" width="1400" height="782" loading="lazy" alt="Escalinatas enormes en blockout, con el personaje muy pequeño subiendo"><figcaption>El personaje es el punto pequeño al centro. <small class="cred">Nivel: Canek Cruz</small></figcaption></figure>
           <figure data-nombre="Las escalinatas"><img src="../assets/img/tlalokan/escalinatas-final.webp" width="1280" height="720" loading="lazy" alt="El personaje jaguar sube las escalinatas de piedra cubiertas de musgo"><figcaption>Ya con arte y luz, en la versión final. <small class="cred">Nivel e iluminación: Canek Cruz · Props: Eliel Pérez · Texturas y árboles: Hugo Gómez · Efectos: Andrés Ramírez</small></figcaption></figure>
           <figure data-nombre="La entrada"><img src="../assets/img/tlalokan/escalinatas-templo.webp" width="1280" height="720" loading="lazy" alt="El personaje llega a la entrada del templo, mucho más grande que él"><figcaption>Lo que te espera al subir. <small class="cred">Nivel e iluminación: Canek Cruz · Props: Eliel Pérez · Texturas y árboles: Hugo Gómez · Efectos: Andrés Ramírez</small></figcaption></figure>
           <figure data-nombre="El puente"><img src="../assets/img/tlalokan/puente.webp" width="1280" height="720" loading="lazy" alt="Puente de piedra levantado, con musgo y un gran círculo grabado, junto al agua"><figcaption>También lo hice con ProBuilder. <small class="cred">Nivel e iluminación: Canek Cruz · Props: Eliel Pérez · Texturas y árboles: Hugo Gómez · Efectos: Andrés Ramírez</small></figcaption></figure>
@@ -363,8 +365,8 @@
       <details class="tl-mas">
         <summary>Ver cómo cambiaron la interfaz y el lenguaje</summary>
         <div class="tl-pares">
-          <figure><img class="entera" src="../assets/img/tlalokan/hud-dibujo.webp" width="600" height="521" loading="lazy" alt="Dibujo de la barra de vida: una serpiente emplumada en círculo"><figcaption>La vida del jugador, de los corazones a una serpiente: el dibujo. <small class="cred">Interfaz, diseño y programación: Luis Montoya</small></figcaption></figure>
-          <figure><img class="chica" src="../assets/img/tlalokan/hud-final.webp" width="244" height="211" loading="lazy" alt="Barra de vida final en el juego, con cabeza de serpiente de piedra"><figcaption>La serpiente en el juego. <small class="cred">Interfaz, diseño y programación: Luis Montoya</small></figcaption></figure>
+          <figure><img class="entera" src="../assets/img/tlalokan/hud-dibujo.webp" width="600" height="521" loading="lazy" alt="Dibujo de la barra de vida: una serpiente emplumada en círculo"><figcaption>La vida del jugador, de los corazones a una serpiente: el dibujo. <small class="cred">Concept: Eliel Pérez</small></figcaption></figure>
+          <figure><img class="chica" src="../assets/img/tlalokan/hud-final.webp" width="244" height="211" loading="lazy" alt="Barra de vida final en el juego, con cabeza de serpiente de piedra"><figcaption>La serpiente en el juego. <small class="cred">Diseño final y programación: Luis Montoya</small></figcaption></figure>
           <figure><img src="../assets/img/tlalokan/libro.webp" width="860" height="540" loading="lazy" alt="Libro abierto con símbolos dibujados, la primera idea para el lenguaje"><figcaption>El libro para anotar símbolos, la idea que dejamos. <small class="cred">Arte y programación: Andrés Ramírez</small></figcaption></figure>
           <figure><img src="../assets/img/tlalokan/mural.webp" width="1280" height="800" loading="lazy" alt="Pantalla del mural: un símbolo amarillo iluminado y dos espacios vacíos para asignar símbolos"><figcaption>El mural propio, donde asignas los símbolos. <small class="cred">Interfaz, diseño y programación: Luis Montoya</small></figcaption></figure>
           <figure><img src="../assets/img/tlalokan/selector.webp" width="426" height="240" loading="lazy" alt="Personaje junto a un pilar con el selector circular de símbolos abierto"><figcaption>Los símbolos dentro del mundo, en la versión final. <small class="cred">Nivel e iluminación: Canek Cruz · Props: Eliel Pérez · Texturas y árboles: Hugo Gómez · Interfaz: Luis Montoya</small></figcaption></figure>
@@ -428,7 +430,7 @@
     </section>
   </main>
 
-  <footer class="pie" id="contacto" style="margin-top:0">
+  <footer class="pie" id="contacto">
     <strong>¿Hacemos algo juntos?</strong>
     <div class="pie__links">
       <a href="mailto:canekx06@gmail.com">canekx06@gmail.com</a>
