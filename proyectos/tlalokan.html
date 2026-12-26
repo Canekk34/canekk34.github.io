@@ -39,26 +39,18 @@
     background-image: linear-gradient(rgba(29,42,43,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(29,42,43,.07) 1px, transparent 1px);
     background-size: 40px 40px;
   }
-  /* Cada sección tiene su color. El borde escalonado sube sobre la anterior, como el perfil de un templo. */
+  /* Cada sección tiene su color y se corta en línea recta. */
   .tl { position: relative; }
-  .tl + .tl::before {
-    --cima: min(30%, 520px); --paso: clamp(14px, 3vw, 44px);
-    content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: clamp(28px, 4vw, 52px); background: var(--borde, var(--gris));
-    clip-path: polygon(calc(50% - (var(--cima) + var(--paso) * 3)) 100%, calc(50% - (var(--cima) + var(--paso) * 3)) 75%, calc(50% - (var(--cima) + var(--paso) * 2)) 75%, calc(50% - (var(--cima) + var(--paso) * 2)) 50%, calc(50% - (var(--cima) + var(--paso) * 1)) 50%, calc(50% - (var(--cima) + var(--paso) * 1)) 25%, calc(50% - (var(--cima) + var(--paso) * 0)) 25%, calc(50% - (var(--cima) + var(--paso) * 0)) 0%, calc(50% + (var(--cima) + var(--paso) * 0)) 0%, calc(50% + (var(--cima) + var(--paso) * 0)) 25%, calc(50% + (var(--cima) + var(--paso) * 1)) 25%, calc(50% + (var(--cima) + var(--paso) * 1)) 50%, calc(50% + (var(--cima) + var(--paso) * 2)) 50%, calc(50% + (var(--cima) + var(--paso) * 2)) 75%, calc(50% + (var(--cima) + var(--paso) * 3)) 75%, calc(50% + (var(--cima) + var(--paso) * 3)) 100%);
-  }
   .tl-hero { background: var(--gris); }
-  .tl-papel { --borde: #F3F2EC; background-color: #F3F2EC; }
-  .tl-pasto { --borde: #C9DBA8; background-color: #C9DBA8; --suave: #3F4F3A; --acento: #1F5E4A; }
-  .tl-lila { --borde: #E4DDEA; background-color: #E4DDEA; --suave: #554B63; --acento: #5B4684; }
-  .tl-templo { --borde: var(--piedra); background: var(--piedra); color: var(--hueso); --suave: #C4B29C; --acento: var(--fuego); }
-  .tl-selva { --borde: var(--selva); background: var(--selva); color: #EAF1E6; --suave: #B4C8BD; --acento: var(--musgo); }
-  .tl-lago { --borde: #12495A; background: #12495A; --suave: #B9D3DA; }
+  .tl-papel { background-color: #F3F2EC; }
+  .tl-pasto { background-color: #C9DBA8; --suave: #3F4F3A; --acento: #1F5E4A; }
+  .tl-lila { background-color: #E4DDEA; --suave: #554B63; --acento: #5B4684; }
+  .tl-templo { background: var(--piedra); color: var(--hueso); --suave: #C4B29C; --acento: var(--fuego); }
+  .tl-selva { background: var(--selva); color: #EAF1E6; --suave: #B4C8BD; --acento: var(--musgo); }
+  .tl-lago { background: #12495A; --suave: #B9D3DA; }
   .tl-lago .tl-lugar, .tl-lago .tl-lugar li { border-color: #3B7282; }
 
-  /* El recorrido: subes por las primeras secciones, entras al templo en el nivel 0,
-     sales a Afueras del Templo en "Crear" y desde ahí los escalones bajan. */
-  .tl.tl-baja::before { clip-path: polygon(0 100%, 0 0, calc(50% - (var(--cima) + var(--paso) * 3)) 0%, calc(50% - (var(--cima) + var(--paso) * 3)) 25%, calc(50% - (var(--cima) + var(--paso) * 2)) 25%, calc(50% - (var(--cima) + var(--paso) * 2)) 50%, calc(50% - (var(--cima) + var(--paso) * 1)) 50%, calc(50% - (var(--cima) + var(--paso) * 1)) 75%, calc(50% - (var(--cima) + var(--paso) * 0)) 75%, calc(50% - (var(--cima) + var(--paso) * 0)) 100%, calc(50% + (var(--cima) + var(--paso) * 0)) 100%, calc(50% + (var(--cima) + var(--paso) * 0)) 75%, calc(50% + (var(--cima) + var(--paso) * 1)) 75%, calc(50% + (var(--cima) + var(--paso) * 1)) 50%, calc(50% + (var(--cima) + var(--paso) * 2)) 50%, calc(50% + (var(--cima) + var(--paso) * 2)) 25%, calc(50% + (var(--cima) + var(--paso) * 3)) 25%, calc(50% + (var(--cima) + var(--paso) * 3)) 0%, 100% 0, 100% 100%); }
-  .tl.tl-selva:not(.tl-baja)::before { content: none; }
+  /* El recorrido: entras al templo en el nivel 0 y sales a Afueras del Templo en "Crear". */
   .tl-lila { padding-bottom: calc(min(92vw, 800px) * .3125 + clamp(48px, 7vw, 96px)); }
   .tl-entrada, .tl-salida { position: absolute; left: 50%; bottom: calc(100% - 1px); width: min(92vw, 800px); height: auto; transform: translateX(-50%); pointer-events: none; }
   .tl-puerta { animation: tl-fuego 5s ease-in-out infinite; }
@@ -70,8 +62,8 @@
     background-position: 0 0, 0 0, 64px 64px;
   }
   /* Dos fuegos en las paredes y una antorcha que sigue al cursor */
-  .tl.tl-templo::before {
-    content: ""; position: absolute; inset: 0; height: auto; clip-path: none; pointer-events: none;
+  .tl-templo::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
     background:
       radial-gradient(420px circle at var(--luz-x, 50%) var(--luz-y, 0px), rgba(242,145,61,.17), transparent 70%),
       radial-gradient(360px 460px at 0 22%, rgba(242,145,61,.2), transparent 72%),
@@ -381,7 +373,7 @@
       </details>
     </section>
 
-    <section class="tl tl-selva tl-lago tl-baja" id="equipo">
+    <section class="tl tl-selva tl-lago" id="equipo">
       <div class="tl-dos tl-dos--equipo">
         <div>
           <h2>Guiar al equipo</h2>
@@ -410,7 +402,7 @@
       </div>
     </section>
 
-    <section class="tl tl-gris tl-baja" id="aprendi">
+    <section class="tl tl-gris" id="aprendi">
       <div class="tl-dos tl-dos--texto">
         <h2>Lo que me llevo</h2>
         <div>
@@ -421,7 +413,7 @@
       </div>
     </section>
 
-    <section class="tl tl-selva tl-baja" id="creditos">
+    <section class="tl tl-selva" id="creditos">
       <h2>Mi parte y la del equipo</h2>
       <dl class="tl-creditos">
         <div><dt>Lo que hice</dt><dd>Diseño de niveles, flujo y progresión, ambiente e iluminación, historia y concept de los personajes, documentación y organización del equipo. También di feedback durante todo el proceso de arte.</dd></div>
