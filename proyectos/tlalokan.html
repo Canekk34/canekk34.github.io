@@ -54,6 +54,32 @@
   .tl-selva { --borde: var(--selva); background: var(--selva); color: #EAF1E6; --suave: #B4C8BD; --acento: var(--musgo); }
   .tl-lago { --borde: #12495A; background: #12495A; --suave: #B9D3DA; }
   .tl-lago .tl-lugar, .tl-lago .tl-lugar li { border-color: #3B7282; }
+
+  /* El recorrido: subes por las primeras secciones, entras al templo en el nivel 0,
+     sales a Afueras del Templo en "Crear" y desde ahí los escalones bajan. */
+  .tl.tl-baja::before { clip-path: polygon(0 100%, 0 0, calc(50% - (var(--cima) + var(--paso) * 3)) 0%, calc(50% - (var(--cima) + var(--paso) * 3)) 25%, calc(50% - (var(--cima) + var(--paso) * 2)) 25%, calc(50% - (var(--cima) + var(--paso) * 2)) 50%, calc(50% - (var(--cima) + var(--paso) * 1)) 50%, calc(50% - (var(--cima) + var(--paso) * 1)) 75%, calc(50% - (var(--cima) + var(--paso) * 0)) 75%, calc(50% - (var(--cima) + var(--paso) * 0)) 100%, calc(50% + (var(--cima) + var(--paso) * 0)) 100%, calc(50% + (var(--cima) + var(--paso) * 0)) 75%, calc(50% + (var(--cima) + var(--paso) * 1)) 75%, calc(50% + (var(--cima) + var(--paso) * 1)) 50%, calc(50% + (var(--cima) + var(--paso) * 2)) 50%, calc(50% + (var(--cima) + var(--paso) * 2)) 25%, calc(50% + (var(--cima) + var(--paso) * 3)) 25%, calc(50% + (var(--cima) + var(--paso) * 3)) 0%, 100% 0, 100% 100%); }
+  .tl.tl-selva:not(.tl-baja)::before { content: none; }
+  .tl-lila { padding-bottom: calc(min(92vw, 800px) * .3125 + clamp(48px, 7vw, 96px)); }
+  .tl-entrada, .tl-salida { position: absolute; left: 50%; bottom: calc(100% - 1px); width: min(92vw, 800px); height: auto; transform: translateX(-50%); pointer-events: none; }
+  .tl-puerta { animation: tl-fuego 5s ease-in-out infinite; }
+  .tl-templo {
+    padding-bottom: calc(min(92vw, 800px) * .325 + clamp(24px, 4vw, 56px));
+    background-color: var(--piedra);
+    background-image: linear-gradient(rgba(241,230,214,.035) 2px, transparent 2px), linear-gradient(90deg, rgba(241,230,214,.035) 2px, transparent 2px), linear-gradient(90deg, rgba(241,230,214,.035) 2px, transparent 2px);
+    background-size: 100% 64px, 128px 128px, 128px 128px;
+    background-position: 0 0, 0 0, 64px 64px;
+  }
+  /* Dos fuegos en las paredes y una antorcha que sigue al cursor */
+  .tl.tl-templo::before {
+    content: ""; position: absolute; inset: 0; height: auto; clip-path: none; pointer-events: none;
+    background:
+      radial-gradient(420px circle at var(--luz-x, 50%) var(--luz-y, 0px), rgba(242,145,61,.17), transparent 70%),
+      radial-gradient(360px 460px at 0 22%, rgba(242,145,61,.2), transparent 72%),
+      radial-gradient(360px 460px at 100% 62%, rgba(242,145,61,.2), transparent 72%);
+  }
+  .tl-templo > div { position: relative; }
+  .tl-templo .tl-plano img { mix-blend-mode: lighten; }
+  @keyframes tl-fuego { 0%, 100% { opacity: 1; } 35% { opacity: .82; } 50% { opacity: .95; } 70% { opacity: .78; } }
   .tl a:not(.tl-boton) { color: var(--acento); }
 
   .tl h2 { font-size: clamp(32px, 4.6vw, 54px); font-weight: 700; line-height: 1.05; margin: 0 0 20px; letter-spacing: -.01em; text-wrap: balance; }
@@ -172,7 +198,7 @@
     .tl-lugar li { grid-template-columns: minmax(0, 1fr); }
     .tira__nodos { gap: 8px; } .tira__nodo span { display: none; } .tira__nodos::before { top: 50%; } .tira__flecha--ant { left: 6px; } .tira__flecha--sig { right: 6px; }
   }
-  @media (prefers-reduced-motion: reduce) { .tira *, .tira--lista .tira__marco figure { transition: none !important; }
+  @media (prefers-reduced-motion: reduce) { .tl-puerta { animation: none; } .tira *, .tira--lista .tira__marco figure { transition: none !important; }
   }
 </style>
 </head>
@@ -273,13 +299,19 @@
     </section>
 
     <section class="tl tl-templo" id="nivel-0">
+      <svg class="tl-entrada" viewBox="0 0 800 250" aria-hidden="true" focusable="false">
+        <defs><radialGradient id="fuego-puerta" cx="50%" cy="100%" r="100%"><stop offset="0" stop-color="#FFD08A"/><stop offset=".45" stop-color="#F2913D"/><stop offset="1" stop-color="#7A3614"/></radialGradient></defs>
+        <polygon points="0,250 0,214 56,214 56,178 112,178 112,142 168,142 168,106 224,106 224,84 296,84 296,20 280,20 280,0 520,0 520,20 504,20 504,84 576,84 576,106 632,106 632,142 688,142 688,178 744,178 744,214 800,214 800,250" fill="#1B1410"/>
+        <g stroke="#4A382C" stroke-width="1.5" fill="none"><path d="M346 84V250M454 84V250"/><path d="M346 96H454"/><path d="M346 107H454"/><path d="M346 118H454"/><path d="M346 129H454"/><path d="M346 140H454"/><path d="M346 151H454"/><path d="M346 162H454"/><path d="M346 173H454"/><path d="M346 184H454"/><path d="M346 195H454"/><path d="M346 206H454"/><path d="M346 217H454"/><path d="M346 228H454"/><path d="M346 239H454"/></g>
+        <path class="tl-puerta" d="M366 84V56h6V40h56v16h6v28z" fill="url(#fuego-puerta)"/>
+      </svg>
       <div class="tl-dos">
         <div>
           <h2>El maestro que se perdió</h2>
           <p>Renovamos todo el nivel e hice un tutorial pequeño. Entonces se me ocurrió ponerlo a prueba con un maestro. Como diseñador creía que era algo perfecto, imposible de perderse. Spoiler: no sabía qué hacer ni a dónde ir. El nivel estaba bien, pero no enseñaba lo más importante: golpear, obtener símbolos e interactuar con botones.</p>
           <p>Necesitaba una fase anterior. Por eso inicié mi investigación de tutoriales y creé el nivel 0, que enseña lo básico. El tutorial original se quedó como nivel 1.</p>
         </div>
-        <figure><img src="../assets/img/tlalokan/nivel0.webp" width="1708" height="898" loading="lazy" alt="Blockout completo del nivel 0 con la sala del botón marcada en naranja"><figcaption>El nivel 0 completo. En naranja, la sala del botón. <small class="cred">Nivel: Canek Cruz</small></figcaption></figure>
+        <figure class="tl-plano"><img src="../assets/img/tlalokan/nivel0.webp" width="1708" height="898" loading="lazy" alt="Blockout completo del nivel 0 con la sala del botón marcada en naranja"><figcaption>El nivel 0 completo. En naranja, la sala del botón. <small class="cred">Nivel: Canek Cruz</small></figcaption></figure>
       </div>
 
       <div class="tl-abajo">
@@ -305,7 +337,7 @@
       </div>
 
       <div class="tl-dos tl-dos--texto tl-abajo">
-        <h2 style="margin:0">¿Funcionó? A medias</h2>
+        <h2>¿Funcionó? A medias</h2>
         <div>
           <p>Fue mucho mejor que el nivel 1. Pero hace poco una persona lo probó y no pudo salir del tutorial. Me faltó esa parte del testing, que aprendí después en <a href="experiment-01.html">Experiment 01</a>.</p>
           <p class="suave">La prueba del maestro la cuento de memoria, porque no guardamos el video. Lo que sí procuraba era pedir feedback seguido y volver con los cambios.</p>
@@ -314,6 +346,17 @@
     </section>
 
     <section class="tl tl-selva" id="crear">
+      <svg class="tl-salida" viewBox="0 0 800 260" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="luz-afuera" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDEBB4"/><stop offset=".5" stop-color="#6FA56C"/><stop offset="1" stop-color="#12302A"/></linearGradient>
+          <radialGradient id="halo-afuera"><stop offset="0" stop-color="#A5D25A" stop-opacity=".34"/><stop offset="1" stop-color="#A5D25A" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="400" cy="260" rx="400" ry="250" fill="url(#halo-afuera)"/>
+        <path d="M296 260 318 84H482l22 176z" fill="url(#luz-afuera)"/>
+        <path d="M352 176L359.2 196.8L355.2 196.8L363.2 219.2L356.8 219.2L367.2 244.8V260H336.8V244.8L347.2 219.2L340.8 219.2L348.8 196.8L344.8 196.8zM462 184L468.8 203.5L465.0 203.5L472.5 224.5L466.5 224.5L476.2 248.5V260H447.8V248.5L457.5 224.5L451.5 224.5L459.0 203.5L455.2 203.5z" fill="#3F7A55"/>
+        <path d="M324 146L333 172L328 172L338 200L330 200L343 232V260H305V232L318 200L310 200L320 172L315 172zM486 138L495.9 166.6L490.4 166.6L501.4 197.4L492.6 197.4L506.9 232.6V260H465.1V232.6L479.4 197.4L470.6 197.4L481.6 166.6L476.1 166.6z" fill="#1F4A3A"/>
+        <path d="M262 52H538V84H262zM280 84h38L296 260H258zM482 84h38l22 176H504z" fill="#35281F" stroke="#4A382C" stroke-width="1.5"/>
+      </svg>
       <div class="tl-dos tl-dos--texto">
         <h2>Crear</h2>
         <div>
@@ -338,7 +381,7 @@
       </details>
     </section>
 
-    <section class="tl tl-selva tl-lago" id="equipo">
+    <section class="tl tl-selva tl-lago tl-baja" id="equipo">
       <div class="tl-dos tl-dos--equipo">
         <div>
           <h2>Guiar al equipo</h2>
@@ -367,7 +410,7 @@
       </div>
     </section>
 
-    <section class="tl tl-gris" id="aprendi">
+    <section class="tl tl-gris tl-baja" id="aprendi">
       <div class="tl-dos tl-dos--texto">
         <h2>Lo que me llevo</h2>
         <div>
@@ -378,7 +421,7 @@
       </div>
     </section>
 
-    <section class="tl tl-selva" id="creditos">
+    <section class="tl tl-selva tl-baja" id="creditos">
       <h2>Mi parte y la del equipo</h2>
       <dl class="tl-creditos">
         <div><dt>Lo que hice</dt><dd>Diseño de niveles, flujo y progresión, ambiente e iluminación, historia y concept de los personajes, documentación y organización del equipo. También di feedback durante todo el proceso de arte.</dd></div>
@@ -406,6 +449,15 @@
 </div>
 <script src="../assets/js/main.js"></script>
 <script>
+  // La antorcha: dentro del templo, la luz sigue al cursor.
+  const templo = document.querySelector('.tl-templo');
+  templo.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    const caja = templo.getBoundingClientRect();
+    templo.style.setProperty('--luz-x', `${e.clientX - caja.left}px`);
+    templo.style.setProperty('--luz-y', `${e.clientY - caja.top}px`);
+  });
+
   // Tira de versiones: miniaturas, flechas y teclado. Sin JavaScript se ven todas las figuras.
   document.querySelectorAll('[data-tira]').forEach((tira) => {
     const marco = tira.querySelector('.tira__marco');
