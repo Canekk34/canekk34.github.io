@@ -42,8 +42,9 @@
   /* Cada sección tiene su color. El borde escalonado sube sobre la anterior, como el perfil de un templo. */
   .tl { position: relative; }
   .tl + .tl::before {
-    content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: clamp(20px, 3vw, 40px); background: var(--borde, var(--gris));
-    clip-path: polygon(0 100%, 0 75%, 9% 75%, 9% 50%, 18% 50%, 18% 25%, 27% 25%, 27% 0, 73% 0, 73% 25%, 82% 25%, 82% 50%, 91% 50%, 91% 75%, 100% 75%, 100% 100%);
+    --cima: min(30%, 520px); --paso: clamp(14px, 3vw, 44px);
+    content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: clamp(28px, 4vw, 52px); background: var(--borde, var(--gris));
+    clip-path: polygon(calc(50% - (var(--cima) + var(--paso) * 3)) 100%, calc(50% - (var(--cima) + var(--paso) * 3)) 75%, calc(50% - (var(--cima) + var(--paso) * 2)) 75%, calc(50% - (var(--cima) + var(--paso) * 2)) 50%, calc(50% - (var(--cima) + var(--paso) * 1)) 50%, calc(50% - (var(--cima) + var(--paso) * 1)) 25%, calc(50% - (var(--cima) + var(--paso) * 0)) 25%, calc(50% - (var(--cima) + var(--paso) * 0)) 0%, calc(50% + (var(--cima) + var(--paso) * 0)) 0%, calc(50% + (var(--cima) + var(--paso) * 0)) 25%, calc(50% + (var(--cima) + var(--paso) * 1)) 25%, calc(50% + (var(--cima) + var(--paso) * 1)) 50%, calc(50% + (var(--cima) + var(--paso) * 2)) 50%, calc(50% + (var(--cima) + var(--paso) * 2)) 75%, calc(50% + (var(--cima) + var(--paso) * 3)) 75%, calc(50% + (var(--cima) + var(--paso) * 3)) 100%);
   }
   .tl-hero { background: var(--gris); }
   .tl-papel { --borde: #F3F2EC; background-color: #F3F2EC; }
