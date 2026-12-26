@@ -118,10 +118,10 @@
 
     <section class="seccion" id="proyectos">
       <div class="jg-filtros" role="group" aria-label="Filtrar proyectos">
-        <button type="button" data-filtro="todos" aria-pressed="true">Todos <span>1</span></button>
+        <button type="button" data-filtro="todos" aria-pressed="true">Todos <span>2</span></button>
         <button type="button" data-filtro="equipo" aria-pressed="false">En equipo <span>0</span></button>
         <button type="button" data-filtro="experimento" aria-pressed="false">Experimentos <span>1</span></button>
-        <button type="button" data-filtro="origen" aria-pressed="false">Origen <span>0</span></button>
+        <button type="button" data-filtro="origen" aria-pressed="false">Origen <span>1</span></button>
       </div>
 
       <!-- Cada proyecto: una tarjeta con data-cat="equipo|experimento|origen". La más reciente lleva jg-card--grande.
@@ -146,6 +146,25 @@
             <span class="juego__ir">Ver el experimento →</span>
           </div>
         </a>
+        <a class="jg-card jg-card--grande jg-card--origen" data-cat="origen" href="proyectos/tlalokan.html">
+          <div class="jg-card__img">
+            <img src="assets/img/tlalokan/portada-tlalokan.jpg" alt="Vista panorámica de Afueras del Templo en Tlalokan: ruinas con musgo, pinos y agua">
+            <div class="jg-avance" aria-hidden="true">
+              <figure><img src="assets/img/tlalokan/nivel1-v1.webp" alt="" loading="lazy"><figcaption>1 · copiar</figcaption></figure>
+              <figure><img src="assets/img/tlalokan/transicion-3.webp" alt="" loading="lazy"><figcaption>2 · transición</figcaption></figure>
+              <figure><img src="assets/img/tlalokan/afueras-recorrido.jpg" alt="" loading="lazy"><figcaption>3 · identidad</figcaption></figure>
+            </div>
+            <span class="jg-pista" aria-hidden="true">pasa el cursor: el proceso →</span>
+          </div>
+          <div class="jg-card__texto">
+            <span class="jg-cat">Origen</span>
+            <span class="proyecto__tag">TLALOKAN · UNITY · TESIS 2025</span>
+            <h3>De copiar a encontrar una identidad</h3>
+            <p class="jg-rol"><strong>Mi rol:</strong> diseño de niveles, ambiente e iluminación, y guía del equipo (5 personas).</p>
+            <p class="jg-linea">Queríamos 5 templos en un año. Lo que terminamos me enseñó a <strong>ver la intención y no solo copiar</strong>.</p>
+            <span class="juego__ir">Ver de dónde vengo →</span>
+          </div>
+        </a>
       </div>
       <p class="jg-vacio" id="jg-vacio" hidden></p>
     </section>
@@ -154,7 +173,6 @@
       <span class="etiqueta">Próximamente</span>
       <ul>
         <li data-cat="equipo"><strong>Night Hunt X</strong><span>Juego en equipo · diseño de niveles y ambientes</span><em>enero 2027</em></li>
-        <li data-cat="origen"><strong>Tlalokan</strong><span>Proyecto escolar · diseño de niveles y mecánicas</span><em>pronto</em></li>
       </ul>
     </section>
   </main>
