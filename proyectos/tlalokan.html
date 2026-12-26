@@ -51,12 +51,16 @@
   .tl figure img, .tl figure video { width: 100%; height: auto; display: block; border-radius: 6px; }
   .tl figcaption { font-size: 14px; line-height: 1.45; color: var(--suave); margin-top: 10px; }
   .tl-dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px 56px; align-items: center; }
+  .tl-dos--equipo { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
   .tl-dos--texto { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
   .tl .tl-abajo { margin-top: 56px; }
 
   /* Las preguntas que movieron el proyecto */
   .tl .tl-pregunta { margin: clamp(48px, 7vw, 88px) 0 0; padding: 0; max-width: 20ch; font: 600 clamp(30px, 5vw, 58px)/1.1 var(--f-titulo); letter-spacing: -.01em; text-wrap: balance; }
   .tl .tl-pregunta--ancha { max-width: 24ch; }
+
+  .tl .tl-previa { margin: clamp(48px, 7vw, 88px) 0 0; }
+  .tl .tl-previa + .tl-pregunta { margin-top: 14px; }
 
   /* Portada */
   .tl-hero { padding-top: 24px; padding-bottom: clamp(56px, 8vw, 96px); }
@@ -66,6 +70,7 @@
   .tl-hero p { font-size: 18px; margin-bottom: 20px; }
   .tl-boton { display: inline-block; background: var(--tinta); color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; padding: 13px 22px; border-radius: 6px; }
   .tl-boton:hover { background: var(--agua); color: #fff; }
+  .tl .tl-trailer { display: inline-block; padding: 13px 16px; font-weight: 600; font-size: 16px; }
   .tl-hero__img { margin: 0 calc(-1 * max(0px, min(80px, 50vw - 544px))) !important; }
   .tl-hero__img img { aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 0; }
 
@@ -73,21 +78,49 @@
   .tl-tres img { mix-blend-mode: multiply; }
   .tl-tres figcaption { text-align: center; font-weight: 600; color: var(--tinta); margin-top: 0; }
 
-  /* Selector de versiones */
-  .tl-ver__botones { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-  .tl-ver__botones button { font: 600 15px var(--f-texto); color: inherit; background: transparent; border: 2px solid currentColor; border-radius: 6px; padding: 10px 16px; min-height: 44px; cursor: pointer; }
-  .tl-ver__botones button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
-  .tl-selva .tl-ver__botones button[aria-pressed="true"] { color: var(--selva); }
-  .tl-ver__marco img { aspect-ratio: 16 / 9; object-fit: contain; background: #0E2A24; }
-  .tl-ver__marco img.claro { background: #FFFCF5; }
-  .tl-ver--jaguar .tl-ver__marco img { aspect-ratio: 1; background: #242424; }
-  .tl-ver--jaguar .tl-ver__marco img.gris2 { background: #434343; }
+  /* Tira de versiones: escenario grande y miniaturas unidas como nodos de un nivel */
+  .tira { position: relative; }
+  .tira__marco { position: relative; display: grid; border-radius: 8px; overflow: hidden; background: #0E2A24; box-shadow: 0 18px 40px rgba(14,28,26,.28); }
+  .tira__marco figure { grid-area: 1 / 1; min-width: 0; }
+  .tira__marco img { aspect-ratio: 16 / 9; object-fit: contain; border-radius: 0; }
+  .tira__marco img.claro { background: #FFFCF5; }
+  .tira--lista .tira__marco figure { opacity: 0; visibility: hidden; transform: scale(1.035); transition: opacity .5s ease, transform .7s ease, visibility 0s .5s; }
+  .tira--lista .tira__marco figure.activa { opacity: 1; visibility: visible; transform: none; transition: opacity .5s ease, transform .7s ease; }
+  .tira--lista .tira__marco figcaption { display: none; }
+  .tira .tira__pie { max-width: none; min-height: 3em; font-size: 15px; line-height: 1.45; color: var(--suave); margin: 14px 0 12px !important; }
+  .tira__pie strong { color: var(--tinta); font: 600 19px var(--f-titulo); margin-right: 6px; }
+  .tl-selva .tira__pie strong { color: #EAF1E6; }
+  .tira__nodos { position: relative; display: flex; gap: 14px; }
+  .tira__nodos::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed currentColor; opacity: .35; }
+  .tira__nodos button { position: relative; flex: 1 1 0; min-width: 0; max-width: 190px; aspect-ratio: 4 / 3; padding: 0; border: 3px solid transparent; border-radius: 8px; background: #0E2A24; cursor: pointer; overflow: hidden; transition: transform .25s ease, border-color .25s ease; }
+  .tira__nodos img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; filter: saturate(.35) brightness(.8); transition: filter .25s ease; }
+  .tira__nodos button:hover img, .tira__nodos button[aria-pressed="true"] img { filter: none; }
+  .tira__nodos button:hover { transform: translateY(-3px); }
+  .tira__nodos button[aria-pressed="true"] { border-color: var(--acento); transform: translateY(-6px); }
+  .tira__flecha { position: absolute; z-index: 5; top: 50%; width: 44px; height: 44px; margin-top: -22px; border: 0; border-radius: 50%; background: rgba(14,28,26,.78); color: #fff; font: 600 20px/1 var(--f-texto); cursor: pointer; }
+  .tira__flecha:hover { background: var(--agua); } .tira__flecha[disabled] { opacity: .3; cursor: default; }
+  .tira__flecha--ant { left: 12px; } .tira__flecha--sig { right: 12px; }
+  .tira--jaguar .tira__marco { background: #242424; }
+  .tira--jaguar .tira__marco img { aspect-ratio: 1; }
+  .tira--jaguar .tira__marco img.gris2 { background: #434343; } .tira--jaguar .tira__marco img.llena { object-fit: cover; }
 
-  .tl .comparar__marco { height: auto; aspect-ratio: 16 / 9; border-radius: 6px; }
-  .tl .comparar__marco img { border-radius: 0; height: 100%; }
+  /* Comparador: se arrastra directo sobre la imagen */
+  .tl .comparar__marco { height: auto; aspect-ratio: 16 / 9; border-radius: 8px; }
+  .tira .comparar__marco { border-radius: 0; }
+  .tl .comparar__marco img { border-radius: 0; height: 100%; object-fit: cover; }
   .tl .comparar__marco[data-lado="antes"] .comparar__despues, .tl .comparar__marco[data-lado="despues"] .comparar__capa:not(.comparar__despues) { filter: none; }
+  .tl .comparar__chip { bottom: 14px; z-index: 3; } .tira .comparar__chip { bottom: 14px; }
   .tl .comparar__chip--antes { color: #1B1410; } .tl .comparar__chip--despues { background: var(--fuego); color: #1B1410; }
-  .tl .comparar__chip { bottom: 14px; }
+  .tl .comparar__marco input { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .tl .comparar__marco:has(input:focus-visible) { outline: 3px solid var(--fuego); outline-offset: 3px; }
+  .tl .comparar__linea::after { content: "↔"; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #1B1410; font: 700 20px/1 var(--f-texto); box-shadow: 0 3px 12px rgba(0,0,0,.35); }
+
+  /* Cada quien encontró su lugar */
+  .tl-lugar { list-style: none; margin: 28px 0; padding: 0; border-top: 1px solid #3E5F55; }
+  .tl-lugar li { display: grid; grid-template-columns: 1fr 1.25fr 1.25fr; gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid #3E5F55; font-size: 16px; line-height: 1.45; }
+  .tl-lugar strong { font: 600 21px/1.2 var(--f-titulo); }
+  .tl-lugar span:first-of-type { color: var(--suave); }
+  .tl-lugar span:last-of-type { color: var(--musgo); }
 
   .tl-mas { margin-top: 40px; }
   .tl-mas summary { cursor: pointer; display: inline-flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 600; font-size: 16px; color: var(--musgo); list-style: none; padding: 8px 18px; border: 2px solid currentColor; border-radius: 6px; }
@@ -96,6 +129,7 @@
   .tl-mas[open] summary::before { content: "−"; }
   .tl-pares { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 28px; }
   .tl-pares img { aspect-ratio: 16 / 10; object-fit: cover; background: #1C1C1C; }
+  .tl-pares .tl-ancha { grid-column: 1 / -1; } .tl-pares .tl-ancha img { aspect-ratio: 16 / 9; }
   .tl-pares img.entera { object-fit: contain; }
   .tl-pares img.chica { object-fit: none; background: #000; }
 
@@ -107,10 +141,14 @@
   .tl-selva .navpiezas { border-color: #3E5F55; }
 
   @media (max-width: 760px) {
-    .tl-hero__txt, .tl-dos, .tl-dos--texto, .tl-creditos { grid-template-columns: minmax(0, 1fr); }
+    .tl-hero__txt, .tl-dos, .tl-dos--texto, .tl-dos--equipo, .tl-creditos { grid-template-columns: minmax(0, 1fr); }
     .tl-hero__img img { aspect-ratio: 4 / 3; object-position: 70% 50%; }
     .tl-tres { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .tl-pares { grid-template-columns: minmax(0, 1fr); }
+    .tl-lugar li { grid-template-columns: minmax(0, 1fr); }
+    .tira__nodos { gap: 8px; } .tira__flecha--ant { left: 6px; } .tira__flecha--sig { right: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tira *, .tira--lista .tira__marco figure { transition: none !important; }
   }
 </style>
 </head>
@@ -139,6 +177,7 @@
         <div>
           <p>Mi tesis: un juego de aventura isométrico con mitología azteca, hecho por 5 estudiantes en un año. Aquí aprendí a dejar de calcar los juegos que me gustan.</p>
           <a class="tl-boton" href="https://tlaxcaltecas.itch.io/tlalokan" target="_blank" rel="noopener">Jugar en itch.io</a>
+          <a class="tl-trailer" href="https://www.youtube.com/watch?v=24ncmWK11Ls" target="_blank" rel="noopener">Ver el tráiler</a>
         </div>
       </div>
       <figure class="tl-hero__img"><img src="../assets/img/tlalokan/afueras-final.webp" width="1800" height="1013" alt="Vista panorámica de Afueras del Templo: ruinas de piedra con musgo, pinos y agua turquesa"></figure>
@@ -160,21 +199,31 @@
     </section>
 
     <section class="tl tl-gris" id="copiar">
-      <div class="tl-dos">
+      <div class="tl-dos tl-dos--texto">
+        <h2>Copiar</h2>
         <div>
-          <h2>Copiar</h2>
           <p>Mi primer diseño de niveles fue más una copia de Tunic que otra cosa. Estudiamos cada detalle del juego, y todo lo que servía lo traíamos al nuestro: los arbustos, las rocas y hasta el personaje, los colores y la iluminación.</p>
-          <p>Ahí apareció una pregunta importante.</p>
-        </div>
-        <div class="tl-ver" data-ver>
-          <div class="tl-ver__botones" role="group" aria-label="Versiones del nivel 1"></div>
-          <div class="tl-ver__marco">
-            <figure data-nombre="Versión 1"><img src="../assets/img/tlalokan/nivel1-v1.webp" width="1280" height="717" loading="lazy" alt="Primera versión del nivel 1: plataformas verdes con cuadrícula, árboles redondos y corazones de vida"><figcaption>Nivel 1, enero de 2025. Los árboles tipo arbusto venían directo de nuestra referencia.</figcaption></figure>
-            <figure data-nombre="Versión 2"><img src="../assets/img/tlalokan/nivel1-v2.webp" width="536" height="524" loading="lazy" alt="Segunda versión del nivel 1 vista desde arriba, con zonas de pasto y de piedra"><figcaption>La segunda versión, vista desde arriba en el editor.</figcaption></figure>
-            <figure data-nombre="Final"><img class="claro" src="../assets/img/tlalokan/nivel1-v3.webp" width="1280" height="845" loading="lazy" alt="Geometría de la versión final del nivel 1, con muchas más alturas, escaleras y templos"><figcaption>La geometría de la versión final del nivel 1.</figcaption></figure>
-          </div>
+          <p>Así fue cambiando el nivel 1 hasta la versión final.</p>
         </div>
       </div>
+      <div class="tl-abajo"><div class="tira" data-tira aria-label="Versiones del nivel 1" role="group">
+        <div class="tira__marco">
+          <figure data-nombre="Versión 1"><img src="../assets/img/tlalokan/nivel1-v1.webp" width="1280" height="717" loading="lazy" alt="Primera versión del nivel 1: plataformas verdes con cuadrícula, árboles redondos y corazones de vida"><figcaption>Enero de 2025. Los árboles tipo arbusto venían directo de nuestra referencia.</figcaption></figure>
+          <figure data-nombre="Versión 2"><img src="../assets/img/tlalokan/nivel1-v2.webp" width="536" height="524" loading="lazy" alt="Segunda versión del nivel 1 vista desde arriba, con zonas de pasto y de piedra"><figcaption>El mapa visto desde arriba en el editor, con las zonas ya separadas.</figcaption></figure>
+          <figure data-nombre="Blockout final"><img class="claro" src="../assets/img/tlalokan/nivel1-v3.webp" width="1280" height="845" loading="lazy" alt="Geometría de la versión final del nivel 1, con muchas alturas, escaleras y templos"><figcaption>La geometría del nivel completo.</figcaption></figure>
+          <figure data-nombre="De blockout a final">
+            <div class="comparar"><div class="comparar__marco">
+              <div class="comparar__capa"><img src="../assets/img/tlalokan/nivel1-blockout.webp" width="1280" height="720" loading="lazy" alt="Blockout de una zona del nivel 1: puente, altar y un patio con bloques"></div>
+              <div class="comparar__capa comparar__despues"><img src="../assets/img/tlalokan/nivel1-final.webp" width="1280" height="720" loading="lazy" alt="La misma zona terminada: piedra con musgo, árboles y luz entre las hojas"></div>
+              <div class="comparar__linea"></div>
+              <input type="range" min="0" max="100" value="50" aria-label="Comparar el blockout y la versión final del nivel 1">
+              <span class="comparar__chip comparar__chip--antes">Blockout</span><span class="comparar__chip comparar__chip--despues">Final</span>
+            </div></div>
+            <figcaption>La misma zona y la misma cámara. Arrastra para ver cómo quedó.</figcaption></figure>
+          <figure data-nombre="El altar"><img src="../assets/img/tlalokan/nivel1-altar.webp" width="1280" height="720" loading="lazy" alt="El personaje jaguar frente al altar del nivel 1, rodeado de columnas y pinos"><figcaption>Al final del puente, ya con arte y luz.</figcaption></figure>
+        </div>
+      </div></div>
+      <p class="tl-previa">En medio de esos cambios apareció una pregunta importante:</p>
       <p class="tl-pregunta tl-pregunta--ancha">¿Qué podemos hacer para no ser una copia y hacer algo más propio y diferente?</p>
     </section>
 
@@ -185,7 +234,13 @@
           <p>Como el nivel 1 era una copia, queríamos crear algo único y con más impacto. Agregamos las escalinatas: queríamos que el templo se sintiera enorme y que te diera curiosidad por entrar. También agregamos movimientos de cámara para que pudieras observar todo el panorama.</p>
           <p>Pero como gameplay no funcionaba bien. No aprovechaba el espacio: era más un recorrido caminando. Ahí nos encontramos con otra pregunta.</p>
         </div>
-        <figure><img src="../assets/img/tlalokan/transicion-3.webp" width="1400" height="782" loading="lazy" alt="Escalinatas enormes en blockout, con el personaje muy pequeño subiendo hacia el templo"><figcaption>Las escalinatas en blockout. El personaje es el punto pequeño al centro.</figcaption></figure>
+        <div class="tira" data-tira aria-label="Las escalinatas, de blockout a final" role="group">
+        <div class="tira__marco">
+          <figure data-nombre="Blockout"><img src="../assets/img/tlalokan/transicion-3.webp" width="1400" height="782" loading="lazy" alt="Escalinatas enormes en blockout, con el personaje muy pequeño subiendo"><figcaption>El personaje es el punto pequeño al centro.</figcaption></figure>
+          <figure data-nombre="Las escalinatas"><img src="../assets/img/tlalokan/escalinatas-final.webp" width="1280" height="720" loading="lazy" alt="El personaje jaguar sube las escalinatas de piedra cubiertas de musgo"><figcaption>Ya con arte y luz, en la versión final.</figcaption></figure>
+          <figure data-nombre="La entrada"><img src="../assets/img/tlalokan/escalinatas-templo.webp" width="1280" height="720" loading="lazy" alt="El personaje llega a la entrada del templo, mucho más grande que él"><figcaption>Lo que te espera al subir.</figcaption></figure>
+        </div>
+      </div>
       </div>
       <p class="tl-pregunta">¿Cómo le enseño al jugador las mecánicas principales?</p>
     </section>
@@ -207,14 +262,11 @@
             <div class="comparar__capa"><img src="../assets/img/tlalokan/sala-boton-blockout.webp" width="1920" height="1080" loading="lazy" alt="Blockout de la sala del botón: dos plataformas separadas por un hueco y una escalera hacia el botón"></div>
             <div class="comparar__capa comparar__despues"><img src="../assets/img/tlalokan/sala-boton-final.webp" width="1920" height="1080" loading="lazy" alt="La misma sala terminada: piedra oscura y tres fuegos que iluminan el botón, la plataforma y la salida"></div>
             <div class="comparar__linea"></div>
+            <input type="range" min="0" max="100" value="50" aria-label="Comparar el blockout y la versión final de la sala del botón">
             <span class="comparar__chip comparar__chip--antes">Blockout</span>
             <span class="comparar__chip comparar__chip--despues">Final</span>
           </div>
-          <div class="comparar__control">
-            <label for="sala">Desliza para ver la sala del botón</label>
-            <input id="sala" type="range" min="0" max="100" value="50">
-          </div>
-          <figcaption>La misma sala y la misma cámara, antes y después del arte y la luz.</figcaption>
+          <figcaption>La sala del botón, con la misma cámara antes y después del arte y la luz. Arrastra sobre la imagen.</figcaption>
         </figure>
       </div>
 
@@ -246,27 +298,36 @@
           <figure><img class="chica" src="../assets/img/tlalokan/hud-final.webp" width="244" height="211" loading="lazy" alt="Barra de vida final en el juego, con cabeza de serpiente de piedra"><figcaption>La serpiente en el juego.</figcaption></figure>
           <figure><img src="../assets/img/tlalokan/libro.webp" width="860" height="540" loading="lazy" alt="Libro abierto con símbolos dibujados, la primera idea para el lenguaje"><figcaption>El libro para anotar símbolos, la idea que dejamos.</figcaption></figure>
           <figure><img src="../assets/img/tlalokan/selector.webp" width="426" height="240" loading="lazy" alt="Personaje junto a un pilar con el selector circular de símbolos abierto"><figcaption>Los símbolos dentro del mundo, en la versión final.</figcaption></figure>
+          <figure class="tl-ancha"><img src="../assets/img/tlalokan/mural.webp" width="1280" height="720" loading="lazy" alt="Muro de piedra con musgo y un gran símbolo circular grabado, junto al agua"><figcaption>El mural, en Afueras del Templo.</figcaption></figure>
         </div>
       </details>
     </section>
 
     <section class="tl tl-selva" id="equipo">
-      <div class="tl-dos">
+      <div class="tl-dos tl-dos--equipo">
         <div>
           <h2>Guiar al equipo</h2>
-          <p>Yo hice el concept de los personajes. El modelo y las texturas los hicieron Eliel y Andrés.</p>
-          <p>Al principio yo tampoco sabía cómo pedir las cosas. La comunicación era mala y cada uno creaba desde su propia visión, lo que traía conflictos y retrasos. Empecé a buscar formas de guiar: darles tareas que fueran sus fortalezas, espacio para brillar, ayudarlos a entender la intención del diseño, juntar referencias, marcar qué cambiar y revisar cada versión. También les pedía opinión, como a Andrés, que sabía más de arte 3D.</p>
-          <p>Nunca lo manejé como una dictadura en la que yo sabía todo y ellos tenían que seguir lo que dijera. Quería que todos formaran parte de esto. Ellos fueron los que me motivaron a dejar Tunic y explorar ideas nuevas en otros lugares.</p>
+          <p>Al principio se sentía que cada uno tenía su propia idea, y la comunicación no fue muy buena. Eso creó roces y retrasos en las entregas.</p>
+          <p>Con el tiempo me fui ajustando. Escuché a cada integrante, señalé los problemas que había y pregunté qué les pasaba y por qué no estaban tan cómodos.</p>
+          <ul class="tl-lugar">
+            <li><strong>Programación</strong><span>Había demasiado trabajo para una sola persona.</span><span>El artista 3D entró a ayudar.</span></li>
+            <li><strong>Música</strong><span>También cargaba con mucho trabajo de 3D.</span><span>Se dedicó solo a la música.</span></li>
+            <li><strong>Arte 2D</strong><span>El arte todavía no se sentía parte del mundo.</span><span>Con mejor guía y ayuda, la mejoría fue impresionante.</span></li>
+          </ul>
+          <p>Cada uno encontró su lugar, y yo pude ayudarlos a entender mejor la visión cada vez que se atoraban, dando feedback y guía. También les preguntaba qué les parecía el trabajo y dónde podía mejorar.</p>
+          <p>Ellos fueron los que me motivaron a dejar Tunic y explorar ideas nuevas en otros lugares.</p>
         </div>
-        <div class="tl-ver tl-ver--jaguar" data-ver>
-          <div class="tl-ver__botones" role="group" aria-label="Versiones del jaguar"></div>
-          <div class="tl-ver__marco">
-            <figure data-nombre="1"><img src="../assets/img/tlalokan/jaguar-1.webp" width="869" height="700" loading="lazy" alt="Primera versión del personaje con casco de jaguar"></figure>
-            <figure data-nombre="2"><img src="../assets/img/tlalokan/jaguar-2.webp" width="673" height="700" loading="lazy" alt="Segunda versión: ojo más marcado y dientes distintos"></figure>
-            <figure data-nombre="3"><img src="../assets/img/tlalokan/jaguar-3.webp" width="560" height="620" loading="lazy" alt="Tercera versión: hocico claro y manchas más definidas"></figure>
-            <figure data-nombre="4"><img class="gris2" src="../assets/img/tlalokan/jaguar-4.webp" width="335" height="348" loading="lazy" alt="Cuarta versión: amarillo más vivo y ropa de jaguar"></figure>
-          </div>
-          <p class="suave" style="font-size:14px;margin-top:10px">Cuatro versiones del casco del jaguar, con feedback entre una y otra.</p>
+        <div>
+          <div class="tira tira--jaguar" data-tira aria-label="Versiones del jaguar" role="group">
+        <div class="tira__marco">
+          <figure data-nombre="Versión 1"><img src="../assets/img/tlalokan/jaguar-1.webp" width="869" height="700" loading="lazy" alt="Primera versión del personaje con casco de jaguar"><figcaption>La primera propuesta.</figcaption></figure>
+          <figure data-nombre="Versión 2"><img src="../assets/img/tlalokan/jaguar-2.webp" width="673" height="700" loading="lazy" alt="Segunda versión: ojo más marcado y dientes distintos"><figcaption>Ojo más marcado y otros dientes.</figcaption></figure>
+          <figure data-nombre="Versión 3"><img src="../assets/img/tlalokan/jaguar-3.webp" width="560" height="620" loading="lazy" alt="Tercera versión: hocico claro y manchas más definidas"><figcaption>Hocico claro y manchas más definidas.</figcaption></figure>
+          <figure data-nombre="Versión 4"><img class="gris2" src="../assets/img/tlalokan/jaguar-4.webp" width="335" height="348" loading="lazy" alt="Cuarta versión: amarillo más vivo y ropa de jaguar"><figcaption>Colores más vivos y ropa de jaguar.</figcaption></figure>
+          <figure data-nombre="En el juego"><img class="llena" src="../assets/img/tlalokan/jaguar-juego.webp" width="420" height="420" loading="lazy" alt="El personaje jaguar dentro del templo, iluminado por la luz de una ventana"><figcaption>Así se ve junto a la luz del templo.</figcaption></figure>
+        </div>
+      </div>
+          <p class="tl-nota" style="margin-top:20px !important">Yo hice el concept de los personajes. El modelo y las texturas los hicieron Eliel y Andrés, con feedback entre una versión y otra.</p>
         </div>
       </div>
     </section>
@@ -310,23 +371,59 @@
 </div>
 <script src="../assets/js/main.js"></script>
 <script>
-  // Selector de versiones: un botón por figura. Sin JavaScript se ven todas.
-  document.querySelectorAll('[data-ver]').forEach((ver) => {
-    const figuras = [...ver.querySelectorAll('figure')];
-    const zona = ver.querySelector('.tl-ver__botones');
+  // Tira de versiones: miniaturas, flechas y teclado. Sin JavaScript se ven todas las figuras.
+  document.querySelectorAll('[data-tira]').forEach((tira) => {
+    const marco = tira.querySelector('.tira__marco');
+    const figuras = [...marco.querySelectorAll('figure')];
+    const crear = (tag, clase, texto) => { const e = document.createElement(tag); e.className = clase; if (texto) e.textContent = texto; return e; };
+    const pie = crear('p', 'tira__pie');
+    pie.setAttribute('aria-live', 'polite');
+    const nodos = crear('div', 'tira__nodos');
+    const escena = crear('div', 'tira');
+    let actual = 0;
+
     const botones = figuras.map((f, i) => {
-      const b = document.createElement('button');
+      const b = crear('button', '');
+      const imagenes = f.querySelectorAll('img');
+      const mini = imagenes[imagenes.length - 1].cloneNode();
+      mini.alt = '';
+      mini.className = '';
       b.type = 'button';
-      b.textContent = f.dataset.nombre;
-      if (/^\d+$/.test(f.dataset.nombre)) b.setAttribute('aria-label', 'Versión ' + f.dataset.nombre);
+      b.setAttribute('aria-label', f.dataset.nombre);
+      b.title = f.dataset.nombre;
+      b.appendChild(mini);
       b.addEventListener('click', () => mostrar(i));
-      zona.appendChild(b);
+      nodos.appendChild(b);
       return b;
     });
-    const mostrar = (i) => {
-      figuras.forEach((f, j) => { f.hidden = j !== i; });
-      botones.forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
+    const flecha = (clase, texto, etiqueta, paso) => {
+      const b = crear('button', 'tira__flecha ' + clase, texto);
+      b.type = 'button';
+      b.setAttribute('aria-label', etiqueta);
+      b.addEventListener('click', () => mostrar(actual + paso));
+      return b;
     };
+    const ant = flecha('tira__flecha--ant', '←', 'Imagen anterior', -1);
+    const sig = flecha('tira__flecha--sig', '→', 'Imagen siguiente', 1);
+
+    const mostrar = (i) => {
+      actual = Math.max(0, Math.min(figuras.length - 1, i));
+      figuras.forEach((f, j) => f.classList.toggle('activa', j === actual));
+      botones.forEach((b, j) => b.setAttribute('aria-pressed', j === actual ? 'true' : 'false'));
+      ant.disabled = actual === 0;
+      sig.disabled = actual === figuras.length - 1;
+      const nombre = crear('strong', '', figuras[actual].dataset.nombre);
+      pie.replaceChildren(nombre, ' ' + figuras[actual].querySelector('figcaption').textContent);
+    };
+    nodos.addEventListener('keydown', (e) => {
+      const paso = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (paso) { e.preventDefault(); mostrar(actual + paso); botones[actual].focus(); }
+    });
+
+    marco.before(escena);
+    escena.append(marco, ant, sig);
+    tira.append(pie, nodos);
+    tira.classList.add('tira--lista');
     mostrar(0);
   });
 
